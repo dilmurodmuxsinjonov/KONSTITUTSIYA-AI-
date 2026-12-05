@@ -1,0 +1,180 @@
+{
+  "total_laws": 25,
+  "laws": [
+    {
+      "doc_id": "-6449033",
+      "slug": "orq_837_konstitutsiya_togrisida_2023",
+      "title": "Oʻzbekiston Respublikasi Konstitutsiyasi toʻgʻrisida",
+      "clause_count": 1,
+      "file": "data/legal_library/orq_837_konstitutsiya_togrisida_2023.json"
+    },
+    {
+      "doc_id": "-8323797",
+      "slug": "orq_1158_maxsus_huquqiy_rejim_2026",
+      "title": "Toshkent xalqaro moliya markazi toʻgʻrisida",
+      "clause_count": 37,
+      "file": "data/legal_library/orq_1158_maxsus_huquqiy_rejim_2026.json"
+    },
+    {
+      "doc_id": "-7172667",
+      "slug": "orq_982_vazirlar_mahkamasi_2024",
+      "title": "Oʻzbekiston Respublikasi Vazirlar Mahkamasi toʻgʻrisida",
+      "clause_count": 55,
+      "file": "data/legal_library/orq_982_vazirlar_mahkamasi_2024.json"
+    },
+    {
+      "doc_id": "-5391934",
+      "slug": "orq_687_konstitutsiyaviy_sud",
+      "title": "Oʻzbekiston Respublikasining Konstitutsiyaviy sudi toʻgʻrisida",
+      "clause_count": 102,
+      "file": "data/legal_library/orq_687_konstitutsiyaviy_sud.json"
+    },
+    {
+      "doc_id": "-51799",
+      "slug": "qonunchilik_palatasi_konst_qonun",
+      "title": "Oʻzbekiston Respublikasi Oliy Majlisining Senati toʻgʻrisida",
+      "clause_count": 33,
+      "file": "data/legal_library/qonunchilik_palatasi_konst_qonun.json"
+    },
+    {
+      "doc_id": "-436914",
+      "slug": "senat_konst_qonun",
+      "title": "OʻZBEKISTON RESPUBLIKASI OLIY MAJLISI QONUNCHILIK PALATASI DEPUTATINING VA SENATI AʼZOSINING MAQOMI TOʻGʻRISIDA",
+      "clause_count": 27,
+      "file": "data/legal_library/senat_konst_qonun.json"
+    },
+    {
+      "doc_id": "-5774840",
+      "slug": "orq_737_favqulodda_holat",
+      "title": "Favqulodda holat toʻgʻrisida",
+      "clause_count": 38,
+      "file": "data/legal_library/orq_737_favqulodda_holat.json"
+    },
+    {
+      "doc_id": "-81253",
+      "slug": "referendum_togrisida_qonun",
+      "title": "“OʻZBEKISTON RESPUBLIKASINING REFERENDUMI TOʻGʻRISIDA”GI OʻZBEKISTON RESPUBLIKASI QONUNIGA OʻZGARTISHLAR VA QOʻSHIMCHALAR KIRITISH HAQIDA",
+      "clause_count": 47,
+      "file": "data/legal_library/referendum_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-4386848",
+      "slug": "saylov_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Saylov kodeksi",
+      "clause_count": 116,
+      "file": "data/legal_library/saylov_kodeksi.json"
+    },
+    {
+      "doc_id": "-5534923",
+      "slug": "sudlar_togrisida_qonun",
+      "title": "Sudlar toʻgʻrisida",
+      "clause_count": 101,
+      "file": "data/legal_library/sudlar_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-3153668",
+      "slug": "sudyalar_oliy_kengashi_qonun",
+      "title": "Oʻzbekiston Respublikasi Sudyalar oliy kengashi toʻgʻrisida",
+      "clause_count": 38,
+      "file": "data/legal_library/sudyalar_oliy_kengashi_qonun.json"
+    },
+    {
+      "doc_id": "-106197",
+      "slug": "prokuratura_togrisida_qonun",
+      "title": "“PROKURATURA TOʻGʻRISIDA”GI OʻZBEKISTON RESPUBLIKASI QONUNIGA OʻZGARTISHLAR VA QOʻSHIMCHALAR KIRITISH HAQIDA",
+      "clause_count": 59,
+      "file": "data/legal_library/prokuratura_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-7223219",
+      "slug": "ombudsman_togrisida_qonun",
+      "title": "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) toʻgʻrisida",
+      "clause_count": 60,
+      "file": "data/legal_library/ombudsman_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-4761984",
+      "slug": "fuqarolik_togrisida_qonun",
+      "title": "Oʻzbekiston Respublikasining fuqaroligi toʻgʻrisida",
+      "clause_count": 58,
+      "file": "data/legal_library/fuqarolik_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-5491534",
+      "slug": "vijdon_erkinligi_qonun",
+      "title": "Vijdon erkinligi va diniy tashkilotlar toʻgʻrisida",
+      "clause_count": 35,
+      "file": "data/legal_library/vijdon_erkinligi_qonun.json"
+    },
+    {
+      "doc_id": "-5378966",
+      "slug": "normativ_huquqiy_hujjatlar_qonun",
+      "title": "Normativ-huquqiy hujjatlar toʻgʻrisida",
+      "clause_count": 61,
+      "file": "data/legal_library/normativ_huquqiy_hujjatlar_qonun.json"
+    },
+    {
+      "doc_id": "-2929477",
+      "slug": "parlament_nazorati_qonun",
+      "title": "Parlament nazorati toʻgʻrisida",
+      "clause_count": 33,
+      "file": "data/legal_library/parlament_nazorati_qonun.json"
+    },
+    {
+      "doc_id": "-3679092",
+      "slug": "jamoatchilik_nazorati_qonun",
+      "title": "Jamoatchilik nazorati toʻgʻrisida",
+      "clause_count": 21,
+      "file": "data/legal_library/jamoatchilik_nazorati_qonun.json"
+    },
+    {
+      "doc_id": "-4973063",
+      "slug": "mamuriy_hududiy_tuzilish_qonun",
+      "title": "Oʻzbekiston Respublikasining maʼmuriy-hududiy tuzilishi toʻgʻrisida",
+      "clause_count": 48,
+      "file": "data/legal_library/mamuriy_hududiy_tuzilish_qonun.json"
+    },
+    {
+      "doc_id": "-121051",
+      "slug": "davlat_tili_haqida_qonun",
+      "title": "“OʻZBEKISTON RESPUBLIKASINING DAVLAT TILI HAQIDA”GI QONUNGA OʻZGARTISHLAR VA QOʻSHIMCHALAR KIRITISH TOʻGʻRISIDA",
+      "clause_count": 25,
+      "file": "data/legal_library/davlat_tili_haqida_qonun.json"
+    },
+    {
+      "doc_id": "-4590452",
+      "slug": "markaziy_bank_togrisida_qonun",
+      "title": "“Oʻzbekiston Respublikasining Markaziy banki toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonuniga oʻzgartish va qoʻshimchalar kiritish haqida",
+      "clause_count": 79,
+      "file": "data/legal_library/markaziy_bank_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-2156899",
+      "slug": "mahalla_ozini_ozi_boshqarish_qonun",
+      "title": "“Fuqarolarning oʻzini oʻzi boshqarish organlari toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonuniga oʻzgartish va qoʻshimchalar kiritish haqida",
+      "clause_count": 34,
+      "file": "data/legal_library/mahalla_ozini_ozi_boshqarish_qonun.json"
+    },
+    {
+      "doc_id": "-6523654",
+      "slug": "oliy_sud_plenum_16_konstitutsiya_sharh_2023",
+      "title": "Odil sudlovni amalga oshirishda Oʻzbekiston Respublikasi Konstitutsiyasi normalarini toʻgʻridan-toʻgʻri qoʻllashning ayrim masalalari toʻgʻrisida",
+      "clause_count": 1,
+      "file": "data/legal_library/oliy_sud_plenum_16_konstitutsiya_sharh_2023.json"
+    },
+    {
+      "doc_id": "-54503",
+      "slug": "advokatura_togrisida_qonun",
+      "title": "ADVOKATURA TOʻGʻRISIDA",
+      "clause_count": 30,
+      "file": "data/legal_library/advokatura_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-20596",
+      "slug": "konstitutsiya_1992_eski_tahrir_arxiv",
+      "title": "1992-yilgi Eski Tahrirdagi Konstitutsiya (faqat 1992-vs-2026 qiyosiy nazorat va gallyutsinatsiya filtri uchun)",
+      "clause_count": 129,
+      "file": "data/legal_library/konstitutsiya_1992_eski_tahrir_arxiv.json"
+    }
+  ]
+}

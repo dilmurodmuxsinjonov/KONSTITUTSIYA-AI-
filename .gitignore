@@ -14,10 +14,11 @@ models/
 *.pth
 *.onnx
 
-# Databases & Runtime Artifacts
+# Databases & Runtime Raw Caches
 data/db/*.db-wal
 data/db/*.db-shm
 data/raw/*.pdf
+data/raw/*.html
 
 # Frontend Node Modules
 node_modules/

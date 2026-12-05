@@ -1,0 +1,41 @@
+{
+  "version": "2026-07-25",
+  "source": "lex.uz/docs/-6445145 (O'RQ-837 + O'RQ-1158)",
+  "structure_summary": {
+    "preamble": true,
+    "sections_count": 6,
+    "chapters_count": 27,
+    "articles_count": 155,
+    "adoption_date": "2023-yil 30-aprel (umumxalq referendumi)",
+    "effective_date": "2023-yil 1-may (O'RQ-837)",
+    "latest_amendment": "2026-yil 13-iyuldagi O'RQ-1158-sonli Konstitutsiyaviy Qonun (2026-yil 25-iyuldan kuchga kirgan; 15, 109, 131, 134, 151-moddalar)",
+    "sections_map": [
+      {"section": 1, "title": "BIRINCHI BO'LIM. ASOSIY PRINSIPLAR", "chapters": "I–IV boblar (4 ta bob)", "articles": "1–18-moddalar"},
+      {"section": 2, "title": "IKKINCHI BO'LIM. INSON VA FUQARONING ASOSIY HUQUQLARI, ERKINLIKLARI VA BURCHLARI", "chapters": "V–XI boblar (7 ta bob)", "articles": "19–64-moddalar"},
+      {"section": 3, "title": "UCHINCHI BO'LIM. JAMIYAT VA SHAXS", "chapters": "XII–XV boblar (4 ta bob)", "articles": "65–82-moddalar"},
+      {"section": 4, "title": "TO'RTINCHI BO'LIM. MA'MURIY-HUDUDIY VA DAVLAT TUZILISHI", "chapters": "XVI–XVII boblar (2 ta bob)", "articles": "83–90-moddalar"},
+      {"section": 5, "title": "BESHINCHI BO'LIM. DAVLAT HOKIMIYATINING TASHKIL ETILISHI", "chapters": "XVIII–XXVII boblar (10 ta bob)", "articles": "91–153-moddalar"},
+      {"section": 6, "title": "OLTINCHI BO'LIM. KONSTITUTSIYANI O'ZGARTIRISH TARTIBI", "chapters": "Bobga bo'linmagan", "articles": "154–155-moddalar"}
+    ]
+  },
+  "numerical_and_age_facts": [
+    {"id": "vote_age", "fact": "Saylovlarda ovoz berish (faol saylov) huquqi 18 yoshga to'lgan fuqarolarga beriladi.", "articles": [128], "keywords": ["18 yosh", "saylash", "ovoz berish", "saylov huquqi"]},
+    {"id": "deputy_age", "fact": "Qonunchilik palatasi deputatligiga 25 yoshga to'lgan va kamida 5 yil O'zbekiston hududida muqim yashayotgan fuqaro saylanishi mumkin.", "articles": [92], "keywords": ["25 yosh", "deputat", "5 yil", "Qonunchilik palatasi"]},
+    {"id": "senator_age", "fact": "Senat a'zoligiga 25 yoshga to'lgan va kamida 5 yil O'zbekiston hududida muqim yashayotgan fuqaro saylanishi (tayinlanishi) mumkin.", "articles": [92], "keywords": ["25 yosh", "senator", "Senat a'zosi", "5 yil"]},
+    {"id": "president_age_term", "fact": "Prezident lavozimiga 35 yoshdan kichik bo'lmagan, davlat tilini yaxshi biladigan, kamida 10 yil muqim yashayotgan fuqaro 7 yil muddatga saylanadi; surunkasiga 2 muddatdan ortiq saylanishi mumkin emas.", "articles": [106], "keywords": ["35 yosh", "10 yil", "7 yil", "Prezident", "ikki muddat"]},
+    {"id": "parliament_counts", "fact": "Qonunchilik palatasi 150 nafar deputatdan iborat (5 yil). Senat 65 nafar a'zodan iborat: 14 hududdan (Qoraqalpog'iston, 12 viloyat, Toshkent shahri) 4 nafardan = 56 nafar saylanadi va 9 nafari Prezident tomonidan tayinlanadi (5 yil).", "articles": [92], "keywords": ["150 deputat", "65 senator", "56", "9 nafar", "4 kishidan", "Oliy Majlis soni"]},
+    {"id": "detention_48h", "fact": "Shaxs sudning qarorisiz 48 soatdan ortiq ushlab turilishi mumkin emas. Hibsga olish va qamoqda saqlash faqat sud qaroriga ko'ra amalga oshiriladi.", "articles": [27], "keywords": ["48 soat", "ushlab turish", "hibsga olish", "sud qarori", "habeas corpus"]},
+    {"id": "popular_initiative_100k", "fact": "Saylov huquqiga ega bo'lgan kamida 100 000 (yuz ming) nafar fuqaro, shuningdek Senat, Ombudsman va Markaziy saylov komissiyasi Qonunchilik palatasiga qonunchilik takliflarini kiritishga haqli.", "articles": [98], "keywords": ["100 ming", "yuz ming", "qonunchilik taklifi", "qonunchilik tashabbusi"]},
+    {"id": "veto_override_2_3", "fact": "Prezident tomonidan qaytarilgan qonun Qonunchilik palatasi va Senat a'zolari umumiy sonining kamida 2/3 qismi ovozi bilan avvalgi tahrirda ma'qullansa, Prezident uni 14 kun ichida imzolashi va e'lon qilishi shart.", "articles": [99], "keywords": ["veto", "qaytarilgan qonun", "2/3", "14 kun", "imzolash"]},
+    {"id": "constitution_amendment_2_3", "fact": "Konstitutsiyaga o'zgartirish Qonunchilik palatasi va Senat a'zolari umumiy sonining kamida 2/3 qismi ovozi bilan qabul qilingan Konstitutsiyaviy qonun yoki referendum orqali kiritiladi. 1-modda va 154-modda 2-qismi qayta ko'rib chiqilishi mumkin emas.", "articles": [154, 1], "keywords": ["Konstitutsiyani o'zgartirish", "2/3", "referendum", "qayta ko'rib chiqilmaydi", "154-modda"]},
+    {"id": "constitution_6m_1y", "fact": "Oliy Majlis Konstitutsiyani o'zgartirish taklifi kiritilgandan keyin 6 oy mobaynida konstitutsiyaviy qonun qabul qilishi mumkin; rad etilsa taklif 1 yil o'tgandan keyingina qayta kiritilishi mumkin.", "articles": [155], "keywords": ["6 oy", "olti oy", "1 yil", "bir yil", "rad etsa", "155-modda"]},
+    {"id": "election_day", "fact": "Prezident, Qonunchilik palatasi va mahalliy Kengashlarga navbatdagi saylovlar vakolat muddati tugaydigan yilda oktabr oyi uchinchi o'n kunligining birinchi yakshanbasida o'tkaziladi.", "articles": [128], "keywords": ["saylov kuni", "oktabr", "uchinchi o'n kunlik", "yakshanba"]},
+    {"id": "emergency_72h", "fact": "Prezident favqulodda holat joriy etish to'g'risidagi farmonni 3 sutka (72 soat) ichida Oliy Majlis palatalarining tasdig'iga kiritadi.", "articles": [109, 93], "keywords": ["favqulodda holat", "uch sutka", "72 soat", "tasdiqlash"]},
+    {"id": "pm_nomination_1m_10d", "fact": "Prezident Bosh vazir nomzodini 1 oy ichida barcha siyosiy partiyalar fraksiyalari bilan maslahatlashuvdan so'ng Qonunchilik palatasiga taqdim etadi; palata 10 kun ichida ko'rib chiqadi.", "articles": [118], "keywords": ["Bosh vazir", "1 oy", "10 kun", "fraksiya", "maslahatlashuv"]},
+    {"id": "constitutional_court_term", "fact": "Konstitutsiyaviy sud sudyalari Senat tomonidan 10 yil muddatga qayta saylanish huquqisiz saylanadi.", "articles": [132], "keywords": ["Konstitutsiyaviy sud", "10 yil", "qayta saylanish huquqisiz"]},
+    {"id": "supreme_court_term", "fact": "Oliy sud raisi va o'rinbosarlari Senat tomonidan 5 yil muddatga saylanadi; surunkasiga 2 muddatdan ortiq saylanishi mumkin emas.", "articles": [134], "keywords": ["Oliy sud", "5 yil", "ikki muddat"]},
+    {"id": "hokim_kengash_separation", "fact": "Viloyat, tuman, shahar hokimi bir vaqtning o'zida xalq deputatlari Kengashi raisi lavozimini egallashi mumkin emas. Kengash va hokim vakolat muddati 5 yil, surunkasiga 2 muddatdan ortiq emas. (O'RQ-837 6-moddasiga ko'ra viloyat/Toshkentda 2024-yildan, tuman/shaharlarda 2026-yil 1-yanvardan amalga kiritilgan.)", "articles": [120, 121], "keywords": ["hokim", "Kengash raisi", "ajratish", "ikki muddat", "2026-yil 1-yanvar"]},
+    {"id": "amnesty_vs_pardon", "fact": "AFV ETISH (individual) — Prezident vakolati (109-modda 23-band). AMNISTIYA (umumiy) hujjatini qabul qilish — Prezident taqdimiga binoan Senatning mutlaq vakolati (95-modda 14-band).", "articles": [95, 109], "keywords": ["amnistiya", "afv etish", "Senat", "Prezident"]},
+    {"id": "orq_1158_2026_updates", "fact": "2026-yil 13-iyuldagi O'RQ-1158-sonli Konstitutsiyaviy Qonun bilan (25.07.2026 dan kuchga kirgan): 15-modda 2-qismda alohida hududlarda Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilishi, 109-modda 24 va 24¹-bandlarda Prezident Administratsiyasi va uning Rahbarini tayinlash, 131-modda 2-qismda maxsus huquqiy rejim hududida ixtisoslashgan sudlar tuzilishi, 134-modda 1-qism va 151-modda 3-qismda Oliy sud va Markaziy bank vakolatlariga maxsus huquqiy rejim istisnosi belgilandi.", "articles": [15, 109, 131, 134, 151], "keywords": ["2026", "O'RQ-1158", "maxsus huquqiy rejim", "Prezident Administratsiyasi", "ixtisoslashgan sud", "24¹-band"]}
+  ]
+}
