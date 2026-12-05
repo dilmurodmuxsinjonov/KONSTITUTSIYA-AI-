@@ -1,0 +1,29 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local AI Models & Heavy Weights (stored locally for offline competition, >100MB)
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Databases & Runtime Artifacts
+data/db/*.db-wal
+data/db/*.db-shm
+data/raw/*.pdf
+
+# Frontend Node Modules
+node_modules/
+frontend/node_modules/
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
