@@ -1,0 +1,571 @@
+{
+  "doc_id": "-7223219",
+  "slug": "ombudsman_togrisida_qonun",
+  "title": "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) toʻgʻrisida",
+  "description": "Oliy Majlisning Inson huquqlari bo'yicha vakili (ombudsman) to'g'risida Qonun",
+  "source_url": "https://lex.uz/docs/-7223219",
+  "clause_count": 60,
+  "clauses": [
+    {
+      "header": "1-modda. Ushbu Qonunning maqsadi",
+      "paragraphs": [
+        "Ushbu Qonunning maqsadi Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) faoliyatini tartibga solishdan iborat."
+      ]
+    },
+    {
+      "header": "2-modda. Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman)",
+      "paragraphs": [
+        "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) mansabdor shaxs boʻlib, u davlat organlari, shu jumladan huquqni muhofaza qiluvchi va nazorat qiluvchi organlar, korxonalar, muassasalar, tashkilotlar (bundan buyon matnda tashkilotlar deb yuritiladi) hamda mansabdor shaxslar tomonidan inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikka rioya etilishi ustidan parlament nazoratini amalga oshiradi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) (bundan buyon matnda Ombudsman deb yuritiladi) inson huquqlari boʻyicha milliy institut sifatida inson huquqlari va erkinliklarini himoya qilishning mavjud shakllari hamda vositalarini toʻldiradi. Ombudsman Oʻzbekiston Respublikasining inson huquqlari va erkinliklari toʻgʻrisidagi qonunchiligini takomillashtirishga hamda uni xalqaro huquq normalariga muvofiqlashtirishga, inson huquqlari va erkinliklari sohasida xalqaro hamkorlikni rivojlantirishga, fuqarolarning inson huquqlari sohasidagi huquqiy madaniyatini oshirishga koʻmaklashadi.",
+        "Ombudsman oʻz faoliyatini tashkilotlar va mansabdor shaxslardan mustaqil ravishda, faqat qonunga boʻysungan holda amalga oshiradi.",
+        "Ombudsmanga Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasining Spikeri va Oʻzbekiston Respublikasi Oliy Majlisi Senatining Raisi tomonidan imzolanadigan guvohnoma beriladi. Ombudsman guvohnomadan oʻz vakolatlari muddati mobaynida foydalanadi."
+      ]
+    },
+    {
+      "header": "3-modda. Ombudsman faoliyatining huquqiy asoslari",
+      "paragraphs": [
+        "Ombudsman oʻz faoliyatini Oʻzbekiston Respublikasining Konstitutsiyasiga, ushbu Qonunga va boshqa qonunchilik hujjatlariga, Oʻzbekiston Respublikasining xalqaro shartnomalariga muvofiq amalga oshiradi."
+      ]
+    },
+    {
+      "header": "4-modda. Ombudsman faoliyatining asosiy prinsiplari",
+      "paragraphs": [
+        "Ombudsman faoliyatining asosiy prinsiplari qonuniylik, mustaqillik, adolatlilik, insonparvarlik, kamsitishga yoʻl qoʻymaslik, xolislik, ochiqlikdan iboratdir."
+      ]
+    },
+    {
+      "header": "5-modda. Ombudsman lavozimiga nomzodga qoʻyiladigan talablar",
+      "paragraphs": [
+        "Saylanish kuni oʻttiz yoshga toʻlgan, kamida besh yil Oʻzbekiston Respublikasi hududida muqim yashayotgan Oʻzbekiston Respublikasi fuqarosi Ombudsman lavozimiga saylanishi mumkin."
+      ]
+    },
+    {
+      "header": "6-modda. Ombudsmanni saylash",
+      "paragraphs": [
+        "Ombudsman Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi va Senati tomonidan besh yil muddatga saylanadi.",
+        "Ombudsman lavozimiga nomzod Oʻzbekiston Respublikasi Oliy Majlisining palatalari koʻrib chiqishi uchun Oʻzbekiston Respublikasi Prezidenti tomonidan kiritiladi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasining va Senatining Ombudsmanni saylash toʻgʻrisidagi qarori Oʻzbekiston Respublikasi Oliy Majlisi palatalarining majlislarida tegishincha Qonunchilik palatasi deputatlari hamda Senati aʼzolari umumiy sonining koʻpchilik ovozi bilan qabul qilinadi.",
+        "Ombudsman nomzodi Oʻzbekiston Respublikasi Oliy Majlisi palatalarining majlislarida koʻrib chiqilganidan keyin palatalarning ushbu masala yuzasidan qabul qilingan qarorlari Oʻzbekiston Respublikasi Prezidentiga yuboriladi.",
+        "Ombudsman oʻz vakolatlari muddati tugagach, yangi Ombudsman saylanguniga qadar oʻz vazifasini bajarishni davom ettirib turadi.",
+        "Ayni bir shaxs Ombudsman lavozimiga surunkasiga ikki muddatdan ortiq saylanishi mumkin emas."
+      ]
+    },
+    {
+      "header": "7-modda. Ombudsman lavozimiga nomuvofiq boʻlgan faoliyat",
+      "paragraphs": [
+        "Ombudsman siyosiy partiyaga aʼzolikni yoki unda ishtirok etishni oʻz vakolatlari muddatiga toʻxtatib turishi yoxud tugatishi shart. Ombudsman ilmiy, ijodiy va pedagogik faoliyatdan tashqari haq toʻlanadigan boshqa turdagi faoliyat bilan shugʻullanishi mumkin emas."
+      ]
+    },
+    {
+      "header": "8-modda. Ombudsman oʻrinbosari",
+      "paragraphs": [
+        "Ombudsman oʻrinbosari Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi va Senati tomonidan besh yil muddatga saylanadi.",
+        "Ombudsman oʻrinbosari lavozimiga nomzod Oʻzbekiston Respublikasi Oliy Majlisining palatalari koʻrib chiqishi uchun Ombudsman tomonidan taqdim etiladi.",
+        "Ombudsman oʻrinbosari Ombudsmanning zimmasidagi vazifalarini bajarishga koʻmaklashadi, Ombudsman yoʻqligida uning vazifasini bajarib turadi.",
+        "Ombudsman oʻz lavozimidan muddatidan ilgari ozod qilingan taqdirda, Ombudsman oʻrinbosari uning vazifasini yangi Ombudsman saylanguniga qadar bajarib turadi va Ombudsman uchun belgilangan kafolatlar ana shu davrda unga nisbatan tatbiq etiladi.",
+        "Ombudsman oʻrinbosari siyosiy partiyaga aʼzolikni yoki unda ishtirok etishni oʻz vakolatlari muddatiga toʻxtatib turishi yoxud tugatishi shart. Ombudsman oʻrinbosari ilmiy, ijodiy va pedagogik faoliyatdan tashqari haq toʻlanadigan boshqa turdagi faoliyat bilan shugʻullanishi mumkin emas."
+      ]
+    },
+    {
+      "header": "9-modda. Ombudsmanni yoki uning oʻrinbosarini lavozimidan muddatidan ilgari ozod qilish",
+      "paragraphs": [
+        "Ombudsman yoki uning oʻrinbosari lavozimidan quyidagi hollarda Oʻzbekiston Respublikasi Oliy Majlisining palatalari tomonidan muddatidan ilgari ozod qilinishi mumkin:",
+        "u oʻz vakolatlarini zimmasidan soqit qilish toʻgʻrisida ariza bergan taqdirda;",
+        "uning sogʻligʻi holati barqaror tarzda buzilgan va bu tibbiyot muassasasi tomonidan berilgan xulosa bilan tasdiqlangan taqdirda;",
+        "unga nisbatan sudning ayblov hukmi qonuniy kuchga kirgan taqdirda;",
+        "u qonunga koʻra Ombudsman (Ombudsman oʻrinbosari) faoliyatiga nomuvofiq boʻlgan lavozimga saylangan yoki tayinlangan taqdirda;",
+        "u sud tomonidan muomalaga layoqatsiz yoki muomala layoqati cheklangan deb topilgan taqdirda;",
+        "u sudning qarori bilan bedarak yoʻqolgan deb topilgan yoki vafot etgan deb eʼlon qilingan taqdirda;",
+        "u Oʻzbekiston Respublikasi fuqaroligini yoʻqotgan taqdirda;",
+        "u vafot etgan taqdirda."
+      ]
+    },
+    {
+      "header": "10-modda. Ombudsmanning asosiy vazifalari",
+      "paragraphs": [
+        "Ombudsmanning asosiy vazifalari quyidagilardan iborat:",
+        "inson huquqlari, erkinliklari va qonuniy manfaatlariga oid davlat siyosatini amalga oshirishda ishtirok etish;",
+        "tashkilotlar va mansabdor shaxslar tomonidan inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikka rioya etilishi ustidan parlament nazoratini amalga oshirish;",
+        "jismoniy va yuridik shaxslarning inson huquqlari, erkinliklari va qonuniy manfaatlari buzilishi toʻgʻrisidagi murojaatlarini koʻrib chiqish;",
+        "inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikning amalda roʻyobga chiqarilishini oʻrganish hamda ularni takomillashtirish yuzasidan takliflar tayyorlash;",
+        "ichki ishlar organlari tizimiga kiradigan maʼmuriy qamoqqa olingan shaxslarni qabul qilish va saqlash uchun moʻljallangan maxsus muassasalarda, voyaga yetmaganlarga ijtimoiy-huquqiy yordam koʻrsatish markazlarida, Oʻzbekiston Respublikasi Qurolli Kuchlarining garnizoni hamda qoʻshin gauptvaxtalarida, vaqtincha saqlash hibsxonalarida, tergov hibsxonalarida, jazoni ijro etish muassasalarida, intizomiy qismlarda, majburiy davolash muassasalarida (bundan buyon matnda harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylar deb yuritiladi) qiynoqqa solish va boshqa shafqatsiz, gʻayriinsoniy yoki qadr-qimmatni kamsituvchi muomala hamda jazo turlarini qoʻllash hollarining oldini olish boʻyicha tegishli choralar koʻrish;",
+        "aholi oʻrtasida inson huquqlari va erkinliklari toʻgʻrisidagi xalqaro hamda milliy qonunchilik normalarini targʻib qilish, shuningdek aholining huquqiy ongi va huquqiy madaniyatini oshirishga koʻmaklashish;",
+        "inson huquqlari va erkinliklari sohasidagi xalqaro hamkorlikni rivojlantirish."
+      ]
+    },
+    {
+      "header": "11-modda. Ombudsmanning daxlsizlik huquqi",
+      "paragraphs": [
+        "Ombudsman oʻz vakolatlari muddati mobaynida daxlsizlik huquqidan foydalanadi va u Oʻzbekiston Respublikasi Oliy Majlisi palatalarining roziligisiz jinoiy javobgarlikka tortilishi, ushlab turilishi, qamoqqa olinishi yoki unga sud tartibida beriladigan maʼmuriy jazoga tortilishi mumkin emas.",
+        "Ombudsmanga nisbatan jinoyat ishi faqat Oʻzbekiston Respublikasi Bosh prokurori tomonidan qoʻzgʻatilishi mumkin.",
+        "Ombudsmanni majburiy keltirishga, ushlab turishga, shuningdek uning uy-joyini, xizmat xonasini, yukini, shaxsiy va xizmat transport vositalarini, yozishmalarini, u foydalanayotgan aloqa vositalarini, shuningdek unga tegishli hujjatlarni koʻzdan kechirishga yoʻl qoʻyilmaydi."
+      ]
+    },
+    {
+      "header": "12-modda. Ombudsmanning huquqlari",
+      "paragraphs": [
+        "Ombudsman quyidagi huquqlarga ega:",
+        "inson huquqlari va erkinliklari buzilganligi haqidagi xabarlarni tashkilotlar va mansabdor shaxslar bilan birgalikda tekshirish;",
+        "tashkilotlarning inson huquqlari va erkinliklarini himoya qilish masalalarini koʻrib chiqish bilan bogʻliq majlislarida ishtirok etish;",
+        "tashkilotlarga va mansabdor shaxslar huzuriga moneliksiz kirish;",
+        "oʻz vakolatlariga taalluqli masalalar yuzasidan tashkilotlar va mansabdor shaxslardan hujjatlarni, tahliliy materiallarni, xulosalarni va boshqa maʼlumotlarni soʻrash hamda olish;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslar bilan uchrashuvlar va suhbatlar oʻtkazish;",
+        "Oʻzbekiston Respublikasi Prezidentiga, Oʻzbekiston Respublikasi Oliy Majlisi palatalariga va Oʻzbekiston Respublikasi Vazirlar Mahkamasiga inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish yuzasidan huquqiy, tashkiliy, ijtimoiy-iqtisodiy va boshqa chora-tadbirlar koʻrishga qaratilgan maxsus maʼruzalar taqdim etish;",
+        "inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikning buzilishiga yoʻl qoʻymaslik haqida tashkilotlar va mansabdor shaxslarga yozma ravishda ogohlantirish yuborish;",
+        "inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikning aniqlangan buzilishlarini, ularga imkon beruvchi sabablar va shart-sharoitlarni bartaraf etish haqida tashkilotlarning rahbarlariga koʻrib chiqilishi majburiy boʻlgan taqdimnomalar kiritish;",
+        "harakatlarida (harakatsizligida) inson huquqlari va erkinliklari buzilganligi aniqlangan shaxslarni javobgarlikka tortish toʻgʻrisida tegishli tashkilotlarga iltimosnoma kiritish;",
+        "fuqarolarning buzilgan huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish toʻgʻrisidagi arizalar hamda daʼvolar bilan sudlarga murojaat etish;",
+        "insonning buzilgan huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilishga doir ilmiy-amaliy, tahliliy ishlarni amalga oshirish uchun ilmiy va boshqa tashkilotlarni, olimlarni, ekspertlarni hamda mutaxassislarni belgilangan tartibda, shu jumladan shartnoma asosida jalb etish.",
+        "Ombudsman qonunchilikka muvofiq boshqa huquqlarga ham ega boʻlishi mumkin."
+      ]
+    },
+    {
+      "header": "13-modda. Ombudsmanning majburiyatlari",
+      "paragraphs": [
+        "Ombudsman:",
+        "Oʻzbekiston Respublikasining Konstitutsiyasiga, ushbu Qonunga va qonun hujjatlariga rioya etishi, oʻz zimmasiga yuklatilgan vazifalarni bajarishi;",
+        "tashkilotlar va mansabdor shaxslarning oʻz vakolatlari doirasida amalga oshirilayotgan faoliyatiga aralashmasligi;",
+        "davlat sirlarini yoki qonun bilan qoʻriqlanadigan boshqa sirni tashkil etuvchi maʼlumotlarni muhofaza qilish toʻgʻrisidagi qonunchilik talablariga rioya etishi;",
+        "murojaat etuvchiga uning murojaatini koʻrib chiqish natijalarini maʼlum qilishi shart.",
+        "Ombudsmanning zimmasida qonun hujjatlariga muvofiq boshqa majburiyatlar ham boʻlishi mumkin."
+      ]
+    },
+    {
+      "header": "14-modda. Ombudsmanning faoliyati toʻgʻrisidagi maʼruza",
+      "paragraphs": [
+        "Ombudsman har yili, hisobot yilidan keyingi yilning 15-fevralidan kechiktirmay Oʻzbekiston Respublikasi Oliy Majlisining palatalariga oʻz faoliyati toʻgʻrisida maʼruza taqdim etadi.",
+        "Ombudsmanning faoliyati toʻgʻrisidagi maʼruzada qiynoqqa solish va boshqa shafqatsiz, gʻayriinsoniy yoki qadr-qimmatni kamsituvchi muomala hamda jazo turlarini qoʻllash hollarining (bundan buyon matnda qiynoqqa solish hollari deb yuritiladi) oldini olish boʻyicha amalga oshirilgan ishlar ham aks ettiriladi.",
+        "Ombudsmanning faoliyati toʻgʻrisidagi maʼruzani Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasining va Senatining majlislarida koʻrib chiqish qonunchilikka muvofiq amalga oshiriladi.",
+        "Ombudsmanning faoliyati toʻgʻrisidagi maʼruzani koʻrib chiqish yakunlari yuzasidan Oʻzbekiston Respublikasi Oliy Majlisining palatalari tomonidan qabul qilingan qarorlar Ombudsmanga yuboriladi."
+      ]
+    },
+    {
+      "header": "15-modda. Ombudsmanning maxsus maʼruzasi",
+      "paragraphs": [
+        "Ombudsman Oʻzbekiston Respublikasi Prezidentiga, Oʻzbekiston Respublikasi Oliy Majlisi palatalariga, shuningdek Oʻzbekiston Respublikasi Vazirlar Mahkamasiga inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish yuzasidan huquqiy, tashkiliy, ijtimoiy-iqtisodiy va boshqa chora-tadbirlar koʻrishga qaratilgan maxsus maʼruza taqdim etishga haqli. Maxsus maʼruza insonning buzilgan huquqlari, erkinliklari va qonuniy manfaatlarini tiklash boʻyicha xulosa yoki takliflardan iborat boʻladi."
+      ]
+    },
+    {
+      "header": "16-modda. Ombudsmanning muqobil maʼruzasi",
+      "paragraphs": [
+        "Ombudsman Oʻzbekiston Respublikasining inson huquqlari sohasidagi xalqaro majburiyatlarining bajarilishi yuzasidan muqobil maʼruza tayyorlashga va tegishli xalqaro tashkilotlarga taqdim etishga haqli."
+      ]
+    },
+    {
+      "header": "17-modda. Ombudsman faoliyatining ochiqligi",
+      "paragraphs": [
+        "Ombudsman oʻz faoliyati toʻgʻrisidagi axborotdan manfaatdor shaxslarning, shuningdek ommaviy axborot vositalarining qonunchilikda belgilangan tartibda foydalanishi imkoniyatini taʼminlaydi.",
+        "Ombudsman oʻz faoliyati toʻgʻrisidagi tegishli axborotni oʻzining rasmiy veb-saytiga joylashtiradi va yangilab turadi, Ombudsmanning faoliyati toʻgʻrisidagi maʼruzani hamda boshqa materiallarni ommaviy axborot vositalarida eʼlon qiladi.",
+        "Ombudsman oʻz matbuot organini taʼsis etishi va boshqa matbuot nashrlarining hammuassisi boʻlishi mumkin."
+      ]
+    },
+    {
+      "header": "18-modda. Ombudsman faoliyatining kafolatlari",
+      "paragraphs": [
+        "Oʻzbekiston Respublikasining butun hududida yoki uning ayrim joylarida favqulodda holat joriy etilishi, shuningdek Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasining va (yoki) Senatining tarqatib yuborilishi Ombudsman faoliyatini toʻxtatib turishga yoki tugatishga olib kelmaydi."
+      ]
+    },
+    {
+      "header": "19-modda. Ombudsman tomonidan jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqish",
+      "paragraphs": [
+        "Ombudsman arizalar, takliflar va shikoyatlar tarzida kelib tushgan murojaatlarni koʻrib chiqadi. Ombudsman shikoyatlarni ushbu Qonunda nazarda tutilgan tartibda, arizalar hamda takliflarni “Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonunida belgilangan tartibda koʻrib chiqadi.",
+        "Ombudsman Oʻzbekiston Respublikasi fuqarolarining, Oʻzbekiston Respublikasi hududida turgan chet el fuqarolarining va fuqaroligi boʻlmagan shaxslarning, yuridik shaxslarning inson huquqlari va erkinliklarini buzayotgan tashkilotlarning yoki mansabdor shaxslarning harakatlari yoxud harakatsizligi ustidan bergan shikoyatlarini koʻrib chiqadi hamda oʻz tekshiruvini oʻtkazish huquqiga ega.",
+        "Ombudsman uchinchi shaxslarning, shu jumladan nodavlat notijorat tashkilotlarining muayyan bir shaxsning yoki bir guruh shaxslarning huquqlari, erkinliklari va qonuniy manfaatlari buzilganligi ustidan bergan shikoyatlarini koʻrib chiqish uchun, basharti ularning bunga roziligi boʻlsa, qabul qiladi.",
+        "Shikoyatlar ogʻzaki, yozma yoki elektron shaklda berilishi mumkin.",
+        "Ombudsman qabul jadvallariga muvofiq jismoniy shaxslarning va yuridik shaxslar vakillarining shaxsiy qabulini, shuningdek jismoniy shaxslarning va yuridik shaxslar vakillarining sayyor shaxsiy qabullarini tashkil etadi.",
+        "Jismoniy shaxslarni va yuridik shaxslarning vakillarini qabul qilish jadvallari, qabulni oʻtkazish vaqti, joyi hamda qabulga oldindan yozilish toʻgʻrisidagi axborot, jismoniy shaxslarni va yuridik shaxslarning vakillarini qabul qilish tartibi Ombudsmanning rasmiy veb-saytida eʼlon qilish, shuningdek uning maʼmuriy binosida hamma kirishi mumkin boʻlgan joylardagi stendlarga yoki boshqa texnik vositalarga joylashtirish orqali manfaatdor shaxslar eʼtiboriga yetkaziladi.",
+        "Ombudsman sudning vakolatlari doirasiga kiradigan masalalarni, shuningdek jismoniy shaxslarning boshqa jismoniy shaxslar tomonidan ularning huquqlari, erkinliklari va qonuniy manfaatlarini buzadigan harakatlariga (harakatsizligiga) doir murojaatlarini koʻrib chiqmaydi.",
+        "Anonim murojaatlar Ombudsman tomonidan koʻrib chiqilmaydi."
+      ]
+    },
+    {
+      "header": "20-modda. Ombudsman tomonidan shikoyatlarni koʻrib chiqish shartlari",
+      "paragraphs": [
+        "Ombudsman murojaat etuvchiga uning huquqlari, erkinliklari va qonuniy manfaatlari buzilganligi toʻgʻrisida maʼlum boʻlib qolgan paytdan eʼtiboran yoki, agar murojaat etuvchi oʻz huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilishning boshqa vositalaridan foydalangan hamda qabul qilingan qarorlardan qanoatlanmagan boʻlsa, uning shikoyati boʻyicha oxirgi qaror qabul qilingan paytdan eʼtiboran bir yil ichida berilgan shikoyatlarni koʻrib chiqadi.",
+        "Shikoyat berishning uzrli sabablarga koʻra oʻtkazib yuborilgan muddati Ombudsman tomonidan tiklanishi mumkin."
+      ]
+    },
+    {
+      "header": "21-modda. Ombudsmanga beriladigan shikoyatlarga qoʻyiladigan talablar",
+      "paragraphs": [
+        "Ombudsmanga berilgan shikoyatda murojaat etuvchining familiyasi (ismi, otasining ismi), uning yashash joyi toʻgʻrisidagi maʼlumotlar, shikoyat yuridik shaxs tomonidan berilgan taqdirda esa uning toʻliq nomi, joylashgan yeri (pochta manzili) haqidagi maʼlumotlar koʻrsatilgan boʻlishi kerak.",
+        "Shikoyatda qarorlari, harakatlari yoki harakatsizligi ustidan shikoyat qilinayotgan tashkilotning nomi, mansabdor shaxsning familiyasi (ismi, otasining ismi) koʻrsatiladi, murojaat etuvchining fikricha, uning huquqlarini buzgan qarorlarning, harakatlarning yoki harakatsizlikning mohiyati bayon etiladi.",
+        "Shikoyatlar davlat tilida yoki boshqa tillarda berilishi mumkin.",
+        "Yozma shikoyat murojaat etuvchining imzosi yoki yuridik shaxs vakolatli vakilining imzosi bilan tasdiqlangan boʻlishi kerak. Yozma shikoyatni murojaat etuvchining imzosi bilan tasdiqlash imkoni boʻlmagan taqdirda, shikoyat uni yozib bergan shaxsning imzosi bilan tasdiqlanib, uning familiyasi (ismi, otasining ismi) ham qoʻshimcha ravishda yozib qoʻyilishi kerak.",
+        "Elektron shaklda berilgan shikoyat qonunchilikda belgilangan talablarga muvofiq boʻlishi kerak.",
+        "Muomalaga layoqatsiz va muomala layoqati cheklangan shaxslarning manfaatlarini koʻzlab shikoyatlar qonunchilikda nazarda tutilgan tartibda ularning qonuniy vakillari tomonidan berilishi mumkin.",
+        "Ombudsman inson huquqlari va erkinliklari buzilganligi toʻgʻrisida axborot mavjud boʻlganda yoki himoyaning huquqiy vositalaridan mustaqil ravishda foydalanishga layoqatsiz shaxslarni himoya qilish uchun oʻz tashabbusi bilan faktlar tekshiruvini oʻtkazishga haqlidir.",
+        "Shikoyat boʻyicha ilgari qabul qilingan mavjud qarorlar yoki ularning koʻchirma nusxalari, shuningdek shikoyatni koʻrib chiqish uchun zarur boʻlgan boshqa hujjatlar shikoyatga ilova qilinishi mumkin, mazkur hujjatlar qaytarilmaydi, bundan murojaat etuvchi ularni qaytarish haqida yozma ariza bergan hollar mustasno.",
+        "Murojaat etuvchilar va ularning vakillari shikoyatni u koʻrib chiqilguniga qadar va koʻrib chiqilayotgan paytda shikoyat yuzasidan qaror qabul qilinguniga qadar yozma yoki elektron shaklda ariza berish yoʻli bilan chaqirib olishi mumkin. Shikoyatni chaqirib olish toʻgʻrisidagi ariza qonun buzilishlarini aniqlash va bartaraf etish boʻyicha Ombudsman tomonidan choralar koʻrilishini istisno etmaydi.",
+        "Ombudsmanga berilgan shikoyat uchun davlat boji undirilmaydi."
+      ]
+    },
+    {
+      "header": "22-modda. Ombudsmanning jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqish chogʻidagi huquqlari",
+      "paragraphs": [
+        "Ombudsman jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqish chogʻida quyidagi huquqlarga ega:",
+        "aniqlanishi lozim boʻlgan holatlarni tekshirishda koʻmaklashishni soʻrab tashkilotlar va mansabdor shaxslarga murojaat qilish;",
+        "aniqlanishi lozim boʻlgan holatlarni tekshirish uchun tashkilotlarning vakillarini va mansabdor shaxslarni taklif etish;",
+        "mansabdor shaxslardan tushuntirishlar olish, bundan qonunda nazarda tutilgan hollar mustasno;",
+        "aniqlanishi lozim boʻlgan masalalar yuzasidan tashkilotlar va mutaxassislarga xulosalar tayyorlashni topshirish;",
+        "murojaatni uning mohiyatiga koʻra hal qilishga vakolatli boʻlgan tashkilotga yoki mansabdor shaxsga yuborish;",
+        "murojaatni koʻrib chiqishni sababini koʻrsatgan holda rad etish.",
+        "Ombudsman jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqish chogʻida qonunchilikka muvofiq boshqa huquqlarga ham ega boʻlishi mumkin."
+      ]
+    },
+    {
+      "header": "23-modda. Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslarning Ombudsmanga murojaat etishi",
+      "paragraphs": [
+        "Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslar ogʻzaki, yozma yoki elektron shakldagi murojaatlarni ularning soni cheklanmagan holda Ombudsman nomiga yuborish huquqiga ega.",
+        "Ombudsman nomiga yuboriladigan murojaatlar senzuradan oʻtkazilmaydi.",
+        "Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarning maʼmuriyati mazkur joylarda saqlanayotgan shaxslarning murojaatlarini Ombudsmanga yigirma toʻrt soatdan kechiktirmay, muhrlangan tarzda yuboradi, telegrammalarni esa jazoni ijro etish muassasalari darhol yuboradi.",
+        "Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslarning murojaatlariga Ombudsmanning yuborilgan javobi koʻzdan kechirilishi mumkin emas va murojaat etuvchiga zudlik bilan yetkazib beriladi.",
+        "Ombudsman, uning oʻrinbosari, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillari murojaatlar koʻrib chiqilayotganda, shuningdek inson huquqlari va erkinliklari buzilganligi hollari Ombudsman tashabbusi bilan oʻrganilayotganda harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarga moneliksiz kirish huquqiga ega. Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarning maʼmuriyati Ombudsmanning, uning oʻrinbosarining, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillarining xavfsizligini taʼminlashi shart.",
+        "Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarning maʼmuriyati Ombudsmanga, uning oʻrinbosariga, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillariga mazkur joylarda saqlanayotgan shaxslar bilan moneliksiz va xoli uchrashish hamda suhbatlashish uchun zarur shart-sharoitlarni taʼminlashi shart, uchrashuv va suhbatlar ushbu muassasalar xodimlari ularni koʻrib turadigan, lekin eshitmaydigan sharoitlarda xoli oʻtkaziladi.",
+        "Ombudsman Devonining xodimlari harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarga Ombudsman tomonidan beriladigan maxsus yoʻllanma bilan moneliksiz kirishi mumkin."
+      ]
+    },
+    {
+      "header": "24-modda. Ozodlikdan mahrum etilgan mahkumlarning Ombudsmanga murojaatlar qutisi orqali murojaat qilishi",
+      "paragraphs": [
+        "Jazoni ijro etish muassasalarining har bir turar joy sektorida, sanoat zonalarida, qisqa va uzoq muddatli uchrashuvlarni oʻtkazish uchun moʻljallangan binolarda mahkumlar murojaatlarni qoldirishi uchun qulay boʻlgan joyda Ombudsmanga murojaatlar qutisi (bundan buyon matnda Ombudsman qutisi deb yuritiladi) oʻrnatiladi.",
+        "Ombudsman qutisi faqat Ombudsman yoki uning Devoni xodimlari tomonidan bir oyda kamida bir marta ochiladi.",
+        "Ombudsman yoki uning Devoni xodimlari Ombudsman qutisiga kelib tushgan murojaatlarni qabul qilish uchun jazoni ijro etish muassasalariga moneliksiz kirishga haqli.",
+        "Ombudsman qutisini oʻrnatish, undan foydalanish va u orqali murojaatlar yuborish tartibi Ombudsman va Oʻzbekiston Respublikasi Ichki ishlar vazirligi tomonidan tasdiqlanadi."
+      ]
+    },
+    {
+      "header": "25-modda. Ombudsman tomonidan jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqishda inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish kafolatlari",
+      "paragraphs": [
+        "Ombudsmanga murojaat qilgan jismoniy va yuridik shaxs, shuningdek Ombudsman tomonidan axborot toʻplash va uni tahlil qilish yoki ekspert bahosini berish topshirilgan shaxslar bunday harakat uchun taʼqib qilinishi yoki ularning huquqlari boshqacha tarzda cheklanishi mumkin emas.",
+        "Ombudsman tomonidan murojaatlar koʻrib chiqilayotganda jismoniy shaxsning jinsi, irqi, millati, tili, dini, eʼtiqodi, ijtimoiy kelib chiqishi, ijtimoiy mavqeyiga, shuningdek yuridik shaxslarning mulk shakllari, joylashgan yeri (pochta yoki elektron manzili), tashkiliy-huquqiy shakllariga va boshqa holatlarga qarab kamsitilishiga yoʻl qoʻyilmaydi.",
+        "Fuqarolarning huquqlari, erkinliklari va qonuniy manfaatlari buzilganligi hollari tekshirilayotganda maʼlum boʻlib qolgan, murojaat etuvchining va boshqa shaxslarning shaxsiga doir maʼlumotlar ularning roziligisiz oshkor qilinishi mumkin emas."
+      ]
+    },
+    {
+      "header": "26-modda. Arizalar va daʼvolar",
+      "paragraphs": [
+        "Ombudsman fuqarolarning manfaatlarini koʻzlab arizalar va daʼvolar bilan sudlarga murojaat qilishi mumkin.",
+        "Ombudsman fuqarolarning manfaatlarini koʻzlab beriladigan arizalar va daʼvolar bilan sudlarga murojaat qilganda davlat boji toʻlashdan ozod qilinadi."
+      ]
+    },
+    {
+      "header": "27-modda. Xulosa",
+      "paragraphs": [
+        "Ombudsman shikoyatni koʻrib chiqish natijalari yuzasidan harakatlarida yoki harakatsizligida inson huquqlari va erkinliklari buzilganligi aniqlangan tashkilotga yoki mansabdor shaxsga insonning buzilgan huquqlarini tiklashga doir tavsiyalar mavjud boʻlgan oʻz xulosasini yuborishi mumkin.",
+        "Ombudsmanning xulosasida quyidagi tavsiyalar nazarda tutilishi mumkin:",
+        "ishning tashkilot yoki mansabdor shaxs tomonidan oxiriga yetkazilishi zarurligi;",
+        "tashkilotning yoki mansabdor shaxsning qarori oʻzgartirilishi yoxud bekor qilinishi kerakligi;",
+        "tashkilotning yoki mansabdor shaxsning qarori asoslanishi zarurligi;",
+        "tashkilot yoki mansabdor shaxs qoʻshimcha qaror qabul qilishi kerakligi.",
+        "Ombudsmanning xulosasida boshqa tavsiyalar ham boʻlishi mumkin.",
+        "Ombudsmanning xulosasini olgan tashkilot yoki mansabdor shaxs uni koʻrib chiqishi va bir oydan kechiktirmay asoslantirilgan javob yuborishi shart."
+      ]
+    },
+    {
+      "header": "28-modda. Ombudsman taʼsir choralarining turlari",
+      "paragraphs": [
+        "Ogohlantirish, taqdimnoma, iltimosnoma va talabnoma Ombudsmanning taʼsir choralaridir."
+      ]
+    },
+    {
+      "header": "29-modda. Ogohlantirish",
+      "paragraphs": [
+        "Inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikning buzilishiga yoʻl qoʻymaslik haqidagi ogohlantirish Ombudsman tomonidan tashkilotlarga va mansabdor shaxslarga yozma ravishda eʼlon qilinadi.",
+        "Ombudsman mansabdor shaxsga ogohlantirish eʼlon qilinganligi toʻgʻrisida uning yuqori turuvchi organiga (mansabdor shaxsiga) xabar qilishga haqli."
+      ]
+    },
+    {
+      "header": "30-modda. Taqdimnoma",
+      "paragraphs": [
+        "Inson huquqlari va erkinliklari toʻgʻrisidagi qonunchilikning aniqlangan buzilishlarini, ularga imkon beruvchi sabablar va shart-sharoitlarni bartaraf etish haqidagi koʻrib chiqilishi majburiy boʻlgan taqdimnoma Ombudsman tomonidan tashkilotlarning qonunchilik buzilishlarini bartaraf etish yuzasidan vakolat berilgan rahbarlariga kiritiladi.",
+        "Taqdimnoma kechiktirmay koʻrib chiqilishi lozim va koʻrilgan choralar toʻgʻrisida Ombudsmanga, agar boshqa muddat belgilanmagan boʻlsa, oʻn besh kundan kechiktirmay yozma shaklda xabar qilinishi kerak."
+      ]
+    },
+    {
+      "header": "31-modda. Iltimosnoma",
+      "paragraphs": [
+        "Harakatlarida (harakatsizligida) inson huquqlari va erkinliklari buzilganligi aniqlangan shaxslarni javobgarlikka tortish toʻgʻrisida tashkilotlarga Ombudsman tomonidan iltimosnoma kiritiladi."
+      ]
+    },
+    {
+      "header": "32-modda. Talabnoma",
+      "paragraphs": [
+        "Harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarga amalga oshirilgan monitoring tashriflari davomida aniqlangan qiynoqqa solish hollarini bartaraf etish hamda ushbu hollarning oldini olish maqsadida Ombudsman tomonidan tegishli tashkilotlarga koʻrib chiqilishi majburiy boʻlgan talabnoma kiritiladi.",
+        "Talabnoma tezkorlik bilan koʻrib chiqilishi lozim va koʻrilgan choralar toʻgʻrisida Ombudsmanga, agar boshqa muddat belgilanmagan boʻlsa, oʻn kundan kechiktirmay yozma shaklda xabar qilinishi kerak."
+      ]
+    },
+    {
+      "header": "33-modda. Ombudsmanning qonunchilikni takomillashtirishga doir faoliyati",
+      "paragraphs": [
+        "Ombudsman Oʻzbekiston Respublikasining Konstitutsiyasiga muvofiq qonunchilik takliflarini qonunchilik tashabbusi tartibida Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasiga kiritishga haqli.",
+        "Ombudsman inson huquqlari va erkinliklari toʻgʻrisidagi qonunlar va boshqa normativ-huquqiy hujjatlar loyihalarini tayyorlash boʻyicha ishchi guruhlar faoliyatida ishtirok etishi, loyihalarning huquqiy ekspertizasini oʻtkazishi, shuningdek Oʻzbekiston Respublikasi Oliy Majlisi palatalarining majlislarida ishtirok etishi hamda muhokama etilayotgan qonun loyihalari yuzasidan takliflar va mulohazalar kiritishi mumkin."
+      ]
+    },
+    {
+      "header": "34-modda. Ombudsmanning inson huquqlari sohasida aholining huquqiy madaniyatini oshirishga doir faoliyati",
+      "paragraphs": [
+        "Ombudsman aholining inson huquqlari va erkinliklari sohasida Oʻzbekiston Respublikasi qonunlari, boshqa normativ-huquqiy hujjatlari va xalqaro shartnomalari, xalqaro huquqning umumeʼtirof etilgan prinsiplari hamda normalari toʻgʻrisidagi bilimi va xabardorligini oshirish chora-tadbirlarini amalga oshiradi.",
+        "Ombudsman inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish vositalarini, usullarini va mexanizmlarini oʻrgatishga qaratilgan maʼrifiy hamda taʼlim dasturlarini, ilmiy-amaliy tadbirlar va seminarlarni ishlab chiqish hamda amalga oshirishda ishtirok etadi."
+      ]
+    },
+    {
+      "header": "35-modda. Ombudsmanning parlament nazoratining boshqa subyektlari bilan hamkorligi",
+      "paragraphs": [
+        "Ombudsman jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqish, inson huquqlari va erkinliklari buzilganligi hollarini oʻz tashabbusiga koʻra tekshirish bilan bogʻliq materiallarni har chorakda umumlashtirib boradi.",
+        "Ombudsman jismoniy va yuridik shaxslarning murojaatlarini koʻrib chiqish bilan bogʻliq materiallarni umumlashtirish hamda inson huquqlari va erkinliklari, shuningdek jamiyat va davlat manfaatlari buzilishiga olib keluvchi sabablar hamda shart-sharoitlarni aniqlash natijalariga koʻra davlat organlari rahbarlarining axborotini eshitish masalasini koʻrib chiqish toʻgʻrisidagi taklif bilan Oʻzbekiston Respublikasi Oliy Majlisi palatalarining qoʻmitalariga murojaat qilishi mumkin.",
+        "Ombudsman Oʻzbekiston Respublikasi Oliy Majlisi palatalarining parlament nazoratini amalga oshirishga doir tadbirlarida ishtirok etishga, ularga koʻrib chiqilayotgan masalalar yuzasidan materiallar taqdim etishga haqlidir."
+      ]
+    },
+    {
+      "header": "36-modda. Ombudsmanning Oʻzbekiston Respublikasi Konstitutsiyaviy sudi bilan hamkorligi",
+      "paragraphs": [
+        "Ombudsman qonunga muvofiq Oʻzbekiston Respublikasining Konstitutsiyaviy sudiga murojaat qilish huquqiga ega.",
+        "Ombudsman Oʻzbekiston Respublikasi Konstitutsiyaviy sudining majlislarida ishtirok etishi mumkin va sud tomonidan koʻrib chiqilayotgan barcha masalalar yuzasidan oʻz nuqtai nazarini bayon etishga haqlidir."
+      ]
+    },
+    {
+      "header": "37-modda. Ombudsmanning Oʻzbekiston Respublikasi Oliy sudi bilan hamkorligi",
+      "paragraphs": [
+        "Ombudsman Oʻzbekiston Respublikasi Oliy sudi Plenumining inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish masalalari boʻyicha majlislarida ishtirok etishga hamda qonunchilikning qoʻllanilishi yuzasidan oʻz nuqtai nazarini bayon etishga haqli."
+      ]
+    },
+    {
+      "header": "38-modda. Ombudsmanning inson huquqlari boʻyicha milliy institutlar bilan hamkorligi",
+      "paragraphs": [
+        "Ombudsman oʻz faoliyatini amalga oshirishda inson huquqlari boʻyicha milliy institutlar, xususan Oʻzbekiston Respublikasi Oliy Majlisining Bola huquqlari boʻyicha vakili (Bolalar ombudsmani), Oʻzbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakil, Inson huquqlari boʻyicha Oʻzbekiston Respublikasi Milliy markazi bilan hamkorlik qiladi."
+      ]
+    },
+    {
+      "header": "39-modda. Ombudsmanning fuqarolik jamiyati institutlari bilan hamkorligi",
+      "paragraphs": [
+        "Ombudsman mamlakatni ijtimoiy-iqtisodiy rivojlantirish dasturlari va boshqa dasturlarni, shuningdek inson huquqlari, erkinliklari va qonuniy manfaatlari sohasidagi normativ-huquqiy hujjatlarni ishlab chiqish hamda amalga oshirishda fuqarolik jamiyati institutlari bilan hamkorlikni oʻz vazifalari doirasida amalga oshiradi.",
+        "Ombudsman oʻzi tomonidan shakllantiriladigan ishchi guruhlar va ekspertlar guruhlari, komissiyalar hamda boshqa jamoatchilik-maslahat organlari faoliyatida fuqarolik jamiyati institutlari vakillarining ishtirok etishi uchun zarur shart-sharoitlar yaratadi.",
+        "Ombudsman inson huquqlari, erkinliklari va qonuniy manfaatlariga taalluqli masalalar yuzasidan fuqarolik jamiyati institutlari bilan axborot almashinuvini qonunchilikda belgilangan tartibda amalga oshiradi.",
+        "Ombudsman fuqarolik jamiyati institutlari bilan birgalikda tadbirlar, maslahatlashuvlar va muzokaralar oʻtkazishi, shuningdek ular bilan bitimlar tuzishi mumkin."
+      ]
+    },
+    {
+      "header": "40-modda. Ombudsmanning inson huquqlari va erkinliklari sohasida xalqaro hamkorlikni rivojlantirishga doir faoliyati",
+      "paragraphs": [
+        "Ombudsman inson huquqlarini himoya qilish boʻyicha xalqaro tashkilotlarga aʼzo boʻlib kirishga, inson huquqlarini himoya qilish boʻyicha xalqaro tashkilotlar va xorijiy institutlar bilan hamkorlikni amalga oshirishga hamda rivojlantirishga haqli.",
+        "Ombudsman Oʻzbekiston Respublikasining inson huquqlari va erkinliklari sohasidagi xalqaro shartnomalari bajarilishi toʻgʻrisida inson huquqlarini himoya qilish boʻyicha xalqaro tashkilotlar hamda xorijiy institutlarning xabardorligini oshirishga koʻmaklashadi.",
+        "Ombudsman Oʻzbekiston Respublikasining inson huquqlari va erkinliklari sohasidagi xalqaro shartnomalarning bajarilishiga doir maʼruzalarini tayyorlashda ishtirok etadi."
+      ]
+    },
+    {
+      "header": "41-modda. Insonning konstitutsiyaviy huquqlari va erkinliklariga rioya etilishi boʻyicha komissiya",
+      "paragraphs": [
+        "Ombudsmanning zimmasiga yuklatilgan vazifalarni bajarish yuzasidan uning faoliyatiga koʻmaklashish maqsadida Ombudsmanning taqdimnomasiga asosan Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Kengashlari tomonidan Insonning konstitutsiyaviy huquqlari va erkinliklariga rioya etilishi boʻyicha komissiya tuzilishi mumkin.",
+        "Insonning konstitutsiyaviy huquqlari va erkinliklariga rioya etilishi boʻyicha komissiyaning faoliyati Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Kengashlari tomonidan tasdiqlanadigan Nizom bilan belgilanadi."
+      ]
+    },
+    {
+      "header": "42-modda. Ombudsmanning faoliyatiga koʻmaklashish",
+      "paragraphs": [
+        "Tashkilotlar va mansabdor shaxslar inson huquqlari va erkinliklari buzilganligiga taalluqli boʻlgan, Ombudsman tomonidan soʻralgan hujjatlarni, materiallarni hamda boshqa maʼlumotlarni taqdim etishi shart.",
+        "Ombudsman oʻz faoliyatiga doir masalalar boʻyicha tashkilotlarning rahbarlari va boshqa mansabdor shaxslar tomonidan darhol qabul qilinish huquqidan foydalanadi.",
+        "Faoliyati davlat sirlari va qonun bilan qoʻriqlanadigan boshqa sir bilan bogʻliq boʻlgan tashkilotlarga Ombudsmanning kirishi tartibi, shuningdek davlat sirlarini yoki qonun bilan qoʻriqlanadigan boshqa sirni tashkil etuvchi maʼlumotlarni Ombudsmanga taqdim etish Oʻzbekiston Respublikasining qonunchiligiga muvofiq amalga oshiriladi.",
+        "Ombudsmanning faoliyatiga toʻsqinlik qilish belgilangan tartibda javobgarlikka sabab boʻladi."
+      ]
+    },
+    {
+      "header": "43-modda. Ombudsmanning Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillari",
+      "paragraphs": [
+        "Hududlarda inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish, jismoniy va yuridik shaxslarning murojaatlarini qabul qilish hamda koʻrib chiqish, ularning buzilgan huquqlarini tiklashga koʻmaklashish uchun Ombudsmanning Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakili (bundan buyon matnda mintaqaviy vakil deb yuritiladi) doimiy asosda faoliyat yuritadi.",
+        "Mintaqaviy vakil Ombudsman tomonidan tayinlanadi. Unga Ombudsman tomonidan imzolanadigan guvohnoma beriladi.",
+        "Mintaqaviy vakil bevosita Ombudsmanga hisobdordir.",
+        "Mahalliy davlat hokimiyati organlari mintaqaviy vakil faoliyatiga koʻmaklashadi.",
+        "Mintaqaviy vakil hududda inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish holati toʻgʻrisida Ombudsman bilan kelishilgan holda har yili tegishincha Qoraqalpogʻiston Respublikasi Joʻqorgʻi Kengesiga, xalq deputatlari viloyatlar va Toshkent shahar Kengashlariga maʼruza taqdim etadi.",
+        "Mintaqaviy vakilning faoliyati Ombudsman tomonidan tasdiqlanadigan nizom bilan tartibga solinadi."
+      ]
+    },
+    {
+      "header": "44-modda. Mintaqaviy vakilning asosiy vazifalari",
+      "paragraphs": [
+        "Mintaqaviy vakilning asosiy vazifalari quyidagilardan iborat:",
+        "tegishli hududda inson huquqlari va erkinliklariga rioya etilishi monitoringini tashkil etish va oʻtkazish;",
+        "tegishli hududda yashovchi jismoniy va yuridik shaxslarning murojaatlarini qabul qilish hamda koʻrib chiqish, ularning buzilgan huquqlari, erkinliklari va qonuniy manfaatlarini tiklashda koʻmaklashish;",
+        "oʻz tashabbusi bilan yoki murojaat etuvchining iltimosiga koʻra murojaatni ekspertlar, mutaxassislar va manfaatdor tashkilotlar vakillari ishtirokida koʻrib chiqishni tashkil etish;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslar bilan uchrashuvlar va suhbatlar oʻtkazish;",
+        "inson huquqlari, erkinliklari va qonuniy manfaatlariga rioya etish hamda ularni himoya qilish sohasidagi axborot-maʼrifiy ishlarni mahalliy davlat hokimiyati organlari, ommaviy axborot vositalari vakillari va fuqarolik jamiyatining boshqa institutlari bilan birgalikda amalga oshirish."
+      ]
+    },
+    {
+      "header": "45-modda. Mintaqaviy vakilning huquqlari",
+      "paragraphs": [
+        "Mintaqaviy vakil quyidagi huquqlarga ega:",
+        "inson huquqlari va erkinliklari buzilganligi haqidagi xabarlarni tashkilotlar va mansabdor shaxslar bilan birgalikda tekshirish;",
+        "tegishli hududdagi tashkilotlarning inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish masalalarini koʻrib chiqish bilan bogʻliq majlislarida ishtirok etish;",
+        "tegishli hududdagi tashkilotlarga va mansabdor shaxslar huzuriga moneliksiz kirish;",
+        "murojaatni uning mohiyatiga koʻra hal qilishga vakolatli boʻlgan tegishli hududdagi tashkilotga yoki mansabdor shaxsga yuborish;",
+        "aniqlanishi lozim boʻlgan holatlarni tekshirishda koʻmaklashishni soʻrab tegishli hududdagi tashkilotlar va mansabdor shaxslarga murojaat qilish;",
+        "aniqlanishi lozim boʻlgan holatlarni tekshirish uchun tashkilotlarning vakillarini va mansabdor shaxslarni taklif etish;",
+        "oʻz vakolatiga taalluqli masalalar yuzasidan tegishli hududdagi tashkilotlardan va mansabdor shaxslardan statistika maʼlumotlarini, tahliliy materiallarni, xulosalarni va boshqa maʼlumotlarni soʻrash hamda olish;",
+        "murojaatni koʻrib chiqishni sababini koʻrsatgan holda rad etish.",
+        "Mintaqaviy vakil qonunchilikka muvofiq boshqa huquqlarga ham ega boʻlishi mumkin."
+      ]
+    },
+    {
+      "header": "46-modda. Mintaqaviy vakilning majburiyatlari",
+      "paragraphs": [
+        "Mintaqaviy vakil:",
+        "Oʻzbekiston Respublikasining Konstitutsiyasiga, ushbu Qonunga va qonun hujjatlariga rioya etishi, oʻz zimmasiga yuklatilgan vazifalarni bajarishi;",
+        "Ombudsmanning topshiriqlarini oʻz vaqtida va sifatli bajarishi;",
+        "oʻz faoliyati toʻgʻrisida Ombudsmanga hisobot taqdim etib borishi;",
+        "davlat sirlarini yoki qonun bilan qoʻriqlanadigan boshqa sirni tashkil etuvchi maʼlumotlarni muhofaza qilish toʻgʻrisidagi qonunchilik talablariga rioya etishi;",
+        "fuqarolarning huquqlari, erkinliklari va qonuniy manfaatlari buzilganligi hollarini tekshirayotganda maʼlum boʻlib qolgan, murojaat etuvchining va boshqa shaxslarning shaxsga doir maʼlumotlarini ularning roziligisiz oshkor qilmasligi;",
+        "murojaat etuvchiga uning murojaatini koʻrib chiqish natijalarini xabar qilishi shart.",
+        "Mintaqaviy vakilning zimmasida qonunchilikka muvofiq boshqa majburiyatlar ham boʻlishi mumkin."
+      ]
+    },
+    {
+      "header": "47-modda. Ombudsmanning qiynoqqa solish hollarining oldini olish boʻyicha vakolatlari",
+      "paragraphs": [
+        "Ombudsman, uning oʻrinbosari va mintaqaviy vakillari harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarga istalgan vaqtda, moneliksiz va dastlab xabar bermasdan monitoring tashriflarini amalga oshiradi.",
+        "Ombudsman, uning oʻrinbosari va mintaqaviy vakillari harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarga monitoring tashriflarini amalga oshirish chogʻida:",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslarning soni haqida axborot oladi;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslarni saqlash va ular bilan muomalada boʻlish shart-sharoitlarini oʻrganadi;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda saqlanayotgan shaxslar bilan, shuningdek ushbu joylar maʼmuriyatining xodimlari bilan uchrashuvlar va suhbatlar, shu jumladan xoli uchrashuvlar hamda suhbatlar oʻtkazadi. Bunda, zarur boʻlganda, mazkur uchrashuvlar va suhbatlar jarayoni borishining bayonnomasi yuritiladi, texnika vositalaridan foydalaniladi;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarda shaxsning saqlanishi qonuniyligini tasdiqlovchi hujjatlar bilan tanishadi va, zarur boʻlganda, ulardan koʻchirma nusxalar oladi;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylar maʼmuriyatiga mazkur joylarda saqlanayotgan shaxsni tibbiy tekshiruvdan oʻtkazish, unga tibbiy, psixologik va boshqa yordam koʻrsatish yuzasidan talabnoma kiritadi. Mazkur tadbirlar oʻtkazilayotganda ushbu shaxsning roziligi bilan hozir boʻlishi mumkin;",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylarning maʼmuriyati rahbarlaridan mazkur joylarda saqlanayotgan shaxslarning huquqlari, erkinliklari va qonuniy manfaatlarini taʼminlash masalalari yuzasidan tushuntirishlar oladi.",
+        "Ombudsman:",
+        "harakatlanish erkinligi cheklangan shaxslar saqlanadigan joylar maʼmuriyatining gʻayriqonuniy harakatlariga (harakatsizligiga) chek qoʻyish uchun zudlik bilan choralar koʻradi;",
+        "harakatlanish erkinligi cheklangan shaxslarni saqlash shart-sharoitlari toʻgʻrisida xulosa tuzadi va uni tegishli tashkilotlarga yoki mansabdor shaxslarga yuboradi;",
+        "tegishli tashkilotlarga ularning qiynoqqa solish hollarining oldini olishga doir faoliyatini takomillashtirish boʻyicha tavsiyalar va takliflar kiritadi;",
+        "qiynoqqa solish hollarini bartaraf etish boʻyicha tegishli tashkilotlarga talabnoma kiritadi.",
+        "Ombudsman saqlanayotgan shaxslar oʻz ixtiyori bilan chiqib keta olmaydigan boshqa joylarda ham qiynoqqa solish hollarining oldini olish boʻyicha ushbu moddaning ikkinchi va uchinchi qismlarida nazarda tutilgan choralarni, Ombudsman oʻrinbosari va mintaqaviy vakillari esa ushbu moddaning ikkinchi qismida nazarda tutilgan choralarni koʻradi."
+      ]
+    },
+    {
+      "header": "48-modda. Ombudsman huzuridagi Qiynoqqa solish va boshqa shafqatsiz, gʻayriinsoniy yoki qadr-qimmatni kamsituvchi muomala hamda jazo turlarini qoʻllash hollarining oldini olish boʻyicha jamoatchilik guruhlari",
+      "paragraphs": [
+        "Ombudsmanning qiynoqqa solish hollarining oldini olish boʻyicha faoliyatiga koʻmaklashish maqsadida Ombudsman tomonidan Qiynoqqa solish va boshqa shafqatsiz, gʻayriinsoniy yoki qadr-qimmatni kamsituvchi muomala hamda jazo turlarini qoʻllash hollarining oldini olish boʻyicha jamoatchilik guruhlari (bundan buyon matnda Jamoatchilik guruhlari deb yuritiladi) tashkil etiladi.",
+        "Jamoatchilik guruhlari, qoida tariqasida, inson huquqlari boʻyicha milliy institutlar ekspertlari, nodavlat notijorat tashkilotlari va fuqarolik jamiyatining boshqa institutlari vakillaridan iborat tarkibda shakllantiriladi. Bunda Jamoatchilik guruhi aʼzolarining kamida qirq foizini ayollar tashkil etishi kerak.",
+        "Ombudsman Jamoatchilik guruhlari faoliyatiga umumiy rahbarlik qiladi hamda ularning vazifalarini belgilaydi."
+      ]
+    },
+    {
+      "header": "49-modda. Jamoatchilik guruhlari aʼzolari faoliyatining kafolatlari",
+      "paragraphs": [
+        "Jamoatchilik guruhlari aʼzolari oʻz vazifalarini bajarishi munosabati bilan oʻzlariga maʼlum boʻlib qolgan holatlar toʻgʻrisida guvohlik berishga yoki bu holatlarni biron-bir tarzda oshkor etishga majbur qilinishi mumkin emas. Bu kafolat shaxs Jamoatchilik guruhi tarkibidan chiqqanidan keyin ham amal qiladi."
+      ]
+    },
+    {
+      "header": "50-modda. Jamoatchilik guruhlarining faoliyatini tashkil etish",
+      "paragraphs": [
+        "Jamoatchilik guruhlarining faoliyatini tashkil etish bilan bogʻliq xarajatlar Oʻzbekiston Respublikasining Davlat budjeti mablagʻlari hisobidan qonunchilikda belgilangan tartibda amalga oshiriladi."
+      ]
+    },
+    {
+      "header": "51-modda. Ombudsman Devoni",
+      "paragraphs": [
+        "Ombudsman faoliyati Ombudsman Devoni tomonidan taʼminlanadi.",
+        "Ombudsman Devoni davlat muassasasi shaklidagi yuridik shaxs boʻlib, oʻz hisob-kitob varagʻiga va boshqa hisobvaraqlariga, oʻz nomi yozilgan hamda Oʻzbekiston Respublikasi Davlat gerbining tasviri tushirilgan muhrga va blankalarga ega boʻladi.",
+        "Ombudsman Devonining tuzilmasi va uning xodimlarining shtat birligi Oʻzbekiston Respublikasi Oliy Majlisi palatalarining qoʻshma qarori bilan tasdiqlanadi.",
+        "Ombudsman Devoni toʻgʻrisidagi nizom Ombudsman tomonidan tasdiqlanadi.",
+        "Ombudsman faoliyatining moliyaviy, moddiy-texnika va boshqa taʼminoti Oʻzbekiston Respublikasining Davlat budjeti mablagʻlari hisobidan amalga oshiriladi hamda unda alohida satrda nazarda tutiladi."
+      ]
+    },
+    {
+      "header": "52-modda. Ombudsman va uning oʻrinbosarining transportda imtiyozli yurish huquqi",
+      "paragraphs": [
+        "Ombudsman va uning oʻrinbosari qonunchilikda belgilangan tartibda Oʻzbekiston Respublikasi hududida havo, temir yoʻl, avtomobil yoʻlovchilar transportida (bundan taksi va shahar yoʻlovchilar transporti mustasno) imtiyozli yurish huquqiga ega."
+      ]
+    },
+    {
+      "header": "53-modda. Ombudsman toʻgʻrisidagi qonunchilikni buzganlik uchun javobgarlik",
+      "paragraphs": [
+        "Ombudsman toʻgʻrisidagi qonunchilikni buzganlikda aybdor shaxslar belgilangan tartibda javobgar boʻladi."
+      ]
+    },
+    {
+      "header": "54-modda. Oʻzbekiston Respublikasining ayrim qonun hujjatlariga oʻzgartirish va qoʻshimchalar kiritish, shuningdek ayrim qonun hujjatlarini oʻz kuchini yoʻqotgan deb topish",
+      "paragraphs": [
+        "Oʻzbekiston Respublikasining quyidagi qonun hujjatlariga oʻzgartirish va qoʻshimchalar kiritilsin:",
+        "1. Oʻzbekiston Respublikasining 1997-yil 25-aprelda qabul qilingan 409-I-sonli Qonuni bilan tasdiqlangan Oʻzbekiston Respublikasining Jinoyat-ijroiya kodeksiga (Oʻzbekiston Respublikasi Oliy Majlisining Axborotnomasi, 1997-yil, № 6, 175-modda; 2003-yil, № 9-10, 149-modda; 2004-yil, № 1-2, 18-modda; Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2007-yil, № 6, 248-modda, № 9, 422-modda, № 12, 595-modda; 2008-yil, № 4, 187-modda, № 12, 636, 641-moddalar; 2009-yil, № 4, 136-modda, № 12, 470-modda; 2010-yil, № 9, 334-modda; 2012-yil, № 9/1, 238-modda; 2014-yil, № 9, 244-modda; 2015-yil, № 8, 310-modda; 2017-yil, № 3, 47-modda, № 10, 605-modda; 2019-yil, № 3, 165-modda, № 5, 267-modda, № 8, 469-modda, № 9, 588, 592-moddalar, № 12, 880-modda; 2020-yil, № 6, 337-modda; 2021-yil, 4-songa ilova, № 11, 1061-modda, № 12, 1193-modda; 2022-yil, № 5, 464-modda; 2023-yil, № 2, 104-modda, № 3, 187-modda, № 4, 269-modda; 2024-yil, № 2, 115-modda, № 8, 818, 823, 828-moddalar) quyidagi oʻzgartirishlar kiritilsin:",
+        "1) 18-moddaning ikkinchi qismi quyidagi tahrirda bayon etilsin:",
+        "“Shikoyatlarni koʻrib chiqish, shuningdek fuqarolarning huquqlari, erkinliklari va qonuniy manfaatlari buzilganligi hollarini oʻz tashabbusi bilan tekshirish chogʻida Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman), uning oʻrinbosari, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillari, Oʻzbekiston Respublikasi Oliy Majlisining Bola huquqlari boʻyicha vakili (Bolalar ombudsmani) hamda Oʻzbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakil jazoni ijro etish muassasalariga moneliksiz kirish huquqiga ega”;",
+        "2) 79² -modda birinchi qismining ikkinchi jumlasi quyidagi tahrirda bayon etilsin:",
+        "“Ombudsman qutisi tegishincha faqat Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) yoki uning Devoni xodimlari tomonidan, Oʻzbekiston Respublikasi Oliy Majlisining Bola huquqlari boʻyicha vakili (Bolalar ombudsmani) yoki uning kotibiyati xodimlari tomonidan ochiladi”.",
+        "2. Oʻzbekiston Respublikasining 2003-yil 29-avgustda qabul qilingan “Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasining Reglamenti toʻgʻrisida”gi 522-II-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisining Axborotnomasi, 2003-yil, № 9-10, 136-modda; Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2007-yil, № 4, 163-modda, № 7, 326-modda; 2008-yil, № 12, 637-modda; 2009-yil, № 4, 136-modda; 2011-yil, № 4, 101-modda; 2013-yil, № 4, 95-modda; 2014-yil, № 4, 86-modda, № 5, 130-modda; 2015-yil, № 12, 452-modda; 2016-yil, № 9, 276-modda; 2017-yil, № 6, 300-modda, № 9, 510-modda; 2018-yil, № 1, 4-modda, № 4, 224-modda, № 7, 431-modda; 2019-yil, № 1, 1-modda, № 3, 157-modda, № 5, 261, 265-moddalar, № 8, 468-modda, № 9, 588-modda, № 12, 884-modda; 2020-yil, № 8, 488-modda; 2021-yil, 4-songa ilova, № 11, 1061-modda; 2022-yil, № 10, 983-modda; 2023-yil, № 12, 1003-modda; 2024-yil, № 2, 109-modda) 33³ -moddasi quyidagi tahrirda bayon etilsin:"
+      ]
+    },
+    {
+      "header": "“ 33³ -modda. Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) maʼruzalarini koʻrib chiqish",
+      "paragraphs": [
+        "Qonunchilik palatasi har yili, hisobot yilidan keyingi yilning 15-fevralidan kechiktirmay oʻz majlisida Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzani eshitadi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzada qiynoqqa solish va boshqa shafqatsiz, gʻayriinsoniy yoki qadr-qimmatni kamsituvchi muomala hamda jazo turlarini qoʻllash hollarining oldini olish boʻyicha amalga oshirilgan ishlar ham aks ettiriladi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruza dastlabki tarzda fraksiyalar tomonidan koʻrib chiqiladi.",
+        "Qonunchilik palatasi majlisida Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzasini muhokama qilish Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) chiqishi bilan boshlanadi, maʼruzadan soʻng fraksiyalarning vakillari soʻzga chiqadi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzani eshitish yakunlari boʻyicha Qonunchilik palatasi qaror qabul qiladi, qaror qabul qilingan kundan eʼtiboran oʻn kun ichida Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakiliga (ombudsmanga) va Senatga yuboriladi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) Qonunchilik palatasiga inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish yuzasidan huquqiy, tashkiliy, ijtimoiy-iqtisodiy va boshqa chora-tadbirlar koʻrishga qaratilgan maxsus maʼruzani taqdim etishga haqli.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish yuzasidan huquqiy, tashkiliy, ijtimoiy-iqtisodiy va boshqa chora-tadbirlar koʻrishga qaratilgan maxsus maʼruzasini koʻrib chiqish tartibi Qonunchilik palatasining Reglamenti bilan belgilanadi”.",
+        "3. Oʻzbekiston Respublikasining 2003-yil 29-avgustda qabul qilingan “Oʻzbekiston Respublikasi Oliy Majlisi Senatining Reglamenti toʻgʻrisida”gi 523-II-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisining Axborotnomasi, 2003-yil, № 9-10, 137-modda; Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2007-yil, № 4, 163-modda; 2009-yil, № 4, 136-modda; 2011-yil, № 4, 101-modda; 2014-yil, № 4, 86-modda; 2015-yil, № 12, 452-modda; 2016-yil, № 9, 276-modda; 2017-yil, № 6, 300-modda, № 9, 510-modda; 2018-yil, № 1, 4-modda, № 4, 224-modda, № 7, 431-modda; 2019-yil, № 1, 1-modda, № 2, 47-modda, № 3, 162-modda, № 5, 261, 265-moddalar, № 8, 468-modda, № 12, 884-modda; 2020-yil, № 8, 488-modda; 2021-yil, № 1, 13-modda, 4-songa ilova, № 11, 1061-modda; 2024-yil, № 2, 109-modda) 32⁴ -moddasi quyidagi tahrirda bayon etilsin:"
+      ]
+    },
+    {
+      "header": "“ 32⁴ -modda. Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) maʼruzalarini koʻrib chiqish",
+      "paragraphs": [
+        "Senat har yili oʻz majlisida Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzani eshitadi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzada qiynoqqa solish va boshqa shafqatsiz, gʻayriinsoniy yoki qadr-qimmatni kamsituvchi muomala hamda jazo turlarini qoʻllash hollarining oldini olish boʻyicha amalga oshirilgan ishlar ham aks ettiriladi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruza dastlabki tarzda Senat qoʻmitalari tomonidan koʻrib chiqiladi.",
+        "Senat majlisida Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzasini muhokama qilish Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) chiqishi bilan boshlanadi, maʼruzadan soʻng Senat qoʻmitalarining vakillari soʻzga chiqadi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) faoliyati toʻgʻrisidagi maʼruzasini eshitish yakunlari boʻyicha Senat qaror qabul qiladi, qaror qabul qilingan kundan eʼtiboran oʻn kun ichida Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakiliga (ombudsmanga) va Qonunchilik palatasiga yuboriladi.",
+        "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) Senatga inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish yuzasidan huquqiy, tashkiliy, ijtimoiy-iqtisodiy va boshqa chora-tadbirlar koʻrishga qaratilgan maxsus maʼruzani taqdim etishga haqli.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning) inson huquqlari, erkinliklari va qonuniy manfaatlarini himoya qilish yuzasidan huquqiy, tashkiliy, ijtimoiy-iqtisodiy va boshqa chora-tadbirlar koʻrishga qaratilgan maxsus maʼruzasini koʻrib chiqish tartibi Senatning Reglamenti bilan belgilanadi”.",
+        "4. Oʻzbekiston Respublikasining 2011-yil 29-sentabrda qabul qilingan “Jinoyat ishini yuritish chogʻida qamoqda saqlash toʻgʻrisida”gi OʻRQ-298-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2011-yil, № 9, 251-modda; 2012-yil, № 9/1, 238-modda; 2019-yil, № 2, 47-modda, № 5, 267-modda, № 8, 469-modda, № 9, 592-modda; 2021-yil, 4-songa ilova, № 11, 1061-modda; 2022-yil, № 5, 464-modda) 23-moddasi quyidagi tahrirda bayon etilsin:"
+      ]
+    },
+    {
+      "header": "“23-modda. Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning), uning oʻrinbosarining, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillarining, Oʻzbekiston Respublikasi Oliy Majlisi Bola huquqlari boʻyicha vakilining (Bolalar ombudsmanining) hamda Oʻzbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakilning qamoqda saqlash joylariga borishi",
+      "paragraphs": [
+        "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman), uning oʻrinbosari, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillari (bundan buyon matnda mintaqaviy vakillar deb yuritiladi), Oʻzbekiston Respublikasi Oliy Majlisining Bola huquqlari boʻyicha vakili (Bolalar ombudsmani) hamda Oʻzbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakil qamoqda saqlash joylariga moneliksiz kirish, shuningdek ushlab turilgan yoki qamoqqa olingan shaxs bilan uchrashish va suhbatlar oʻtkazish huquqiga ega.",
+        "Qamoqda saqlash joyining maʼmuriyati Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakiliga (ombudsmanga), uning oʻrinbosariga, mintaqaviy vakillariga, Oʻzbekiston Respublikasi Oliy Majlisining Bola huquqlari boʻyicha vakiliga (Bolalar ombudsmaniga) hamda Oʻzbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakilga ushlab turilganlar, shuningdek qamoqqa olinganlar bilan moneliksiz va xoli uchrashish hamda suhbatlashish uchun zarur shart-sharoitlarni taʼminlashi shart.",
+        "Oʻzbekiston Respublikasi Oliy Majlisi Inson huquqlari boʻyicha vakilining (ombudsmanning), uning oʻrinbosarining, mintaqaviy vakillarining, Oʻzbekiston Respublikasi Oliy Majlisi Bola huquqlari boʻyicha vakilining (Bolalar ombudsmanining) hamda Oʻzbekiston Respublikasi Prezidenti huzuridagi Tadbirkorlik subyektlarining huquqlari va qonuniy manfaatlarini himoya qilish boʻyicha vakilning ushlab turilganlar va qamoqqa olinganlar bilan uchrashuvlari va suhbatlari qamoqda saqlash joyi xodimlari ularni koʻrib turadigan, lekin eshitmaydigan sharoitlarda xoli oʻtkaziladi”.",
+        "5. Oʻzbekiston Respublikasining 2013-yil 26-dekabrda qabul qilingan OʻRQ-360-sonli Qonuni bilan tasdiqlangan Oʻzbekiston Respublikasining Budjet kodeksi (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2013-yil, 12-songa 1-ilova; 2014-yil, № 9, 244-modda; 2015-yil, № 12, 452-modda; 2016-yil, № 12, 383, 385-moddalar; 2017-yil, № 6, 300-modda, № 10, 605-modda, № 12, 772-modda; 2018-yil, № 1, 1-modda, № 7, 431, 433-moddalar, № 12, 783-modda; 2019-yil, № 1, 1-modda, № 5, 265-modda, № 8, 470-modda, № 9, 588-modda, № 11, 791-modda, № 12, 884, 891-moddalar; 2020-yil, № 3, 203-modda, № 11, 652-modda, № 12, 691-modda; 2021-yil, № 1, 7, 13-moddalar, 4-songa ilova, № 8, 803, 804-moddalar, № 10, 973-modda, № 12, 1198-modda; 2022-yil, № 5, 464-modda, № 6, 577-modda; 2023-yil, № 4, 272-modda, № 11, 923-modda) 70-moddasi birinchi qismi 5-bandining yettinchi xatboshisi quyidagi tahrirda bayon etilsin:",
+        "“Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) Devonini”.",
+        "6. Oʻzbekiston Respublikasining 2017-yil 9-yanvarda qabul qilingan “Maʼmuriy qamoqni oʻtash tartibi toʻgʻrisida”gi OʻRQ-420-sonli Qonuni (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2017-yil, № 1, 2-modda; 2019-yil, № 12, 880-modda; 2021-yil, 4-songa ilova, № 11, 1061-modda; 2022-yil, № 10, 984-modda; 2023-yil, № 3, 185-modda; 2024-yil, № 3, 244-modda) 23-moddasi birinchi qismining oʻn birinchi xatboshisi quyidagi tahrirda bayon etilsin:",
+        "“maxsus qabulxonaga Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman), uning oʻrinbosari, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridagi mintaqaviy vakillari hamda Oʻzbekiston Respublikasi Korrupsiyaga qarshi kurashish agentligi xodimlari moneliksiz kirishini va ularning xavfsizligini taʼminlashi”.",
+        "7. Oʻzbekiston Respublikasining 2020-yil 6-yanvarda qabul qilingan “Davlat boji toʻgʻrisida”gi OʻRQ-600-sonli Qonuniga (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2020-yil, № 1, 1-modda, № 3, 201-modda, № 5, 298-modda, № 10, 593-modda, № 12, 691-modda; 2021-yil, № 1, 13-modda, 4-songa ilova, № 7, 661-modda, № 8, 800, 803-moddalar, № 10, 968-modda; 2022-yil, № 2, 76-modda, № 3, 214, 216-moddalar, № 4, 340-modda, № 5, 463, 464, 467-moddalar, № 12, 1186-modda; 2023-yil, № 2, 103-modda, № 3, 186-modda, № 4, 265, 269-moddalar, № 6, 444, 445-moddalar, № 7, 538-modda, № 9, 710-modda; 2024-yil, № 1, 5, 6, 7-moddalar, № 2, 101, 105, 107, 108, 111, 112-moddalar, № 7, 628-modda, № 8, 819, 823, 831-moddalar) quyidagi oʻzgartirish va qoʻshimchalar kiritilsin:",
+        "1) 8-modda birinchi qismi:",
+        "45-bandining toʻrtinchi xatboshisi quyidagi tahrirda bayon etilsin:",
+        "“ogʻir ahvolga tushib qolgan va ogʻir ahvolga tushib qolish xavfi yuqori boʻlgan shaxslar hamda oilalar manfaatlarini koʻzlab berilgan daʼvolar, arizalar va shikoyatlar yuzasidan”;",
+        "quyidagi mazmundagi 46-band bilan toʻldirilsin:",
+        "“46) Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) — fuqarolar manfaatlarini koʻzlab beriladigan arizalar va daʼvolar bilan sudga murojaat qilganda”;",
+        "2) 10-moddaning birinchi qismi quyidagi mazmundagi 20-band bilan toʻldirilsin:",
+        "“20) Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) — fuqarolar manfaatlarini koʻzlab beriladigan arizalar bilan sudga murojaat qilganda”.",
+        "Quyidagilar oʻz kuchini yoʻqotgan deb topilsin:",
+        "1) Oʻzbekiston Respublikasining 1997-yil 24-aprelda qabul qilingan “Oliy Majlisning Inson huquqlari boʻyicha vakili (ombudsman) toʻgʻrisida”gi 392-I-sonli Qonuni (Oʻzbekiston Respublikasi Oliy Majlisining Axborotnomasi, 1997-yil, № 4-5, 102-modda);",
+        "2) Oʻzbekiston Respublikasining 2004-yil 27-avgustda qabul qilingan “Oliy Majlisning Inson huquqlari boʻyicha vakili (ombudsman) toʻgʻrisida”gi Oʻzbekiston Respublikasining Qonuniga oʻzgartishlar va qoʻshimchalar kiritish haqida”gi 669-II-sonli Qonuni (Oʻzbekiston Respublikasi Oliy Majlisining Axborotnomasi, 2004-yil, № 9, 169-modda);",
+        "3) Oʻzbekiston Respublikasi Oliy Majlisining 2004-yil 27-avgustda qabul qilingan “Yangi tahrirdagi “Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonunini amalga kiritish haqida”gi 670-II-sonli Qarori (Oʻzbekiston Respublikasi Oliy Majlisining Axborotnomasi, 2004-yil, № 9, 170-modda);",
+        "4) Oʻzbekiston Respublikasining 2017-yil 29-avgustda qabul qilingan “Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman) toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonuniga oʻzgartish va qoʻshimchalar kiritish haqida”gi OʻRQ-441-sonli Qonuni (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2017-yil, № 8, 385-modda);",
+        "5) Oʻzbekiston Respublikasining 2019-yil 14-martda qabul qilingan “Mahkumlarning hamda qamoqda saqlanayotgan shaxslarning huquqlarini himoya qilish mexanizmlari takomillashtirilishi munosabati bilan Oʻzbekiston Respublikasining ayrim qonun hujjatlariga oʻzgartish va qoʻshimchalar kiritish toʻgʻrisida”gi OʻRQ-530-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2019-yil, № 3, 165-modda) 2-moddasi;",
+        "6) Oʻzbekiston Respublikasining 2019-yil 4-sentabrda qabul qilingan “Saylov toʻgʻrisidagi qonun hujjatlari takomillashtirilishi munosabati bilan Oʻzbekiston Respublikasining ayrim qonun hujjatlariga oʻzgartish va qoʻshimchalar kiritish haqida”gi OʻRQ-563-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2019-yil, № 9, 588-modda) 8-moddasi;",
+        "7) Oʻzbekiston Respublikasining 2021-yil 21-aprelda qabul qilingan “Oʻzbekiston Respublikasining ayrim qonun hujjatlariga oʻzgartishlar kiritish toʻgʻrisida”gi OʻRQ-683-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2021-yil, 4-songa ilova) 73-moddasi;",
+        "8) Oʻzbekiston Respublikasining 2024-yil 19-fevralda qabul qilingan “Yangi tahrirdagi Oʻzbekiston Respublikasi Konstitutsiyasi qabul qilinganligi munosabati bilan Oʻzbekiston Respublikasining ayrim qonun hujjatlariga Oʻzbekiston Respublikasi Oliy Majlisining faoliyatini takomillashtirishga qaratilgan oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida”gi OʻRQ-909-sonli Qonunining (Oʻzbekiston Respublikasi Oliy Majlisi palatalarining Axborotnomasi, 2024-yil, № 2, 109-modda) 2-moddasi."
+      ]
+    },
+    {
+      "header": "55-modda. Ushbu Qonunning ijrosini, yetkazilishini, mohiyati va ahamiyati tushuntirilishini taʼminlash",
+      "paragraphs": [
+        "Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman), Oʻzbekiston Respublikasi Adliya vazirligi va boshqa manfaatdor tashkilotlar ushbu Qonunning ijrosini, ijrochilarga yetkazilishini hamda mohiyati va ahamiyati aholi oʻrtasida tushuntirilishini taʼminlasin."
+      ]
+    },
+    {
+      "header": "56-modda. Qonunchilikni ushbu Qonunga muvofiqlashtirish",
+      "paragraphs": [
+        "Oʻzbekiston Respublikasi Vazirlar Mahkamasi:",
+        "hukumat qarorlarini ushbu Qonunga muvofiqlashtirsin;",
+        "respublika ijro etuvchi hokimiyat organlari ushbu Qonunga zid boʻlgan oʻz normativ-huquqiy hujjatlarini qayta koʻrib chiqishlari va bekor qilishlarini taʼminlasin."
+      ]
+    },
+    {
+      "header": "57-modda. Ushbu Qonunning kuchga kirishi",
+      "paragraphs": [
+        "Ushbu Qonun rasmiy eʼlon qilingan kundan eʼtiboran kuchga kiradi."
+      ]
+    }
+  ]
+}

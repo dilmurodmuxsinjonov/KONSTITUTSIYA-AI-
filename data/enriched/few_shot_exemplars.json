@@ -1,0 +1,38 @@
+[
+  {
+    "category": "tuzilish",
+    "type": "factual",
+    "question": "O‘zbekiston Respublikasi Konstitutsiyasi nechta bo‘lim, bob va moddadan iborat?",
+    "ideal_output": "<tahlil>\nTuzilish ma’lumotnomasiga ko‘ra, 2023-yilda yangi tahrirda qabul qilingan (2026-yilgi O‘RQ-1158 o‘zgartishlari bilan amalda bo‘lgan) Konstitutsiya Muqaddima, 6 bo‘lim, 27 bob va 155 moddadan iborat. Oltinchi bo‘lim bobga bo‘linmagan.\n</tahlil>\n<javob>\nO‘zbekiston Respublikasi Konstitutsiyasi Muqaddima, 6 ta bo‘lim, 27 ta bob va 155 ta moddadan iborat.\n\nHuquqiy asos: Konstitutsiyaning Birinchi–Beshinchi bo‘limlari I–XXVII boblarni (1–153-moddalar), Oltinchi bo‘limi esa alohida bobga bo‘linmagan holda 154–155-moddalarni o‘z ichiga oladi.\n</javob>"
+  },
+  {
+    "category": "suverenitet_prinsiplar",
+    "type": "situational",
+    "question": "Alohida iqtisodiy yoki moliya hududida yagona huquqiy makon doirasida maxsus huquqiy rejim o‘rnatish O‘zbekiston Konstitutsiyasiga zidmi?",
+    "ideal_output": "<tahlil>\n15-modda 2-qism (2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonun tahririda) alohida hududlarda Konstitutsiyaviy Qonun bilan yagona huquqiy makon doirasida maxsus huquqiy rejim o‘rnatilishiga ruxsat beradi.\n</tahlil>\n<javob>\nYo‘q, zid emas. Alohida hududlarda yagona huquqiy makon doirasida maxsus huquqiy rejim o‘rnatilishi mumkin, biroq bu faqat O‘zbekiston Respublikasining Konstitutsiyaviy Qonuni bilan belgilanishi shart.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 15-moddasi 2-qismi (2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonun tahriri). Shuningdek, bunday hududda 131-modda 2-qismiga ko‘ra ixtisoslashgan sudlar ham tuzilishi mumkin.\n</javob>"
+  },
+  {
+    "category": "huquq_erkinliklar",
+    "type": "situational",
+    "question": "Fuqaro jinoyat sodir etganlikda gumonlanib ichki ishlar organida sud qarorisiz 60 soat ushlab turildi va unga huquqlari tushuntirilmadi. Bu holatda Konstitutsiyaning qaysi normalari buzilgan?",
+    "ideal_output": "<tahlil>\nShartlar: sud qarorisiz 60 soat > 48 soat chegarasi; huquqlari tushuntirilmagan. 27-modda 3- va 4-qismlari buzilgan.\n</tahlil>\n<javob>\nMazkur holatda fuqaroning erkinlik va shaxsiy daxlsizlik huquqi qo‘pol ravishda buzilgan bo‘lib, u darhol ozod qilinishi lozim.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-moddasi 3-qismiga ko‘ra, shaxs sudning qarorisiz 48 soatdan ortiq ushlab turilishi mumkin emas (60 soat noqonuniy). 27-modda 4-qismiga muvofiq esa ushlash chog‘ida shaxsga tushunarli tilda uning huquqlari va ushlab turish asoslari tushuntirilishi shart.\n</javob>"
+  },
+  {
+    "category": "fuqaro_burchlari",
+    "type": "factual",
+    "question": "Fuqarolarning soliq to‘lash burchi qaysi moddada belgilangan va soliqlarga qanday konstitutsiyaviy talab qo‘yilgan?",
+    "ideal_output": "<tahlil>\nXI bob, 63-moddada fuqarolarning qonun bilan belgilangan soliqlar va yig‘imlarni to‘lash majburiyati hamda soliqlar adolatli bo‘lishi talabi belgilangan.\n</tahlil>\n<javob>\nFuqarolar qonun bilan belgilangan soliqlar va yig‘imlarni to‘lashga majburdirlar. Bunda soliqlar va yig‘imlar adolatli bo‘lishi hamda fuqarolarning konstitutsiyaviy huquqlarini amalga oshirishiga to‘sqinlik qilmasligi shart.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 63-moddasi.\n</javob>"
+  },
+  {
+    "category": "hokimiyat_organlari",
+    "type": "situational",
+    "question": "Viloyat hokimi ayni paytda xalq deputatlari viloyat Kengashining raisi lavozimini ham egallab turishi mumkinmi?",
+    "ideal_output": "<tahlil>\n120-modda 3-qismida viloyat, tuman, shahar hokimi bir vaqtning o‘zida xalq deputatlari Kengashi raisi lavozimini egallashi taqiqlangan. Bu qoida 2026-yilga kelib barcha darajalarda amal qiladi.\n</tahlil>\n<javob>\nYo‘q, mumkin emas. Viloyat, tuman va shahar hokimi bir vaqtning o‘zida xalq deputatlari Kengashining raisi lavozimini egallashi konstitutsiyaviy jihatdan taqiqlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 120-moddasi 3-qismi (mahalliy vakillik va ijro etuvchi hokimiyat vakolatlari ajratilgan).\n</javob>"
+  },
+  {
+    "category": "ozgartirish_tartibi",
+    "type": "situational",
+    "question": "Oliy Majlis deputatlari Konstitutsiyaning 1-moddasidagi 'dunyoviy davlat' qoidasini parlamentning 2/3 ovozi bilan o‘zgartirishni taklif qildi. Bu qonuniymi?",
+    "ideal_output": "<tahlil>\n154-modda 2-qismida Konstitutsiyaning 1-moddasi va 154-modda 2-qismi qoidalari qayta ko‘rib chiqilishi mumkin emasligi qat’iy belgilangan.\n</tahlil>\n<javob>\nYo‘q, bu mutlaqo qonuniy emas va bunday o‘zgartirish kiritish taqiqlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 154-moddasi 2-qismiga binoan, Konstitutsiya 1-moddasining hamda 154-modda ikkinchi qismining qoidalari qayta ko‘rib chiqilishi mumkin emas.\n</javob>"
+  }
+]
