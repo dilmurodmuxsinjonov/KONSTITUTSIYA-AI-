@@ -9,12 +9,13 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.core.text_uz import normalize_uz
+from app.core.text_uz import normalize_query_uz, normalize_uz
 from app.knowledge.retriever import RetrievalResult
 
 _CJK_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]+")
 _TAHLIL_RE = re.compile(r"<tahlil>\s*(.*?)\s*</tahlil>", flags=re.S | re.I)
 _JAVOB_RE = re.compile(r"<javob>\s*(.*?)\s*</javob>", flags=re.S | re.I)
+_STRAY_TAG_RE = re.compile(r"(?:</?(?:tahlil|javob)>?|/(?:tahlil|javob)>)", flags=re.I)
 
 
 @dataclass
@@ -45,9 +46,9 @@ class ConstitutionalVerifier:
         if m_j:
             javob = m_j.group(1).strip()
         else:
-            # Strip partial/unclosed tags if model finished without </javob>
+            # Strip partial/unclosed tags if model finished without </javob> or emitted stray /javob>
             javob = _TAHLIL_RE.sub("", raw_text)
-            javob = re.sub(r"</?(?:tahlil|javob)>", "", javob, flags=re.I).strip()
+        javob = _STRAY_TAG_RE.sub("", javob).strip()
 
         # Strip any accidental CJK/foreign tokens
         javob = _CJK_RE.sub("", javob).strip()
@@ -56,21 +57,40 @@ class ConstitutionalVerifier:
 
     def verify(self, raw_llm_output: str, question: str, retrieval: RetrievalResult) -> VerificationResult:
         tahlil, javob = self.parse_xml_blocks(raw_llm_output)
-        norm_q = normalize_uz(question).lower()
+        norm_q = normalize_query_uz(question).lower()
         norm_ans = normalize_uz(javob)
 
         # Remove literal placeholder "X-modda" if model echoed prompt instructions
         javob = re.sub(r"\bX-modda\b\.?", "", javob).strip()
+        # Guard against unprompted O'RQ-1158 / fabricated date injection when none of the 5 amended articles (15, 109, 131, 134, 151) were asked/retrieved
+        retrieved_nums = {ra.article_number for ra in retrieval.articles}
+        amended_set = {15, 109, 131, 134, 151}
+        if not (retrieved_nums & amended_set) and "1158" not in norm_q and "2026" not in norm_q:
+            javob = re.sub(
+                r"[^.!?\n]*O['‘’ʻ`]?RQ-1158[^.!?\n]*[.!?]\s*",
+                "",
+                javob,
+                flags=re.I,
+            ).strip()
         norm_ans = normalize_uz(javob)
 
-        # 1. Extract article citations (supports single "27-modda", grouped "29-, 141- va 142-moddalari", ranges "59–64-moddalar")
+        # 1. Extract Constitution article citations (supports "27-modda", grouped "27-, 28-, 29-, 41-, 55-moddalari", ranges "59–64-moddalar")
+        # Strip external Code/Law article mentions (e.g. "Fuqarolik kodeksi 395-modda", "JPK 23-modda") before validating Constitution 1..155 articles
+        ans_const_only = re.sub(
+            r"(?:fuqarolik\s+kodeksi|jinoyat[- ]protsessual\s+kodeksi|jinoyat\s+kodeksi|"
+            r"ma'muriy\s+javobgarlik\s+to'g'risidagi\s+kodeks|mehnat\s+kodeksi|oila\s+kodeksi|"
+            r"saylov\s+kodeksi|jpk|mjtk|o'rq-\d+|qaror|qonun)[^.\n;]{0,60}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?\s*-\s*modda\w*",
+            " ",
+            norm_ans,
+            flags=re.I,
+        )
         found_nums: list[int] = []
-        for m in re.finditer(r"\b(\d{1,3})\s*-\s*modda", norm_ans, flags=re.I):
+        for m in re.finditer(r"\b(\d{1,3})\s*-\s*modda", ans_const_only, flags=re.I):
             found_nums.append(int(m.group(1)))
-        for grp in re.finditer(r"((?:\b\d{1,3}\s*[-–,]?\s*(?:va|hamda)?\s*)+)modda", norm_ans, flags=re.I):
+        for grp in re.finditer(r"((?:\b\d{1,3}\s*[-–]?\s*,?\s*(?:va|hamda)?\s*)+)modda", ans_const_only, flags=re.I):
             for num_s in re.findall(r"\b(\d{1,3})\b", grp.group(1)):
                 found_nums.append(int(num_s))
-        for rng in re.finditer(r"\b(\d{1,3})\s*[–-]\s*(\d{1,3})\s*-\s*modda", norm_ans, flags=re.I):
+        for rng in re.finditer(r"\b(\d{1,3})\s*[–-]\s*(\d{1,3})\s*-\s*modda", ans_const_only, flags=re.I):
             a_start, a_end = int(rng.group(1)), int(rng.group(2))
             if 1 <= a_start < a_end <= 155 and (a_end - a_start) <= 10:
                 found_nums.extend(range(a_start, a_end + 1))

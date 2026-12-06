@@ -132,3 +132,137 @@ def split_clauses_uz(query: str, max_clauses: int = 4) -> list[str]:
     if norm not in cleaned:
         cleaned.insert(0, norm)
     return cleaned[:max_clauses]
+
+
+# Common informal / typo / apostrophe-dropped Uzbek words -> canonical Latin forms
+_COLLOQUIAL_WORD_MAP: dict[str, str] = {
+    "agr": "agar",
+    "agarda": "agar",
+    "bolsam": "bo'lsam",
+    "bolsang": "bo'lsang",
+    "bolsangiz": "bo'lsangiz",
+    "bolsa": "bo'lsa",
+    "bolib": "bo'lib",
+    "boladi": "bo'ladi",
+    "bolgan": "bo'lgan",
+    "bolmasa": "bo'lmasa",
+    "bolish": "bo'lish",
+    "bolishi": "bo'lishi",
+    "bolim": "bo'lim",
+    "bolimda": "bo'limda",
+    "sotuchu": "sotuvchi",
+    "sotuvchu": "sotuvchi",
+    "sotuvci": "sotuvchi",
+    "son": "so'ng",
+    "song": "so'ng",
+    "keyn": "keyin",
+    "qolga": "qo'lga",
+    "qolimda": "qo'limda",
+    "qolidan": "qo'lidan",
+    "qol": "qo'l",
+    "ogirlagan": "o'g'irlagan",
+    "ogirlangan": "o'g'irlangan",
+    "ogirlik": "o'g'irlik",
+    "ogri": "o'g'ri",
+    "oz": "o'z",
+    "ozim": "o'zim",
+    "ozimni": "o'zimni",
+    "ozini": "o'zini",
+    "oziga": "o'ziga",
+    "ozgarish": "o'zgarish",
+    "ozgartirish": "o'zgartirish",
+    "ozgartish": "o'zgartish",
+    "ozbekiston": "o'zbekiston",
+    "togri": "to'g'ri",
+    "togrisida": "to'g'risida",
+    "soroq": "so'roq",
+    "sorov": "so'rov",
+    "sorash": "so'rash",
+    "soradi": "so'radi",
+    "sorasa": "so'rasa",
+    "tolash": "to'lash",
+    "tolov": "to'lov",
+    "tolamasa": "to'lamasa",
+    "korsatma": "ko'rsatma",
+    "korib": "ko'rib",
+    "kora": "ko'ra",
+    "otkazish": "o'tkazish",
+    "qoyish": "qo'yish",
+    "qoyilgan": "qo'yilgan",
+    "malumot": "ma'lumot",
+    "etibor": "e'tibor",
+    "taminlash": "ta'minlash",
+    "hibis": "hibs",
+    "hibisga": "hibsga",
+    "militsa": "militsiya",
+    "militso": "militsiya",
+    "pasportni": "pasportini",
+    "xakda": "haqida",
+    "haqda": "haqida",
+    "kerek": "kerak",
+    "kereg": "kerak",
+    "mumkun": "mumkin",
+    "mumkunmi": "mumkinmi",
+    "qonuni": "qonuniy",
+    "qonunimi": "qonuniymi",
+}
+
+_LEGAL_IDIOM_EXPANSIONS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (
+        re.compile(r"(qo'lga\s+ol|ushlab\s+tur|ushlash|olib\s+ket|hibs)", re.I),
+        "shaxsiy daxlsizlik ushlab turish 48 soat ushlash sababi advokat gumon qilinuvchi",
+    ),
+    (
+        re.compile(r"(o'g'irla|o'g'ri|birovning\s+mulk|soxta\s+sot|aldab\s+sot|insofli\s+egallovchi)", re.I),
+        "aybsizlik prezumpsiyasi o'z aybsizligini isbotlashga majbur emas jinoiy yo'l bilan topilgan mulkni bila turib olish insofli egallovchi zararni undirish",
+    ),
+    (
+        re.compile(r"(bo'ynimga\s+qo'y|majburlab\s+iqror|o'ziga\s+qarshi|guvohlik\s+ber|tan\s+olish|qiynoq)", re.I),
+        "aybsizlik prezumpsiyasi o'ziga va yaqin qarindoshlariga qarshi ko'rsatma bermaslik qiynoq taqiqi iqrorlik yagona dalil",
+    ),
+    (
+        re.compile(r"(uy.*buz|snos|ko'chir|uydan\s+chiqar|mulkni\s+tortib)", re.I),
+        "uy-joy daxlsizligi sud qarorisiz mahrum etmaslik oldindan va teng qiymatda kompensatsiya",
+    ),
+    (
+        re.compile(r"(ishdan\s+hayda|oylik\s+berma|majbur.*ish|pasport.*olib|homilador)", re.I),
+        "mehnat huquqi majburiy mehnat taqiqi ish haqi homiladorlik sababli ishdan bo'shatish taqiqi",
+    ),
+    (
+        re.compile(r"(telefon|sms|yozishma|telegram|chat|akkaunt|parol|eshit|tingla).*(tekshir|och|tintuv|ko'r|sir|parol|buz)", re.I),
+        "shaxsiy hayot yozishmalar telefon orqali so'zlashuv siri sud qarori tintuv",
+    ),
+    (
+        re.compile(r"(shartnoma|pulni\s+qaytar|firibgar|aldab|kartadan\s+yech|kredit|bank)", re.I),
+        "xususiy mulk himoyasi insofli sotib oluvchi zararni qoplash sud orqali himoyalanish bank siri",
+    ),
+)
+
+
+def normalize_query_uz(text: str) -> str:
+    """Normalize Cyrillic/apostrophes and repair common informal/typo Uzbek tokens for retrieval."""
+    norm = normalize_uz(text)
+    if not norm:
+        return ""
+    repaired_tokens: list[str] = []
+    for tok in re.split(r"(\s+|[,.;:!?()]+)", norm):
+        low = tok.lower()
+        if low in _COLLOQUIAL_WORD_MAP:
+            rep = _COLLOQUIAL_WORD_MAP[low]
+            if tok[:1].isupper() and tok.isalpha():
+                rep = rep.capitalize()
+            repaired_tokens.append(rep)
+        else:
+            repaired_tokens.append(tok)
+    repaired = "".join(repaired_tokens)
+    repaired = re.sub(r"\s+([,.;:!?])", r"\1", repaired)
+    return re.sub(r"\s+", " ", repaired).strip()
+
+
+def expand_legal_idioms_uz(repaired_query: str) -> list[str]:
+    """Return supplementary formal legal phrases triggered by everyday situational expressions."""
+    expansions: list[str] = []
+    for pat, phrase in _LEGAL_IDIOM_EXPANSIONS:
+        if pat.search(repaired_query):
+            expansions.append(phrase)
+    return expansions

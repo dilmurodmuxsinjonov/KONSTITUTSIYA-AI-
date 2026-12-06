@@ -1,5 +1,5 @@
 {
-  "total_laws": 25,
+  "total_laws": 36,
   "laws": [
     {
       "doc_id": "-6449033",
@@ -175,6 +175,83 @@
       "title": "1992-yilgi Eski Tahrirdagi Konstitutsiya (faqat 1992-vs-2026 qiyosiy nazorat va gallyutsinatsiya filtri uchun)",
       "clause_count": 129,
       "file": "data/legal_library/konstitutsiya_1992_eski_tahrir_arxiv.json"
+    },
+    {
+      "doc_id": "-111460",
+      "slug": "jinoyat_protsessual_kodeksi",
+      "title": "OʻZBEKISTON RESPUBLIKASINING JINOYAT-PROTSESSUAL KODEKSI",
+      "clause_count": 773,
+      "file": "data/legal_library/jinoyat_protsessual_kodeksi.json"
+    },
+    {
+      "doc_id": "-111189",
+      "slug": "fuqarolik_kodeksi_1_qism",
+      "title": "OʻZBEKISTON RESPUBLIKASINING FUQAROLIK KODEKSI",
+      "clause_count": 386,
+      "file": "data/legal_library/fuqarolik_kodeksi_1_qism.json"
+    },
+    {
+      "doc_id": "-180552",
+      "slug": "fuqarolik_kodeksi_2_qism",
+      "title": "OʻZBEKISTON RESPUBLIKASINING FUQAROLIK KODEKSI",
+      "clause_count": 811,
+      "file": "data/legal_library/fuqarolik_kodeksi_2_qism.json"
+    },
+    {
+      "doc_id": "-111453",
+      "slug": "jinoyat_kodeksi",
+      "title": "OʻZBEKISTON RESPUBLIKASINING JINOYAT KODEKSI",
+      "clause_count": 406,
+      "file": "data/legal_library/jinoyat_kodeksi.json"
+    },
+    {
+      "doc_id": "-97664",
+      "slug": "mamuriy_javobgarlik_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Maʼmuriy javobgarlik toʻgʻrisidagi kodeksi",
+      "clause_count": 674,
+      "file": "data/legal_library/mamuriy_javobgarlik_kodeksi.json"
+    },
+    {
+      "doc_id": "-6257288",
+      "slug": "mehnat_kodeksi_2022",
+      "title": "Oʻzbekiston Respublikasining Mehnat kodeksi",
+      "clause_count": 594,
+      "file": "data/legal_library/mehnat_kodeksi_2022.json"
+    },
+    {
+      "doc_id": "-104720",
+      "slug": "oila_kodeksi",
+      "title": "OʻZBEKISTON RESPUBLIKASINING OILA KODEKSI",
+      "clause_count": 220,
+      "file": "data/legal_library/oila_kodeksi.json"
+    },
+    {
+      "doc_id": "-4704",
+      "slug": "istemolchilar_huquqlari_qonun",
+      "title": "Isteʼmolchilarning huquqlarini himoya qilish toʻgʻrisida",
+      "clause_count": 33,
+      "file": "data/legal_library/istemolchilar_huquqlari_qonun.json"
+    },
+    {
+      "doc_id": "-3027843",
+      "slug": "ichki_ishlar_organlari_qonun",
+      "title": "Ichki ishlar organlari toʻgʻrisida",
+      "clause_count": 53,
+      "file": "data/legal_library/ichki_ishlar_organlari_qonun.json"
+    },
+    {
+      "doc_id": "-2509996",
+      "slug": "murojaatlar_togrisida_qonun",
+      "title": "Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida",
+      "clause_count": 31,
+      "file": "data/legal_library/murojaatlar_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-4396419",
+      "slug": "shaxsga_doir_malumotlar_qonun",
+      "title": "Shaxsga doir maʼlumotlar toʻgʻrisida",
+      "clause_count": 37,
+      "file": "data/legal_library/shaxsga_doir_malumotlar_qonun.json"
     }
   ]
 }

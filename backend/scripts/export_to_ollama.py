@@ -8,10 +8,10 @@ from __future__ import annotations
 
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
-import httpx
 import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -21,11 +21,11 @@ BASE_MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
 LORA_DIR = ROOT / "models" / "lora" / "konstitutsiya-qwen3-4b-lora"
 MERGED_DIR = ROOT / "models" / "merged" / "konstitutsiya-qwen3-4b-ft"
 GGUF_DIR = ROOT / "models" / "gguf"
-GGUF_F16 = GGUF_DIR / "konstitutsiya-qwen3-4b-ft-f16.gguf"
-CONVERTER_SCRIPT = ROOT / "backend" / "scripts" / "convert_hf_to_gguf.py"
+GGUF_Q8 = GGUF_DIR / "konstitutsiya-qwen3-4b-ft-q8_0.gguf"
+SCRATCH_CONVERTER = pathlib.Path(
+    r"C:\Users\dilmu\.gemini\antigravity\brain\ede507de-2485-49a7-883e-60f983307c70\scratch\llama_conv\convert_hf_to_gguf.py"
+)
 MODELFILE_FT = ROOT / "Modelfile.4b.ft"
-
-CONVERTER_URL = "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/convert_hf_to_gguf.py"
 
 
 def find_ollama() -> str:
@@ -36,8 +36,14 @@ def find_ollama() -> str:
 
 
 def main() -> None:
+    force = "--force" in sys.argv
     if not LORA_DIR.exists():
         raise FileNotFoundError(f"LoRA adapter not found at {LORA_DIR}")
+
+    if force and MERGED_DIR.exists():
+        shutil.rmtree(MERGED_DIR)
+    if force and GGUF_Q8.exists():
+        GGUF_Q8.unlink()
 
     MERGED_DIR.mkdir(parents=True, exist_ok=True)
     GGUF_DIR.mkdir(parents=True, exist_ok=True)
@@ -62,40 +68,37 @@ def main() -> None:
     else:
         print(f"1) Merged model already exists at {MERGED_DIR}")
 
-    # 2. Download pure-Python convert_hf_to_gguf.py from llama.cpp
-    if not CONVERTER_SCRIPT.exists():
-        print("2) Downloading llama.cpp convert_hf_to_gguf.py...")
-        r = httpx.get(CONVERTER_URL, timeout=30.0, follow_redirects=True)
-        r.raise_for_status()
-        CONVERTER_SCRIPT.write_text(r.text, encoding="utf-8")
+    # 2. Locate llama.cpp convert_hf_to_gguf.py
+    if not SCRATCH_CONVERTER.exists():
+        raise FileNotFoundError(f"convert_hf_to_gguf.py topilmadi: {SCRATCH_CONVERTER}")
 
-    # 3. Convert HF -> GGUF F16 (or BF16)
-    if not GGUF_F16.exists():
-        print("3) Converting merged HF model to GGUF (f16)...")
+    # 3. Convert HF -> GGUF Q8_0 (high accuracy, fits 100% in 8 GB GPU at ~4.96 GB total VRAM)
+    if not GGUF_Q8.exists():
+        print("3) Converting merged HF model to GGUF (q8_0)...")
         subprocess.run(
             [
                 sys.executable,
-                str(CONVERTER_SCRIPT),
+                str(SCRATCH_CONVERTER),
                 str(MERGED_DIR),
                 "--outfile",
-                str(GGUF_F16),
+                str(GGUF_Q8),
                 "--outtype",
-                "f16",
+                "q8_0",
             ],
             check=True,
         )
     else:
-        print(f"3) GGUF F16 already exists at {GGUF_F16}")
+        print(f"3) GGUF Q8_0 already exists at {GGUF_Q8}")
 
-    # 4. Write Modelfile & register/quantize in Ollama
+    # 4. Write Modelfile & register in Ollama
     modelfile_content = (
-        f"FROM {GGUF_F16.as_posix()}\n\n"
+        f"FROM {GGUF_Q8.as_posix()}\n"
         "PARAMETER temperature 0.05\n"
         "PARAMETER top_p 0.85\n"
         "PARAMETER top_k 20\n"
         "PARAMETER repeat_penalty 1.07\n"
-        "PARAMETER num_ctx 4096\n"
-        "PARAMETER num_predict 420\n\n"
+        "PARAMETER num_ctx 4608\n"
+        "PARAMETER num_predict 520\n\n"
         'SYSTEM """Sen O‘zbekiston Respublikasi Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, '
         'lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha rasmiy huquqiy ekspert lokal AI agentsan.\n'
         'QAT’IY QOIDALAR:\n'
@@ -108,9 +111,9 @@ def main() -> None:
     MODELFILE_FT.write_text(modelfile_content, encoding="utf-8")
 
     ollama_exe = find_ollama()
-    print("4) Importing & quantizing konstitutsiya-uz-ft:4b (Q4_K_M) in Ollama...")
+    print("4) Registering konstitutsiya-uz-ft:4b (Q8_0) in Ollama...")
     subprocess.run(
-        [ollama_exe, "create", "konstitutsiya-uz-ft:4b", "-q", "Q4_K_M", "-f", str(MODELFILE_FT)],
+        [ollama_exe, "create", "konstitutsiya-uz-ft:4b", "-f", str(MODELFILE_FT)],
         check=True,
     )
     print("SUCCESS! Registered `konstitutsiya-uz-ft:4b` in Ollama.")

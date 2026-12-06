@@ -286,30 +286,44 @@ def main() -> None:
     for q_txt, th, ans in core_law_qa:
         examples.append(make_example(q_txt, th, ans, "constitutional_laws"))
 
-    # Auto-extract key articles from the 24 active constitutional/organic laws (excluding 1992 archive)
+    # Auto-extract key citizen-rights & structural articles from 35 active laws/codes (excluding 1992 archive)
     manifest_data = json.loads((ROOT / "data" / "legal_library" / "manifest.json").read_text(encoding="utf-8"))
+    code_priority_kws = (
+        "aybsizlik", "ushlab", "qamoq", "advokat", "o'ziga qarshi", "insofli egallovchi",
+        "jinoiy yo'l bilan", "zararni undirish", "iste'molchi", "majburiy mehnat",
+        "homilador", "murojaat", "shaxsga doir", "tintuv", "ichki ishlar xodimi",
+    )
+    major_code_slugs = {
+        "jinoyat_protsessual_kodeksi", "fuqarolik_kodeksi_1_qism", "fuqarolik_kodeksi_2_qism",
+        "jinoyat_kodeksi", "mamuriy_javobgarlik_kodeksi", "mehnat_kodeksi_2022", "oila_kodeksi",
+    }
     for law_meta in manifest_data["laws"]:
         slug = law_meta["slug"]
         if "1992" in slug or "plenum" in slug:
             continue
         law_obj = json.loads((ROOT / law_meta["file"]).read_text(encoding="utf-8"))
-        # Sample up to 3 core clauses per law (Article 1, middle, and key structural clause)
         clauses = [c for c in law_obj.get("clauses", []) if len(" ".join(c.get("paragraphs", []))) >= 90]
         if not clauses:
             continue
-        picks = [clauses[0]]
-        if len(clauses) > 4:
-            picks.append(clauses[len(clauses) // 3])
-            picks.append(clauses[(2 * len(clauses)) // 3])
+        if slug in major_code_slugs:
+            picks = [
+                c for c in clauses
+                if any(kw in normalize_uz(c["header"] + " " + " ".join(c["paragraphs"])).lower() for kw in code_priority_kws)
+            ][:6]
+        else:
+            picks = [clauses[0]]
+            if len(clauses) > 4:
+                picks.append(clauses[len(clauses) // 3])
+                picks.append(clauses[(2 * len(clauses)) // 3])
         for cl in picks:
             cl_body = truncate_clean(" ".join(cl["paragraphs"]), 900)
             examples.append(
                 make_example(
-                    f"QONUNCHILIK KONTEKSTI:\n[{law_obj['title']} ({law_obj['source_url']}) | {cl['header']}]\n{cl_body}\n\n"
-                    f"SAVOL: \"{law_obj['title']}\" qonunining {cl['header']} qismida qanday huquqiy tartib belgilangan?",
-                    f"Kontekstdagi '{law_obj['title']}' qonunining {cl['header']} normasi Konstitutsiyaviy qoidalar bilan uyg'un holda bayon qilinadi.",
-                    f"«{law_obj['title']}»ning {cl['header']} qoidasiga muvofiq: {truncate_clean(cl_body, 500)}\n\nHuquqiy asos: {law_obj['title']}, {cl['header']}.",
-                    "constitutional_laws",
+                    f"QONUNCHILIK KONTEKSTI:\n[{law_obj['title']} | {cl['header']}]\n{cl_body}\n\n"
+                    f"SAVOL: \"{law_obj['title']}\" hujjatining {cl['header']} qismida qanday huquqiy qoida belgilangan va u Konstitutsiya bilan qanday bog'liq?",
+                    f"Kontekstdagi '{law_obj['title']}' ({cl['header']}) qoidasi Konstitutsiyada kafolatlangan inson huquq va erkinliklarini amaliy mexanizm sifatida ta'minlaydi.",
+                    f"«{law_obj['title']}»ning {cl['header']} qoidasiga muvofiq: {truncate_clean(cl_body, 480)}\n\nHuquqiy asos: {law_obj['title']}, {cl['header']} (Konstitutsiya normalari bilan uyg‘un holda).",
+                    "codes_and_laws",
                 )
             )
 
@@ -442,8 +456,62 @@ def main() -> None:
             "64-modda: O'zbekiston Respublikasini himoya qilish — har bir fuqaroning burchi. Fuqarolar qonunda belgilangan tartibda harbiy yoki muqobil xizmatni o'tashga majburdirlar.",
             "O‘zbekiston Respublikasini himoya qilish — har bir fuqaroning burchidir. Qonunda belgilangan hollarda va tartibda fuqaro harbiy xizmat o‘rniga muqobil xizmatni o‘tashi mumkin.\n\nHuquqiy asos: Konstitutsiyaning 64-moddasi (shuningdek, 35-modda vijdon erkinligi).",
         ),
+        (
+            "mantiqiy_vaziyatli",
+            "Agar men telefon sotib olgan bo'lsam, sotuvchi menga uni sotgandan so'ng meni qo'lga olishsa va bu qurilma o'g'irlangan bo'lib chiqsa nima qilishim kerak bo'ladi?",
+            "1) Qo'lga olingan shaxs maqomi: 27-modda (ushlash sababi va huquqlar tushuntirilishi shart, sud qarorisiz max 48 soat) va 29-modda (ushlangan paytdan advokat, kerak bo'lsa davlat hisobidan). 2) Aybsizlik prezumpsiyasi va jinoiy javobgarlik chegarasi: 28-modda (o'z aybsizligingizni isbotlashga majbur emassiz, o'zingizga qarshi ko'rsatma bermaslik / sukut saqlash huquqi bor; shubhalar foydangizga) va JK 171-moddaga ko'ra faqat mulkning jinoiy yo'l bilan topilganini BILA TURIB olish javobgarlik keltiradi. 3) Halol sotib oluvchi huquqi: 41, 65 va 55-moddalar hamda FK 229/386-moddalari bo'yicha sud orqali sotuvchidan to'langan pul va zararni undirish.",
+            "1. Protsessual himoya: Qo‘lga olingan paytdan boshlab ushlash sababini tushuntirishni va advokat ishtirokini (zarur bo‘lsa davlat hisobidan bepul advokat) talab qiling; sud qarorisiz 48 soatdan ortiq ushlab turish taqiqlanadi (27-, 29-moddalar).\n2. Aybsizlik prezumpsiyasi: Siz o‘z aybsizligingizni isbotlashga majbur emassiz va o‘zingizga qarshi ko‘rsatma bermaslik huquqiga egasiz (28-modda). Jinoyat kodeksiga ko‘ra, faqat mulk o‘g‘irlanganini BILA TURIB olgan shaxsgina javobgar bo‘ladi.\n3. Halol xaridor huquqi: Sotib olish dalillarini (to‘lov cheki, yozishma) advokat orqali taqdim eting va aldagan sotuvchidan to‘langan pul hamda zararni sud orqali undiring (41-, 55-, 65-moddalar).\n\nHuquqiy asos: 27-modda, 28-modda, 29-modda, 41-modda, 55-modda, 65-modda (hamda JPK 23-modda, JK 171-modda).",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "agr men telefon sotib olgan bolsam sotuchu menga uni sotgandan son meni qolga olishsa , va bu qurilma ogirlagan bolib chiqsa nima qilishim kerak boladi",
+            "Noaniq/xatoli yozilgan savol tahlili: 'agar telefon sotib olgan bo'lsam, sotuvchidan so'ng qo'lga olishsa va qurilma o'g'irlangan chiqsa'. 31-modda (telefon so'zlashuv siri) bu yerga aloqador emas! Asosiy normalar: 27-modda (ushlash, 48 soat), 28-modda (aybsizlik prezumpsiyasi, o'z aybsizligini isbotlashga majbur emas), 29-modda (advokat), 41/55/65-moddalar (halol xaridorning mulkiy huquqi va sotuvchidan zarar undirish).",
+            "Avvalo xavotirlanmang va shaxsiy telefoningiz orqali so‘zlashuv siri emas, balki halol xaridor hamda ushlangan shaxs kafolatlari amal qiladi:\n1. Qo‘lga olingan paytdayoq ushlash asosini tushuntirishni va advokat bilan uchrashishni talab qiling (27-, 29-moddalar; sud qarorisiz 48 soatdan ortiq ushlash mumkin emas).\n2. Aybsizlik prezumpsiyasiga ko‘ra aybsizligingizni isbotlashga majbur emassiz va o‘zingizga qarshi ko‘rsatma bermaslik huquqiga egasiz; mulk o‘g‘irlanganini bilmasdan sotib olgan halol xaridor jinoiy javobgarlikka tortilmaydi (28-modda, JPK 23-modda, JK 171-modda).\n3. Advokat ishtirokida sotib olganingizni tasdiqlovchi chek/o‘tkazma/yozishmalarni ko‘rsating va sotuvchidan pulingizni sud orqali undiring (41-, 55-, 65-moddalar).\n\nHuquqiy asos: 27-modda, 28-modda, 29-modda, 41-modda, 55-modda, 65-modda.",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "Ko'chada ichki ishlar xodimi fuqaroni to'xtatib, hech qanday sud qarori va asoslarsiz shaxsiy telefonini ochib yozishmalarini tekshirishni talab qildi. Fuqaro telefonini ko'rsatishga majburmi?",
+            "31-modda 2-3-qismlar: yozishmalar, telefon orqali so'zlashuvlar va elektron xabarlar siri kafolatlanadi; ularni cheklashga va tintuvga faqat qonunga muvofiq hamda sud qarori asosida yo'l qo'yiladi. 27-modda va 55-modda: shaxsiy daxlsizlik va noqonuniy harakat ustidan sudga shikoyat.",
+            "Yo‘q, sud qarorisiz va qonunda belgilangan asoslarsiz fuqaro shaxsiy telefonidagi yozishma va xabarlarni ko‘rsatishga majbur emas. Har kimning yozishmalari, telefon so‘zlashuvlari va elektron xabarlari siri qonun bilan qo‘riqlanadi; ularni tekshirish yoki tintuv o‘tkazishga faqat qonunga muvofiq va sudning qaroriga asosan yo‘l qo‘yiladi.\n\nHuquqiy asos: Konstitutsiyaning 31-moddasi 2–3-qismlari (shuningdek, 27- va 55-moddalar).",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "Ish beruvchi yangi ishchini sinov muddatida 'ketib qolmasin' deb uning pasportini olib qo'ydi va ikki oylik oylik maoshini bermay majburiy ravishda qo'shimcha ishlatmoqda. Qaysi konstitutsiyaviy normalar buzilgan?",
+            "42-modda (munosib mehnat va haq olish), 44-modda (majburiy mehnat taqiqlanadi), 45-modda (dam olish huquqi), 32-modda (erkin harakatlanish). Mehnat kodeksiga ko'ra ham pasportni olib qo'yish va haq to'lamasdan majburiy ishlatish qat'iyan taqiqlanadi.",
+            "Ish beruvchi bir nechta asosiy konstitutsiyaviy huquqlarni qo‘pol ravishda buzgan: O‘zbekiston Respublikasida majburiy mehnat taqiqlanadi (44-modda), har kim adolatli va o‘z vaqtida mehnat haqi olish hamda dam olish huquqiga ega (42-, 45-moddalar). Fuqaroning shaxsini tasdiqlovchi hujjatini (pasportini) ushlab qolish va majburan ishlatish noqonuniy bo‘lib, mehnat inspeksiyasi hamda sudga murojaat qilish mumkin (55-modda).\n\nHuquqiy asos: Konstitutsiyaning 42-, 44-, 45- va 55-moddalari.",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "Fuqaroning bank plastik kartasidan kiberfiribgarlik yo'li bilan pul yechib olindi, bank esa 'bu bizning aybimiz emas' deb ma'lumot berishdan bosh tortdi. Fuqaroning qanday huquqlari bor?",
+            "41-modda (xususiy mulk va bank operatsiyalari/omonatlari siri, mulk daxlsizligi), 65-modda (xususiy mulk himoyasi), 55-modda (sud orqali himoya), 31-modda (o'ziga doir ma'lumotlar bilan tanishish huquqi).",
+            "Fuqaroning xususiy mulki daxlsiz bo‘lib, davlat himoyasidadir (41-, 65-moddalar). Shuningdek, har kim o‘ziga doir ma’lumotlar bilan tanishish (31-modda) va bank yoki firibgar xatti-harakatlari ustidan huquq-tartibot organlariga hamda sudga murojaat qilib, yetkazilgan zararni undirish huquqiga ega (55-modda).\n\nHuquqiy asos: Konstitutsiyaning 31-, 41-, 55- va 65-moddalari.",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "Vazirlik chiqargan ichki buyruq amaldagi Qonunga zid bo'lib, fuqaroning tadbirkorlik huquqini cheklab qo'ydi. Bu vaziyatda qaysi hujjat qo'llaniladi va fuqaro qayerga murojaat qilishi mumkin?",
+            "15-modda (Konstitutsiya va qonunlarning ustunligi), 16-modda (birorta qonun va normativ hujjat Konstitutsiyaga zid bo'lishi mumkin emas), 20-modda (qonunchilikdagi ziddiyat va noaniqliklar inson foydasiga hal etiladi), 65/67-modda (tadbirkorlik erkinligi), 55-modda (sud orqali shikoyat).",
+            "Konstitutsiya va qonunlarning ustunligi prinsipi (15-, 16-moddalar) amal qiladi: vazirlik buyrug‘i qonunga zid bo‘lsa, qonun va Konstitutsiya normalari ustun hisoblanadi. Qonunchilikdagi barcha ziddiyatlar va noaniqliklar inson foydasiga hal etiladi (20-modda). Fuqaro noqonuniy buyruqni haqiqiy emas deb topish va zararini qoplash uchun sudga murojaat qilishi mumkin (55-, 65-, 67-moddalar).\n\nHuquqiy asos: Konstitutsiyaning 15-, 16-, 20-, 55-, 65- va 67-moddalari.",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "16 yoshli o'smirni IIB xodimlari kechqurun ushlab, ota-onasi va advokatiga xabar bermasdan ertalabgacha so'roq qildi va aybni tan olish to'g'risida tilxat yozdirdi. Qanday buzilishlar bor?",
+            "27-modda (ushlashda huquqlarni tushunarli tilda tushuntirish), 28-modda (o'ziga qarshi ko'rsatma bermaslik, iqrorlik yagona dalil bo'la olmaydi), 29-modda (ushlangan paytdan advokat, davlat hisobidan yordam), 78-modda (bolaning huquqlari davlat himoyasida).",
+            "Bir qator konstitutsiyaviy kafolatlar buzilgan: ushlangan shaxsga ushlash sabablari va huquqlari darhol tushuntirilishi shart (27-modda); ushlangan paytdan boshlab advokat yordamidan foydalanish huquqi ta’minlanmagan (29-modda); o‘ziga qarshi ko‘rsatma bermaslik huquqi buzilib, yagona iqrorlik asosida ayblash mumkin emas (28-modda); voyaga yetmagan bolaning huquq va manfaatlari alohida himoyada bo‘lishi kerak edi (78-modda).\n\nHuquqiy asos: Konstitutsiyaning 27-, 28-, 29-, 55- va 78-moddalari.",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "Fuqaro o'ziga nisbatan qo'llanilgan qonun Konstitutsiyaga zid deb hisoblasa va barcha oddiy sud instansiyalaridan o'tgan bo'lsa, bevosita Konstitutsiyaviy sudga shikoyat qila oladimi?",
+            "133-modda 2-qism: Fuqarolar va yuridik shaxslar, agar sud orqali himoya qilishning boshqa barcha vositalaridan foydalanib bo'lingan bo'lsa, sudda ko'rib chiqilishi tugallangan muayyan ishda sud tomonidan o'ziga nisbatan qo'llanilgan qonunning Konstitutsiyaga muvofiqligini tekshirish to'g'risidagi shikoyat bilan Konstitutsiyaviy sudga murojaat qilishga haqli.",
+            "Ha, murojaat qilishga haqli. Agar sud orqali himoya qilishning barcha ichki vositalaridan foydalanib bo‘lingan bo‘lsa, fuqarolar sudda ko‘rib chiqilishi tugallangan muayyan ishda o‘ziga nisbatan qo‘llanilgan qonunning Konstitutsiyaga muvofiqligini tekshirish to‘g‘risidagi shikoyat bilan Konstitutsiyaviy sudga murojaat qilishlari mumkin.\n\nHuquqiy asos: Konstitutsiyaning 133-moddasi 2-qismi (hamda 55-modda).",
+        ),
+        (
+            "mantiqiy_vaziyatli",
+            "Tergov organining noqonuniy xatti-harakati va asossiz qamoqda saqlanishi natijasida fuqaro sog'lig'iga va obro'siga zarar yetdi, keyinchalik u sud tomonidan oqlandi. Zarar kimning hisobidan qoplanadi?",
+            "55-modda va 56-modda: Har kim davlat organlarining yoxud ular mansabdor shaxslarining qonunga xilof qarorlari, harakatlari yoki harakatsizligi tufayli yetkazilgan zararning o'rni davlat tomonidan qoplanishi huquqiga ega.",
+            "Yetkazilgan moddiy va ma’naviy zararning o‘rni davlat tomonidan qoplanishi kafolatlanadi. Konstitutsiyaga ko‘ra, har kim davlat organlarining yoxud ular mansabdor shaxslarining qonunga xilof qarorlari, harakatlari yoki harakatsizligi tufayli yetkazilgan zararning o‘rnini davlat tomonidan qoplashni sud orqali talab qilish huquqiga ega.\n\nHuquqiy asos: Konstitutsiyaning 55- va 56-moddalari.",
+        ),
     ]
-    for _ in range(2):
+    for _ in range(3):
         for cat, q_txt, th, ans in situational_cases:
             examples.append(make_example(q_txt, th, ans, f"situational_{cat}"))
 
