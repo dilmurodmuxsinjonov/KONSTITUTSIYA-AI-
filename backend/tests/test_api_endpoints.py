@@ -47,6 +47,13 @@ def test_api_contracts_status_articles_and_ask():
             assert 27 in data["cited_articles"]
             assert data["citations_detail"][0]["article_number"] == 27
 
+            r_pred = client.post("/api/v1/predict", json={"prompt": "Sud qarorisiz necha soat ushlab turish mumkin?"})
+            assert r_pred.status_code == 200
+            assert 27 in r_pred.json()["cited_articles"]
+
+            r_fav = client.get("/favicon.ico")
+            assert r_fav.status_code == 200
+
             r_oai = client.post(
                 "/v1/chat/completions",
                 json={"model": "konstitutsiya-uz", "messages": [{"role": "user", "content": "Sud qarorisiz necha soat?"}]},
