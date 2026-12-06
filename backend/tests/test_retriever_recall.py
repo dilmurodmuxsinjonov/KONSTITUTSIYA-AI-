@@ -48,3 +48,8 @@ def test_retriever_recall_on_40_etalon_questions():
     multi_res = retriever.retrieve(multi_q, top_k=5)
     multi_arts = {a.article_number for a in multi_res.articles}
     assert {80, 50}.issubset(multi_arts), f"Expected both 80 and 50 in multi-topic retrieval: {multi_arts}"
+
+    # Full-Codes Two-Pool retrieval check: JK 128/128¹ + Konstitutsiya 78 must be retrieved on 16-year-old consent query
+    jk_q = "16 yoshli qizni bilan 19 yoshli bola birga jinsiy aloqa qilishi mumkinmi ikkalasi ham rozi bo'lsa"
+    jk_res = retriever.retrieve(jk_q, top_k=4)
+    assert any("128" in n and "jinoyat kodeksi" in n.lower() for n in jk_res.supplementary_notes), jk_res.supplementary_notes
