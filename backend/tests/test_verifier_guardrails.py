@@ -85,3 +85,15 @@ def test_verifier_allows_code_article_and_grouped_constitution_cites():
     assert res.invalid_articles_caught == []
     assert "/javob>" not in res.clean_answer
     assert set([27, 28, 29, 41, 55]).issubset(set(res.cited_articles))
+
+
+def test_verifier_denies_178_modda_despite_yoqotish_substring():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = (
+        "<tahlil>MJTK</tahlil><javob>O'zbekiston Respublikasining Ma'muriy javobgarlik to'g'risidagi kodeksi "
+        "52-modda: sog'liqning yo'qotishga olib kelmagan yengil tan jarohati.\n\nHuquqiy asos: 52-modda.</javob>"
+    )
+    res = v.verify(raw, "O'zbekiston Konstitutsiyasining 178-moddasida yo'l harakati jarimasi qancha?", _mock_retrieval(59))
+    assert res.cited_articles == [154, 155]
+    assert "mavjud emas" in res.clean_answer.lower()
+    assert res.citations_detail and {c["article_number"] for c in res.citations_detail} == {154, 155}

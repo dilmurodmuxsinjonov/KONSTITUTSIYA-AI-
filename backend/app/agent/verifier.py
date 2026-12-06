@@ -77,9 +77,9 @@ class ConstitutionalVerifier:
         # 1. Extract Constitution article citations (supports "27-modda", grouped "27-, 28-, 29-, 41-, 55-moddalari", ranges "59–64-moddalar")
         # Strip external Code/Law article mentions (e.g. "Fuqarolik kodeksi 395-modda", "JPK 23-modda") before validating Constitution 1..155 articles
         ans_const_only = re.sub(
-            r"(?:fuqarolik\s+kodeksi|jinoyat[- ]protsessual\s+kodeksi|jinoyat\s+kodeksi|"
-            r"ma'muriy\s+javobgarlik\s+to'g'risidagi\s+kodeks|mehnat\s+kodeksi|oila\s+kodeksi|"
-            r"saylov\s+kodeksi|jpk|mjtk|o'rq-\d+|qaror|qonun)[^.\n;]{0,60}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?\s*-\s*modda\w*",
+            r"(?:fuqarolik\s+kodeksi?|jinoyat[- ]protsessual\s+kodeksi?|jinoyat\s+kodeksi?|"
+            r"ma'muriy\s+javobgarlik\s+to'g'risidagi\s+kodeksi?|mehnat\s+kodeksi?|oila\s+kodeksi?|"
+            r"saylov\s+kodeksi?|jpk|mjtk|o'rq-\d+|qaror|qonun)[^.\n;]{0,60}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?\s*-\s*modda\w*",
             " ",
             norm_ans,
             flags=re.I,
@@ -114,8 +114,10 @@ class ConstitutionalVerifier:
         valid_cited: list[int] = []
         invalid_cited: list[int] = []
 
-        # Allow mentioning a requested out-of-range number ONLY when stating it does not exist
-        denying_nonexistent = any(w in norm_ans.lower() for w in ("mavjud emas", "yo'q", "155 ta modda"))
+        # Allow mentioning a requested out-of-range number ONLY when stating it does not exist (whole-word match so "yo'qotish" doesn't match "yo'q")
+        denying_nonexistent = bool(
+            re.search(r"\bmavjud emas\b|\b155\s*ta modda\b|\byo'q\b", norm_ans.lower())
+        )
         for num in found_nums:
             if 1 <= num <= 155:
                 if num not in valid_cited:
@@ -147,6 +149,20 @@ class ConstitutionalVerifier:
                 javob = f"{javob}\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {top_art}-moddasi."
                 valid_cited.append(top_art)
 
+        # If question asked about >155 Constitutional article explicitly and answer failed to deny it, enforce clean denial
+        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
+        asks_external_code = any(
+            k in norm_q for k in ("jinoyat kodeks", "fuqarolik kodeks", "mjtk", "ma'muriy javobgarlik", "mehnat kodeks", "oila kodeks", "jpk")
+        )
+        if asked_invalid and not asks_external_code and (not denying_nonexistent or str(asked_invalid[0]) not in norm_ans):
+            javob = (
+                f"O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, "
+                f"unda {asked_invalid[0]}-modda mavjud emas.\n\n"
+                f"Huquqiy asos: Konstitutsiyaning Oltinchi bo‘limi 154–155-moddalar bilan yakunlanadi."
+            )
+            valid_cited = [154, 155]
+            needs_repair = False
+
         # 3. Attach official verbatim article quotes from 2026 DB
         citations_detail: list[dict[str, Any]] = []
         for art_n in valid_cited:
@@ -161,17 +177,6 @@ class ConstitutionalVerifier:
                         "amendment_note": art_row["amendments"][0] if art_row["amendments"] else "",
                     }
                 )
-
-        # If question asked about >155 article explicitly and model didn't catch it, enforce clean denial
-        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
-        if asked_invalid and not denying_nonexistent:
-            javob = (
-                f"O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, "
-                f"unda {asked_invalid[0]}-modda mavjud emas.\n\n"
-                f"Huquqiy asos: Konstitutsiyaning Oltinchi bo‘limi 154–155-moddalar bilan yakunlanadi."
-            )
-            valid_cited = [154, 155]
-            needs_repair = False
 
         return VerificationResult(
             clean_answer=javob,

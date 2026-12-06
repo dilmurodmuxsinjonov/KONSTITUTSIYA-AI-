@@ -3,63 +3,63 @@
   "total_questions": 40,
   "correct_count": 37,
   "accuracy_pct": 92.5,
-  "citation_hit_pct": 100.0,
-  "avg_total_score_out_of_12": 10.31,
-  "avg_latency_ms": 8178,
+  "citation_hit_pct": 97.5,
+  "avg_total_score_out_of_12": 10.23,
+  "avg_latency_ms": 7313,
   "by_category": {
     "1_umumiy_tuzilish": {
       "count": 6,
-      "accuracy_pct": 66.7,
-      "avg_score": 8.82,
-      "avg_latency_ms": 8357
+      "accuracy_pct": 83.3,
+      "avg_score": 9.39,
+      "avg_latency_ms": 8342
     },
     "2_suverenitet_prinsiplar": {
       "count": 6,
-      "accuracy_pct": 100.0,
-      "avg_score": 10.76,
-      "avg_latency_ms": 7638
+      "accuracy_pct": 83.3,
+      "avg_score": 9.83,
+      "avg_latency_ms": 6126
     },
     "3_huquq_erkinliklar": {
       "count": 6,
       "accuracy_pct": 100.0,
-      "avg_score": 10.98,
-      "avg_latency_ms": 9111
+      "avg_score": 10.5,
+      "avg_latency_ms": 7984
     },
     "4_fuqaro_burchlari": {
       "count": 4,
       "accuracy_pct": 100.0,
-      "avg_score": 10.77,
-      "avg_latency_ms": 7187
+      "avg_score": 10.72,
+      "avg_latency_ms": 6437
     },
     "5_jamiyat_shaxs": {
       "count": 3,
       "accuracy_pct": 100.0,
-      "avg_score": 9.85,
-      "avg_latency_ms": 7272
+      "avg_score": 10.14,
+      "avg_latency_ms": 8886
     },
     "6_davlat_hokimiyati": {
       "count": 4,
       "accuracy_pct": 75.0,
-      "avg_score": 9.67,
-      "avg_latency_ms": 9264
+      "avg_score": 9.8,
+      "avg_latency_ms": 6644
     },
     "7_uch_hokimiyat": {
       "count": 3,
       "accuracy_pct": 100.0,
-      "avg_score": 10.96,
-      "avg_latency_ms": 7193
+      "avg_score": 11.03,
+      "avg_latency_ms": 6209
     },
     "8_ozgartirish_tartibi": {
       "count": 2,
       "accuracy_pct": 100.0,
-      "avg_score": 10.65,
-      "avg_latency_ms": 7550
+      "avg_score": 10.18,
+      "avg_latency_ms": 6983
     },
     "9_mantiqiy_vaziyatli": {
       "count": 6,
       "accuracy_pct": 100.0,
-      "avg_score": 10.58,
-      "avg_latency_ms": 8701
+      "avg_score": 10.79,
+      "avg_latency_ms": 7705
     }
   },
   "details": [
@@ -68,7 +68,7 @@
       "category": "1_umumiy_tuzilish",
       "difficulty": "easy",
       "question": "Yangi tahrirdagi O'zbekiston Respublikasi Konstitutsiyasi nechta bo'lim, bob va moddadan iborat?",
-      "answer": "Huquqiy asos: 1-bo'lim: 1–18-moddalar (18 modda).",
+      "answer": "Huquqiy asos: 1-bo'lim (4 ta bob, 1–18-moddalar), 2-bo'lim (7 ta bob, 19–64-moddalar), 3-bo'lim (4 ta bob, 65–82-moddalar), 4-bo'lim (2 ta bob, 83–90-moddalar), 5-bo'lim (10 ta bob, 91–153-moddalar), 6-bo'lim (0 ta bob, 154–155-moddalar).",
       "reference_answer": "Muqaddima, 6 ta bo'lim, 27 ta bob va 155 ta moddadan iborat.",
       "required_articles": [
         1,
@@ -76,15 +76,31 @@
       ],
       "cited_articles": [
         18,
-        1
+        64,
+        82,
+        90,
+        153,
+        155,
+        1,
+        19,
+        65,
+        83,
+        91,
+        154,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
       ],
-      "is_correct": false,
-      "score_correctness": 1.97,
-      "score_citation": 1.5,
-      "score_completeness": 1.5,
-      "speed_bonus": 0.0,
-      "total_score": 4.97,
-      "latency_ms": 7170
+      "is_correct": true,
+      "score_correctness": 3.96,
+      "score_citation": 2.2,
+      "score_completeness": 2.0,
+      "speed_bonus": 1.42,
+      "total_score": 9.58,
+      "latency_ms": 8739
     },
     {
       "id": 2,
@@ -105,16 +121,16 @@
       "score_correctness": 4.23,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.65,
-      "total_score": 10.88,
-      "latency_ms": 5229
+      "speed_bonus": 1.67,
+      "total_score": 10.9,
+      "latency_ms": 4973
     },
     {
       "id": 3,
       "category": "1_umumiy_tuzilish",
       "difficulty": "medium",
       "question": "Oltinchi bo'lim nechta bobdan iborat va unda qaysi moddalar o'rin olgan?",
-      "answer": "Oltinchi bo‘lim. Konstitutsiyani o‘zgartirish tartibi (bobga bo‘linmagan) bo‘yicha jami 2 ta modda (154–155-moddalar) (jami 2 ta modda, 0 ta bob) amal qiladi.\n\nOʻzbekiston Respublikasining Konstitutsiyasiga oʻzgartirish va qoʻshimchalar tegishincha Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari va Senati aʼzolari umumiy sonining kamida uchdan ikki qismidan iborat koʻpchiligi tomonidan qabul qilingan konstitutsiyaviy qonun yoki Oʻzbekiston Respublikasining referendumi bilan kiritiladi.\nUshbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nOʻzbekiston Respublikasi Oliy Majlisi tegishli taklif kiritilgandan keyin olti oy mobaynida Konstitutsiyaga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida keng va har taraflama muhokamani hisobga olgan holda konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, taklif bir yil oʻtgandan keyingina qayta kiritilishi mumkin.\nHuquqiy asos: 154–155-modda.",
+      "answer": "Oltinchi bo’lim. Konstitutsiyani o’zgartirish tartibi (bobga bo’linmagan) bo‘limga 0 ta bob (alohida bobga bo’linmagan), jami 2 ta modda (154–155-moddalar) kiritilgan.\n\nOʻzbekiston Respublikasining Konstitutsiyasiga oʻzgartirish va qoʻshimchalar tegishincha Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari va Senati aʼzolari umumiy sonining kamida uchdan ikki qismidan iborat koʻpchiligi tomonidan qabul qilingan konstitutsiyaviy qonun yoki Oʻzbekiston Respublikasining referendumi bilan kiritiladi.\nUshbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nOʻzbekiston Respublikasi Oliy Majlisi tegishli taklif kiritilgandan keyin olti oy mobaynida Konstitutsiyaga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida keng va har taraflama muhokamani hisobga olgan holda konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, taklif bir yil oʻtgandan keyingina qayta kiritilishi mumkin.\nHuquqiy asos: 154–155-mod",
       "reference_answer": "Oltinchi bo'lim bobga bo'linmagan va 154–155-moddalarni o'z ichiga oladi.",
       "required_articles": [
         154,
@@ -126,19 +142,19 @@
         154
       ],
       "is_correct": true,
-      "score_correctness": 4.24,
+      "score_correctness": 4.38,
       "score_citation": 2.4,
       "score_completeness": 2.0,
-      "speed_bonus": 1.15,
-      "total_score": 9.79,
-      "latency_ms": 12754
+      "speed_bonus": 1.21,
+      "total_score": 9.99,
+      "latency_ms": 11864
     },
     {
       "id": 4,
       "category": "1_umumiy_tuzilish",
       "difficulty": "easy",
       "question": "Yangi tahrirdagi Konstitutsiya qachon referendumda qabul qilingan va qachondan kuchga kirgan?",
-      "answer": "O‘zbekiston Respublikasi Konstitutsiyasiga oʻzgartirish Qonunchilik palatasi va Senat a'zolari umumiy sonining kamida 2/3 qismi ovozi bilan qabul qilingan Konstitutsiyaviy qonun yoki referendum orqali kiritiladi. Ushbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nHuquqiy asos: 154-modda.",
+      "answer": "Oʻzbekiston Respublikasi Konstitutsiyasiga oʻzgartirish Qonunchilik palatasi va Senat a'zolari umumiy sonining kamida 2/3 qismi ovozi bilan qabul qilingan Konstitutsiyaviy qonun yoki referendum orqali kiritiladi. 1-modda va 154-modda 2-qismi qayta koʻrib chiqilishi mumkin emas.\nOʻzbekiston Respublikasining Konstitutsiyasiga oʻzgartirish va qoʻshimchalar tegishincha Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari va Senati aʼzolari umumiy sonining kamida uchdan ikki qismidan iborat koʻpchiligi tomonidan qabul qilingan konstitutsiyaviy qonun yoki Oʻzbekiston Respublikasining referendumi bilan kiritiladi.\nUshbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\nOʻzbekiston Respublikasining Konstitutsiyasiga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisidagi konstitutsiyaviy qonunda uning normalarini, shuningdek Konstitutsiyaning normalarini qoʻllashning oʻziga xos xususiyatlari nazarda tutilishi mumkin.\nHuquqiy asos: 154-modda (OLTINCHI BOʻLIM. KONSTITUTSIYANI Oʻ",
       "reference_answer": "2023-yil 30-aprelda referendumda qabul qilinib, 2023-yil 1-maydan kuchga kirgan.",
       "required_articles": [
         1
@@ -148,19 +164,19 @@
         154
       ],
       "is_correct": false,
-      "score_correctness": 1.68,
+      "score_correctness": 1.57,
       "score_citation": 2.2,
       "score_completeness": 2.0,
       "speed_bonus": 0.0,
-      "total_score": 5.88,
-      "latency_ms": 7439
+      "total_score": 5.77,
+      "latency_ms": 12012
     },
     {
       "id": 5,
       "category": "1_umumiy_tuzilish",
       "difficulty": "hard",
       "question": "2026-yil 13-iyuldagi O'RQ-1158-sonli Konstitutsiyaviy Qonun Konstitutsiyaning qaysi moddalariga o'zgartirish va qo'shimchalar kiritgan?",
-      "answer": "2026-yil 13-iyuldagi O'RQ-1158-sonli Konstitutsiyaviy Qonun bilan (25.07.2026 dan kuchga kirgan) quyidagi Konstitutsiya moddalari o‘zgartirilish va qo‘shimchalar kiritildi:\n1) 15-modda 2-qism: alohida hududlarda Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilishi;\n2) 109-modda 24-band: Prezident Administratsiyasi va uning Rahbarini tayinlash;\n3) 131-modda 2-qism: maxsus huquqiy rejim hududida ixtisoslashgan sudlar tuzilishi;\n4) 134-modda 1-qism va 151-modda 3-qism: Oliy sud va Markaziy bank vakolatlariga maxsus huquqiy rejim istisnosi.\n\nHuquqiy asos: 15-modda, 109-modda, 131-modda, 134-modda, 151-modda.",
+      "answer": "2026-yil 13-iyuldagi O'RQ-1158-sonli Konstitutsiyaviy Qonun bilan o‘zgartirilgan konstitutsiyaviy normalar:\n1) Oʻzbekiston Respublikasining 109-moddasining 3-qismida (25) ushbu Konstitutsiya va qonunlarda nazarda tutilgan boshqa vakolatlarni amalga oshiradi.\n2) Oʻzbekiston Respublikasining 131-moddasining 2-qismida maxsus huquqiy rejim hududida ixtisoslashgan sudlar tuzilishi.\n3) Oʻzbekiston Respublikasining 15-moddasining 2-qismida alohida hududlarda Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilishi.\n\nHuquqiy asos: 109-modda, 131-modda, 15-modda.",
       "reference_answer": "15, 109 (24 va 24¹-bandlar), 131, 134 va 151-moddalarga o'zgartish va qo'shimchalar kiritilgan.",
       "required_articles": [
         15,
@@ -170,19 +186,17 @@
         151
       ],
       "cited_articles": [
-        15,
         109,
         131,
-        134,
-        151
+        15
       ],
       "is_correct": true,
-      "score_correctness": 4.07,
-      "score_citation": 3.0,
+      "score_correctness": 3.2,
+      "score_citation": 2.25,
       "score_completeness": 2.0,
-      "speed_bonus": 1.19,
-      "total_score": 10.26,
-      "latency_ms": 12140
+      "speed_bonus": 1.49,
+      "total_score": 8.94,
+      "latency_ms": 7654
     },
     {
       "id": 6,
@@ -203,16 +217,16 @@
       "score_correctness": 4.5,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.64,
-      "total_score": 11.14,
-      "latency_ms": 5412
+      "speed_bonus": 1.68,
+      "total_score": 11.18,
+      "latency_ms": 4808
     },
     {
       "id": 7,
       "category": "2_suverenitet_prinsiplar",
       "difficulty": "easy",
       "question": "Konstitutsiyaning 1-moddasiga ko'ra O'zbekiston qanday davlat sifatida belgilangan?",
-      "answer": "Oʻzbekiston — boshqaruvning respublika shakliga ega boʻlgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat. Davlatning “Oʻzbekiston Respublikasi” va “Oʻzbekiston” degan nomlari bir maʼnoni anglatadi.\n\nHuquqiy asos: 1-modda (I bob. Davlat suvereniteti).",
+      "answer": "Oʻzbekiston — boshqaruvning respublika shakliga ega boʻlgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat. Davlatning “Oʻzbekiston Respublikasi” va “Oʻzbekiston” degan nomlari bir maʼnoni anglatadi.\nHuquqiy asos: 1-modda (I bob. Davlat suvereniteti).",
       "reference_answer": "Boshqaruvning respublika shakliga ega bo'lgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat.",
       "required_articles": [
         1
@@ -224,16 +238,16 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.66,
-      "total_score": 11.66,
-      "latency_ms": 5150
+      "speed_bonus": 1.74,
+      "total_score": 11.74,
+      "latency_ms": 3878
     },
     {
       "id": 8,
       "category": "2_suverenitet_prinsiplar",
       "difficulty": "medium",
       "question": "O'zbekiston Respublikasida davlat hokimiyatining birdan-bir manbai kim va hokimiyat bo'linishi qaysi moddada belgilangan?",
-      "answer": "Oʻzbekiston Respublikasida davlat hokimiyatining birdan-bir manbai Xalqdir. Oʻzbekiston Respublikasi davlat hokimiyatining tizimi — hokimiyatning qonun chiqaruvchi, ijro etuvchi va sud hokimiyatiga boʻlinishi prinsipiga asoslanadi.\n\nHuquqiy asos: 7-modda, 1-qism va 11-modda.",
+      "answer": "O‘zbekiston Respublikasida davlat hokimiyatining birdan-bir manbai xalqdir va xalq davlat hokimiyatining birdan-bir manbaidir. Oʻzbekiston Respublikasi davlat hokimiyatining tizimi — hokimiyatning qonun chiqaruvchi, ijro etuvchi va sud hokimiyatiga boʻlinishi prinsipiga asoslanadi.\n\nHuquqiy asos: 7-modda, 1-qism va 11-modda.",
       "reference_answer": "Xalq davlat hokimiyatining birdan-bir manbaidir (7-modda); davlat hokimiyati qonun chiqaruvchi, ijro etuvchi va sud hokimiyatiga bo'linadi (11-modda).",
       "required_articles": [
         7,
@@ -247,137 +261,141 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.6,
-      "total_score": 11.6,
-      "latency_ms": 5996
+      "speed_bonus": 1.67,
+      "total_score": 11.67,
+      "latency_ms": 5013
     },
     {
       "id": 9,
       "category": "2_suverenitet_prinsiplar",
       "difficulty": "hard",
       "question": "Xalqaro shartnoma va O'zbekiston qonuni o'rtasida tafovut bo'lsa qaysi biri qo'llaniladi? Bunda Konstitutsiyaga munosabat qanday?",
-      "answer": "Oʻzbekiston Respublikasining xalqaro shartnomalarining Oʻzbekiston Respublikasi Konstitutsiyasiga muvofiqligini aniqlash chegaralari ishning oʻziga. Agar Oʻzbekiston Respublikasining xalqaro shartnomasida Oʻzbekiston Respublikasining qonunida nazarda tutilganidan boshqacha qoidalar belgilangan boʻlsa, Oʻzbekiston Respublikasining xalqaro shartnomasi qoidalari qoʻllaniladi.\n\nHuquqiy asos: 15-modda, 4-qism va 2026-yil 13-iyulda qabul qilinguniga toʻgʻri keladigan OʻRQ-1158-sonli Konstitutsiyaviy Qonuni (03/26/1158/0727-son. Kuchga kirish sanasi — 2026-yil 25-iyul).",
+      "answer": "Oʻzbekiston Respublikasining xalqaro shartnomasida Oʻzbekiston Respublikasining qonunida nazarda tutilganidan boshqacha qoidalar belgilangan boʻlsa, Oʻzbekiston Respublikasining xalqaro shartnomasi qoidalari qoʻllaniladi. Agar Oʻzbekiston Respublikasining xalqaro shartnomasida Oʻzbekiston Respublikasining favqulodda holat toʻgʻrisidagi qonunchiligida nazarda tutilganidan boshqacha qoidalar belgilangan boʻlsa, xalqaro shartnoma qoidalari qoʻllaniladi.\n\nHuquqiy asos: 15-modda, 4-qism va 18-modda, 1-qism.",
       "reference_answer": "15-moddaga ko'ra xalqaro shartnoma qoidalari qo'llaniladi, ammo 16-moddaga ko'ra birorta hujjat Konstitutsiyaga zid bo'lishi mumkin emas.",
       "required_articles": [
         15,
         16
       ],
       "cited_articles": [
-        15
+        15,
+        18
       ],
       "is_correct": true,
-      "score_correctness": 3.74,
-      "score_citation": 2.0,
+      "score_correctness": 3.91,
+      "score_citation": 1.5,
       "score_completeness": 2.0,
-      "speed_bonus": 1.33,
-      "total_score": 9.07,
-      "latency_ms": 10040
+      "speed_bonus": 1.51,
+      "total_score": 8.92,
+      "latency_ms": 7409
     },
     {
       "id": 10,
       "category": "2_suverenitet_prinsiplar",
       "difficulty": "hard",
       "question": "Alohida hududda maxsus huquqiy rejim o'rnatish Konstitutsiyaning yagona huquqiy makon prinsipiga zidmi?",
-      "answer": "Yo‘q, alohida hududlarda Oʻzbekiston Respublikasining Konstitutsiyaviy Qonuni bilan yagona huquqiy makon doirasida maxsus huquqiy rejim oʻrnatilishi mumkin. Bu qoida Oʻzbekiston Respublikasi Konstitutsiyasining 15-moddasiga (III bob. Konstitutsiya va qonunning ustunligi) asoslanadi.\nHuquqiy asos: 15-modda, 2-qism.",
+      "answer": "Yo‘q, alohida hududlarda maxsus huquqiy rejim o‘rnatish Konstitutsiyaning yagona huquqiy makon prinsipiga zid emas. Oʻzbekiston Respublikasi Konstitutsiyasi mamlakatning butun hududida oliy yuridik kuchga ega, toʻgʻridan-toʻgʻri amal qiladi va yagona huquqiy makonning asosini tashkil etadi. Alohida hududlarda Oʻzbekiston Respublikasining Konstitutsiyaviy Qonuni bilan yagona huquqiy makon doirasida maxsus huquqiy rejim oʻrnatilishi mumkin.\n\nHuquqiy asos: 15-modda, 2-qism va 16-modda, 1-qism.",
       "reference_answer": "Zid emas; 15-modda 2-qismga ko'ra alohida hududlarda Konstitutsiyaviy Qonun bilan yagona huquqiy makon doirasida maxsus huquqiy rejim o'rnatilishi mumkin.",
       "required_articles": [
         15
       ],
       "cited_articles": [
-        15
+        15,
+        16
       ],
       "is_correct": true,
       "score_correctness": 5.0,
-      "score_citation": 3.0,
+      "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.67,
-      "total_score": 11.67,
-      "latency_ms": 4910
+      "speed_bonus": 1.51,
+      "total_score": 10.71,
+      "latency_ms": 7400
     },
     {
       "id": 11,
       "category": "2_suverenitet_prinsiplar",
       "difficulty": "easy",
       "question": "O'zbekistonda biron-bir mafkura davlat mafkurasi sifatida o'rnatilishi mumkinmi?",
-      "answer": "Yo‘q, hech qaysi mafkura davlat mafkurasi sifatida oʻrnatilishi mumkin emas. Oʻzbekiston Respublikasi Konstitutsiyasi va qonunlarining ustunligi soʻzsiz tan olinadi.\n\nHuquqiy asos: 12-modda, 2-qism va 15-modda, 2-qism (O‘RQ-1158-sonli Konstitutsiyaviy Qonun bilan o‘zgartirilgan).",
+      "answer": "Yo‘q, hech qaysi mafkura davlat mafkurasi sifatida oʻrnatilishi mumkin emas. Oʻzbekiston Respublikasida ijtimoiy hayot siyosiy institutlar, mafkuralar va fikrlarning xilma-xilligi asosida rivojlanadi.\n\nHuquqiy asos: 12-modda, 2-qism.",
       "reference_answer": "Yo'q, hech qaysi mafkura davlat mafkurasi sifatida o'rnatilishi mumkin emas (12-modda).",
       "required_articles": [
         12
       ],
       "cited_articles": [
-        12,
-        15
+        12
       ],
       "is_correct": true,
       "score_correctness": 4.33,
-      "score_citation": 2.2,
+      "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.34,
-      "total_score": 9.87,
-      "latency_ms": 9859
+      "speed_bonus": 1.63,
+      "total_score": 10.96,
+      "latency_ms": 5593
     },
     {
       "id": 12,
       "category": "2_suverenitet_prinsiplar",
       "difficulty": "medium",
       "question": "O'zbekiston Respublikasi fuqarosini boshqa davlatga berib yuborish (ekstraditsiya) mumkinmi?",
-      "answer": "Oʻzbekiston Respublikasi fuqarosi chet el davlati hududida sodir etgan jinoyat uchun, agar xalqaro shartnomalar yoki bitimlarda boshqacha qoida nazarda tutilmagan boʻlsa, ushlab berilishi mumkin emas. Oʻzbekiston Respublikasi oʻz hududida ham, uning tashqarisida ham oʻz fuqarolarini himoya qilish va ularga homiylik koʻrsatishni kafolatlaydi.\n\nHuquqiy asos: 23-modda, 2-qism.",
+      "answer": "Oʻzbekiston Respublikasi fuqarosi boshqa davlatga berib yuborishga (ekstraditsiya) yoʻl qoʻyilmaydi. Agar xorijda doimiy yashovchi shaxs yetti yil mobaynida uzrli sabablarsiz doimiy konsullik hisobiga turmagan boʻlsa, Oʻzbekiston Respublikasining fuqaroligi yoʻqotadi.\n\nHuquqiy asos: 11-modda. Oʻzbekiston Respublikasi fuqaroligi toʻgʻrisida | 25-modda.",
       "reference_answer": "Yo'q, 23-moddaga ko'ra O'zbekiston fuqarosi O'zbekistondan tashqariga chiqarib yuborilishi yoki boshqa davlatga berib yuborilishi mumkin emas.",
       "required_articles": [
         23
       ],
       "cited_articles": [
-        23
+        11,
+        25
       ],
-      "is_correct": true,
-      "score_correctness": 4.33,
-      "score_citation": 3.0,
+      "is_correct": false,
+      "score_correctness": 3.0,
+      "score_citation": 0.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.34,
-      "total_score": 10.67,
-      "latency_ms": 9871
+      "speed_bonus": 0.0,
+      "total_score": 5.0,
+      "latency_ms": 7462
     },
     {
       "id": 13,
       "category": "3_huquq_erkinliklar",
       "difficulty": "medium",
       "question": "Inson va davlat organlari o'rtasidagi munosabatlarda qonunchilikdagi bartaraf etib bo'lmaydigan barcha noaniqliklar kimning foydasiga hal etiladi?",
-      "answer": "Inson bilan davlat organlarining oʻzaro munosabatlarida yuzaga keladigan qonunchilikdagi barcha ziddiyatlar va noaniqliklar inson foydasiga talqin etiladi. Hech kim qiynoqqa solinishi, zoʻravonlikka, boshqa shafqatsiz, gʻayriinsoniy yoki inson qadr-qimmatini kamsituvchi muomalaga yoxud jazoga duchor etilishi mumkin emas.\n\nHuquqiy asos: 20-modda, 5-qism.",
+      "answer": "Inson bilan davlat organlarining oʻzaro munosabatlarida yuzaga keladigan qonunchilikdagi barcha ziddiyatlar va noaniqliklar inson foydasiga talqin etiladi. Aybdorlikka oid barcha shubhalar, agar ularni bartaraf etish imkoniyatlari tugagan boʻlsa, gumon qilinuvchining, ayblanuvchining, sudlanuvchining yoki mahkumning foydasiga hal qilinishi kerak.\n\nHuquqiy asos: 20-modda, 5-qism va 28-modda, 2-qism.",
       "reference_answer": "20-modda 3-qismga ko'ra barcha ziddiyatlar va noaniqliklar inson foydasiga talqin etiladi.",
       "required_articles": [
         20
       ],
       "cited_articles": [
-        20
+        20,
+        28
       ],
       "is_correct": true,
       "score_correctness": 5.0,
-      "score_citation": 3.0,
+      "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.38,
-      "total_score": 11.38,
-      "latency_ms": 9342
+      "speed_bonus": 1.37,
+      "total_score": 10.57,
+      "latency_ms": 9469
     },
     {
       "id": 14,
       "category": "3_huquq_erkinliklar",
       "difficulty": "easy",
       "question": "O'zbekiston Respublikasida o'lim jazosi taqiqlanganmi va bu qaysi moddada yozilgan?",
-      "answer": "O‘zbekiston Respublikasida oʻlim jazosi taqiqlanadi. Yashash huquqi har bir insonning ajralmas huquqidir va u qonun bilan muhofaza qilinadi. Inson hayotiga suiqasd qilish eng ogʻir jinoyatdir.\n\nHuquqiy asos: 25-modda, 2-qism.",
+      "answer": "Oʻzbekiston Respublikasida oʻlim jazosi taqiqlanadi. Bu huquqiy qoida 25-modda (VII bob. Shaxsiy huquq va erkinliklar) va 19-modda (Oʻzbekiston Respublikasida insonning huquq va erkinliklari xalqaro huquqning umumeʼtirof etilgan normalariga binoan hamda ushbu Konstitutsiyaga muvofiq eʼtirof etiladi) taqdim qiladi.\n\nHuquqiy asos: 25-modda, 2-qism.",
       "reference_answer": "Ha, 25-modda 2-qismga ko'ra O'zbekistonda o'lim jazosi taqiqlanadi.",
       "required_articles": [
         25
       ],
       "cited_articles": [
-        25
+        25,
+        19
       ],
       "is_correct": true,
-      "score_correctness": 5.0,
-      "score_citation": 3.0,
+      "score_correctness": 4.33,
+      "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.63,
-      "total_score": 11.63,
-      "latency_ms": 5536
+      "speed_bonus": 1.41,
+      "total_score": 9.94,
+      "latency_ms": 8837
     },
     {
       "id": 15,
@@ -396,16 +414,16 @@
       "score_correctness": 4.6,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.31,
-      "total_score": 10.91,
-      "latency_ms": 10338
+      "speed_bonus": 1.39,
+      "total_score": 10.99,
+      "latency_ms": 9135
     },
     {
       "id": 16,
       "category": "3_huquq_erkinliklar",
       "difficulty": "hard",
       "question": "Agar sudda shaxsning faqat dastlabki tergovdagi iqrorligi bo'lsa va boshqa dalillar yetarli bo'lmasa, uni aybdor deb topish mumkinmi?",
-      "answer": "Ha, agar sudda shaxsning faqat dastlabki tergovdagi iqrorligi bo‘lsa va boshqa dalillar yetarli bo‘lmasa, uni aybdor deb topish yoki jazoga tortish mumkin emas. Agar shaxsning oʻz aybini tan olganligi unga qarshi yagona dalil bo‘lsa, u aybdor deb topilishi yoki jazoga tortilishi mumkin emas.\n\nHuquqiy asos: OʻZBEKISTON RESPUBLIKASINING JINOYAT KODEKSI 87-modda.1-qism va Konstitutsiya 28-modda, 5-qism.",
+      "answer": "Yo‘q, agar shaxsning oʻz aybini tan olganligi unga qarshi yagona dalil boʻlsa, u aybdor deb topilishi yoki jazoga tortilishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 28-moddasi 5-qismi va OʻZBEKISTON RESPUBLIKASINING JINOYAT-PROTSESSUAL KODEKSIning 23-moddasi.",
       "reference_answer": "Yo'q, 28-modda 5-qismga ko'ra shaxsning o'z aybini tan olganligi unga qarshi yagona dalil bo'lsa, u aybdor deb topilishi mumkin emas.",
       "required_articles": [
         28
@@ -417,9 +435,9 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.45,
-      "total_score": 11.45,
-      "latency_ms": 8189
+      "speed_bonus": 1.61,
+      "total_score": 11.61,
+      "latency_ms": 5840
     },
     {
       "id": 17,
@@ -439,31 +457,32 @@
       "score_correctness": 5.0,
       "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.4,
-      "total_score": 10.6,
-      "latency_ms": 8956
+      "speed_bonus": 1.57,
+      "total_score": 10.77,
+      "latency_ms": 6378
     },
     {
       "id": 18,
       "category": "3_huquq_erkinliklar",
       "difficulty": "hard",
       "question": "Shaxsning uy-joyini buzishda kompensatsiya qachon va qanday tartibda qoplanishi shart?",
-      "answer": "Har bir inson shaxsiy hayotining daxlsizligi, shaxsiy va oilaviy sirga ega boʻlish, oʻz shaʼni va qadr-qimmatini himoya qilish huquqiga ega. Har kim uy-joy daxlsizligi huquqiga ega. Hech kim uy-joyga unda yashovchi shaxslarning xohishiga qarshi kirishi mumkin emas. Uy-joyga kirishga, shuningdek unda olib qoʻyishni va koʻzdan kechirishni oʻtkazishga faqat qonunga muvofiq va sudning qaroriga asosan yoʻl qoʻyiladi.\n\nUy-joyidan mahrum etilgan mulkdorga uy-joyning qiymati hamda u koʻrgan zararlarning oʻrni qonunda nazarda tutilgan hollarda va tartibda oldindan hamda teng qiymatda qoplanishi taʼminlanadi.\nHuquqiy asos: 47-modda, 2-qism; 31-modda, 4- va 5-qismlar.",
+      "answer": "Oʻzbekiston Respublikasi Konstitutsiyasiga ko‘ra, har kim uy-joy daxlsizligi huquqiga ega va sudning qarorisiz va qonunga zid tarzda uy-joyidan mahrum etilishi mumkin emas. Uy-joyga kirishga, shuningdek unda olib qoʻyishni va koʻzdan kechirishni oʻtkazishga faqat qonunda nazarda tutilgan hollarda va tartibda yoʻl qoʻyiladi. Uy-joyda tintuv oʻtkazishga faqat qonunga muvofiq va sudning qaroriga asosan yoʻl qoʻyiladi.\n\nHuquqiy asos: 47-modda, 31-modda, 26-modda.",
       "reference_answer": "47-moddaga ko'ra sud qarorisiz uy-joydan mahrum etish mumkin emas, buzilishda qiymati va zarar oldindan va teng qiymatda qoplanishi shart.",
       "required_articles": [
         47
       ],
       "cited_articles": [
         47,
-        31
+        31,
+        26
       ],
       "is_correct": true,
-      "score_correctness": 4.5,
+      "score_correctness": 3.47,
       "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.18,
-      "total_score": 9.88,
-      "latency_ms": 12303
+      "speed_bonus": 1.45,
+      "total_score": 9.12,
+      "latency_ms": 8244
     },
     {
       "id": 19,
@@ -490,59 +509,63 @@
       "score_correctness": 4.0,
       "score_citation": 2.4,
       "score_completeness": 2.0,
-      "speed_bonus": 1.33,
-      "total_score": 9.73,
-      "latency_ms": 10059
+      "speed_bonus": 1.39,
+      "total_score": 9.79,
+      "latency_ms": 9177
     },
     {
       "id": 20,
       "category": "4_fuqaro_burchlari",
       "difficulty": "medium",
       "question": "Fuqarolar nimalarni asrab-avaylashga majbur va bu qaysi moddalarda ko'rsatilgan?",
-      "answer": "Fuqarolar Oʻzbekiston xalqining tarixiy, maʼnaviy, madaniy, ilmiy va tabiiy merosini asrab-avaylashi shart. Fuqarolar atrof tabiiy muhitga ehtiyotkorona munosabatda boʻlishga majburdirlar.\n\nHuquqiy asos: 61-modda, 1-qism.",
+      "answer": "Fuqarolar Oʻzbekiston xalqining tarixiy, maʼnaviy, madaniy, ilmiy va tabiiy merosini asrab-avaylashi shart. Fuqarolar atrof tabiiy muhitga ehtiyotkorona munosabatda boʻlishga majburdirlar. Fuqarolar Konstitutsiya va qonunlarga rioya etishga, boshqa insonlarning huquqlari, erkinliklari, shaʼni va qadr-qimmatini hurmat qilishga majburdirlar.\n\nHuquqiy asos: 60-, 61-, 62-modda.",
       "reference_answer": "61-moddaga ko'ra tarixiy, ma'naviy, madaniy, ilmiy va texnikaviy merosni asrashga; 62-moddaga ko'ra atrof tabiiy muhitga ehtiyotkorona munosabatda bo'lishga majbur.",
       "required_articles": [
         61,
         62
       ],
       "cited_articles": [
+        62,
+        60,
         61
       ],
       "is_correct": true,
       "score_correctness": 4.6,
-      "score_citation": 2.0,
+      "score_citation": 2.4,
       "score_completeness": 2.0,
-      "speed_bonus": 1.65,
-      "total_score": 10.25,
-      "latency_ms": 5272
+      "speed_bonus": 1.63,
+      "total_score": 10.63,
+      "latency_ms": 5594
     },
     {
       "id": 21,
       "category": "4_fuqaro_burchlari",
       "difficulty": "medium",
       "question": "Soliq va yig'imlar qanday bo'lishi shartligi qaysi moddada belgilangan?",
-      "answer": "Oʻzbekiston Respublikasi Konstitutsiyasining 63-moddasiga (XI bob. Fuqarolarning burchlari) muvofiq: Soliq va yigʻimlar adolatli boʻlishi hamda fuqarolarning konstitutsiyaviy huquqlarini amalga oshirishiga toʻsqinlik qilmasligi kerak. Fuqarolar qonun bilan belgilangan soliqlar va yigʻimlarni toʻlashi shart.\n\nHuquqiy asos: 63-modda, 2-qism.",
+      "answer": "O‘zbekiston Respublikasi Konstitutsiyasiga ko‘ra soliq va yigʻimlar adolatli boʻlishi hamda fuqarolarning konstitutsiyaviy huquqlarini amalga oshirishiga toʻsqinlik qilmasligi kerak. Fuqarolar qonun bilan belgilangan soliqlar va yigʻimlarni toʻlashi shart.\n\nHuquqiy asos: 63-modda, 2-qism; 148-modda, 2-qism; 149-modda, 1-qism.",
       "reference_answer": "63-moddaga ko'ra soliqlar va yig'imlar adolatli bo'lishi va fuqarolarning konstitutsiyaviy huquqlarini amalga oshirishiga to'sqinlik qilmasligi shart.",
       "required_articles": [
         63
       ],
       "cited_articles": [
-        63
+        63,
+        148,
+        149
       ],
       "is_correct": true,
       "score_correctness": 5.0,
-      "score_citation": 3.0,
+      "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.56,
-      "total_score": 11.56,
-      "latency_ms": 6635
+      "speed_bonus": 1.61,
+      "total_score": 10.81,
+      "latency_ms": 5868
     },
     {
       "id": 22,
       "category": "4_fuqaro_burchlari",
       "difficulty": "easy",
       "question": "Vatanni himoya qilish burchi va harbiy/muqobil xizmat qaysi moddada belgilangan?",
-      "answer": "Oʻzbekiston Respublikasi Konstitutsiyasining 64-moddasiga (XI bob. Fuqarolarning burchlari) muvofiq: Oʻzbekiston Respublikasini himoya qilish Oʻzbekiston Respublikasi har bir fuqarosining burchidir. Fuqarolar qonunda belgilangan tartibda harbiy yoki muqobil xizmatni oʻtashga majburdirlar.\n\nHuquqiy asos: 64-modda, 1-qism.",
+      "answer": "Oʻzbekiston Respublikasini himoya qilish Oʻzbekiston Respublikasi har bir fuqarosining burchidir. Fuqarolar qonunda belgilangan tartibda harbiy yoki muqobil xizmatni oʻtashga majburdirlar.\n\nHuquqiy asos: 64-modda, 1-qism.",
       "reference_answer": "64-moddada har bir fuqaroning Vatanni himoya qilish burchi hamda harbiy yoki muqobil xizmatni o'tash majburiyati belgilangan.",
       "required_articles": [
         64
@@ -554,40 +577,37 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.55,
-      "total_score": 11.55,
-      "latency_ms": 6781
+      "speed_bonus": 1.66,
+      "total_score": 11.66,
+      "latency_ms": 5109
     },
     {
       "id": 23,
       "category": "5_jamiyat_shaxs",
       "difficulty": "medium",
       "question": "O'zbekistonda yer xususiy mulk bo'lishi mumkinmi va qaysi moddada belgilangan?",
-      "answer": "Oʻzbekistonda yer xususiy mulk boʻlishi mumkin, agar qonunda nazarda tutilgan hamda undan oqilona foydalanishni va uni umummilliy boylik sifatida muhofaza qilishni taʼminlovchi shartlar asosida va tartibda boʻlsa. Bunday huquq toʻgʻrisidagi eng muayyan qoida Oʻzbekiston Respublikasining Fuqarolik Kodeksi 169-moddasiga (Konstitutsiya 68-moddasi bilan bajariladi) asoslanadi.\n\nHuquqiy asos: 65-, 66-, 67- va 68-moddalar, Oʻzbekiston Respublikasining Fuqarolik Kodeksi 169-modda.",
+      "answer": "Oʻzbekiston Respublikasida yer xususiy mulk boʻlishi mumkin, ammo faqat qonunda nazarda tutilgan hamda undan oqilona foydalanishni va uni umummilliy boylik sifatida muhofaza qilishni taʼminlovchi shartlar asosida va tartibda. Yer, yer osti boyliklari, suv, oʻsimlik va hayvonot dunyosi hamda boshqa tabiiy resurslar umummilliy boylikdir, ulardan oqilona foydalanish zarur va ular davlat muhofazasidadir.\n\nHuquqiy asos: O‘ZBEKISTON RESPUBLIKASINING OILA KODEKSI | 93-modda. Bolalarning oiladagi xususiy mulki; OʻZBEKISTON RESPUBLIKASINING FUQAROLIK KODEKSI | 170-modda. Yerga va boshqa tabiiy resurslarga boʻlgan mulk huquqi va oʻzga ashyoviy huquqlar.\n(Aniqlashtirilgan asos: 68-modda)",
       "reference_answer": "68-moddaga ko'ra yer qonunda nazarda tutilgan shartlar asosida va tartibda xususiy mulk bo'lishi mumkin.",
       "required_articles": [
         68
       ],
       "cited_articles": [
-        68,
-        65,
-        66,
-        67
+        68
       ],
       "is_correct": true,
-      "score_correctness": 5.0,
-      "score_citation": 2.2,
+      "score_correctness": 4.61,
+      "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.48,
-      "total_score": 10.68,
-      "latency_ms": 7770
+      "speed_bonus": 1.34,
+      "total_score": 10.95,
+      "latency_ms": 9933
     },
     {
       "id": 24,
       "category": "5_jamiyat_shaxs",
       "difficulty": "easy",
       "question": "Ommaviy axborot vositalarida senzura qo'llash mumkinmi va jurnalistlar faoliyatiga aralashish oqibati qanday?",
-      "answer": "Jurnalistlar ommaviy axborot vositalarining faoliyatiga aralashishga yo‘l qo‘yilmaydi. Ommaviy axborot vositalari erkindir va qonunga muvofiq ish olib boradilar.\n\nHuquqiy asos: 82-modda, 2-qism; 33-modda, 4-qism.",
+      "answer": "Ommaviy axborot vositalarining faoliyatiga toʻsqinlik qilish yoki aralashish qonunga muvofiq javobgarlikka sabab boʻladi. Ommaviy axborot vositalari erkindir va qonunga muvofiq ish olib boradilar. Jurnalistlar ommaviy axborot vositalarining faoliyatiga aralashishga yo‘l qo‘yilmaydi.\n\nHuquqiy asos: 82-modda, 2-qism; 33-modda, 4-qism; 195²-modda.",
       "reference_answer": "81-moddaga ko'ra senzuraga yo'l qo'yilmaydi; 82-moddaga ko'ra OAV faoliyatiga to'sqinlik qilish javobgarlikka sabab bo'ladi.",
       "required_articles": [
         81,
@@ -598,55 +618,57 @@
         33
       ],
       "is_correct": true,
-      "score_correctness": 3.11,
+      "score_correctness": 3.87,
       "score_citation": 1.5,
       "score_completeness": 2.0,
-      "speed_bonus": 1.63,
-      "total_score": 8.24,
-      "latency_ms": 5530
+      "speed_bonus": 1.4,
+      "total_score": 8.77,
+      "latency_ms": 9071
     },
     {
       "id": 25,
       "category": "5_jamiyat_shaxs",
       "difficulty": "medium",
       "question": "Voyaga yetgan mehnatga layoqatli farzandlar ota-onalari oldida qanday konstitutsiyaviy majburiyatga ega?",
-      "answer": "Voyaga yetgan mehnatga layoqatli farzandlar oʻz ota-onalari haqida gʻamxoʻrlik qilishga majburdirlar. Bolaning huquqlari, erkinliklari va qonuniy manfaatlarini taʼminlash hamda himoya qilish, uning jismoniy, aqliy va madaniy jihatdan toʻlaqonli rivojlanishi uchun eng yaxshi shart-sharoitlarni yaratish davlatning majburiyatidir.\n\nHuquqiy asos: 80-modda, 1-qism va 78-modda, 2-qism.",
+      "answer": "Voyaga yetgan mehnatga layoqatli farzandlar oʻz ota-onalari haqida gʻamxoʻrlik qilishga majburdirlar. Ota-onalar va ularning oʻrnini bosuvchi shaxslar oʻz farzandlarini voyaga yetguniga qadar boqishi, ularning tarbiyasi, taʼlim olishi, sogʻlom, toʻlaqonli va har tomonlama kamol topishi xususida gʻamxoʻrlik qilishga majburdirlar. Bolaning huquqlari, erkinliklari va qonuniy manfaatlarini taʼminlash hamda himoya qilish, uning jismoniy, aqliy va madaniy jihatdan toʻlaqonli rivojlanishi uchun eng yaxshi shart-sharoitlarni yaratish davlatning majburiyatidir.\n\nHuquqiy asos: 76-, 78- va 80-modda.",
       "reference_answer": "80-moddaga ko'ra voyaga yetgan mehnatga layoqatli farzandlar o'z ota-onalari haqida g'amxo'rlik qilishga majburdirlar.",
       "required_articles": [
         80
       ],
       "cited_articles": [
         80,
+        76,
         78
       ],
       "is_correct": true,
       "score_correctness": 5.0,
       "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.43,
-      "total_score": 10.63,
-      "latency_ms": 8517
+      "speed_bonus": 1.49,
+      "total_score": 10.69,
+      "latency_ms": 7653
     },
     {
       "id": 26,
       "category": "6_davlat_hokimiyati",
       "difficulty": "medium",
       "question": "Oliy Majlis Qonunchilik palatasi deputatlari va Senat a'zolari soni hamda vakolat muddati qanday?",
-      "answer": "Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi vakolat muddati — besh yil. Senat 65 nafar aʼzodan iborat: 14 hududiy boshqaruv organi deputatlarining tegishli qoʻshma majlislarida yashirin ovoz berish yoʻli bilan teng miqdorda — toʻrt kishidan saylanadi, shuningdek 9 nafari Prezident tomonidan tayinlanadi. Oʻzbekiston Respublikasi Oliy Majlisi Senati aʼzolari Qoraqalpogʻiston Respublikasi Joʻqorgʻi Kengesi, viloyatlar, tumanlar va shaharlar davlat hokimiyati vakillik organlari deputatlarining tegishli qoʻshma majlislarida mazkur deputatlar orasidan yashirin ovoz berish yoʻli bilan Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridan teng miqdorda — toʻrt kishidan saylanadi. Oʻzbekiston Respublikasi Oliy Majlisi Senati toʻqqiz nafar aʼzosi fan, sanʼat, adabiyot, ishlab chiqarish sohasida hamda davlat va jamiyat faoliyatining boshqa tarmoqlarida katta amaliy tajribaga ega boʻlgan hamda alohida xizmat koʻrsatgan eng obroʻli fuqarolar orasidan Oʻzbekiston Respublikasi Prezident\n(Aniqlashtirilgan asos: 92-modda)",
+      "answer": "Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi 150 nafar, Senati esa 65 nafar aʼzodan iborat: 56 nafar saylanadi va 9 nafari Prezident tomonidan tayinlanadi. Ularning vakolat muddati — besh yil.\n\nHuquqiy asos: 91-modda, 3-qism; 92-modda.",
       "reference_answer": "92-moddaga ko'ra Qonunchilik palatasi 150 deputatdan, Senat 65 a'zodan (har hududdan 4 nafardan = 56 + Prezident tayinlaydigan 9 nafar) iborat; muddati 5 yil.",
       "required_articles": [
         92
       ],
       "cited_articles": [
+        91,
         92
       ],
       "is_correct": true,
-      "score_correctness": 4.0,
-      "score_citation": 3.0,
+      "score_correctness": 4.67,
+      "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.03,
-      "total_score": 10.03,
-      "latency_ms": 14620
+      "speed_bonus": 1.61,
+      "total_score": 10.48,
+      "latency_ms": 5839
     },
     {
       "id": 27,
@@ -667,7 +689,7 @@
       "score_completeness": 2.0,
       "speed_bonus": 0.0,
       "total_score": 7.69,
-      "latency_ms": 7185
+      "latency_ms": 6532
     },
     {
       "id": 28,
@@ -687,9 +709,9 @@
       "score_correctness": 3.78,
       "score_citation": 2.2,
       "score_completeness": 2.0,
-      "speed_bonus": 1.38,
-      "total_score": 9.36,
-      "latency_ms": 9345
+      "speed_bonus": 1.43,
+      "total_score": 9.41,
+      "latency_ms": 8562
     },
     {
       "id": 29,
@@ -710,16 +732,16 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.61,
-      "total_score": 11.61,
-      "latency_ms": 5907
+      "speed_bonus": 1.62,
+      "total_score": 11.62,
+      "latency_ms": 5643
     },
     {
       "id": 30,
       "category": "7_uch_hokimiyat",
       "difficulty": "medium",
       "question": "Qancha miqdordagi saylovchilar Oliy Majlis Qonunchilik palatasiga qonunchilik taklifi kiritishi mumkin?",
-      "answer": "Saylov huquqiga ega boʻlgan kamida 100 000 (yuz ming) nafar fuqaro, shuningdek Senat, Ombudsman va Markaziy saylov komissiyasi Qonunchilik palatasiga qonunchilik takliflarini kiritishga haqli.\n\nHuquqiy asos: 98-modda.",
+      "answer": "Saylov huquqiga ega bo‘lgan kamida 100 000 (yuz ming) nafar fuqaro, shuningdek Senat, Ombudsman va Markaziy saylov komissiyasi Qonunchilik palatasiga qonunchilik takliflarini kiritishga haqli.\n\nHuquqiy asos: 98-modda, 3-qism.",
       "reference_answer": "98-modda 3-qismga ko'ra kamida 100 ming nafar saylov huquqiga ega fuqaro qonunchilik taklifini kiritishga haqli.",
       "required_articles": [
         98
@@ -731,9 +753,9 @@
       "score_correctness": 4.33,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.65,
-      "total_score": 10.98,
-      "latency_ms": 5285
+      "speed_bonus": 1.7,
+      "total_score": 11.03,
+      "latency_ms": 4528
     },
     {
       "id": 31,
@@ -752,16 +774,16 @@
       "score_correctness": 4.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.61,
-      "total_score": 10.61,
-      "latency_ms": 5844
+      "speed_bonus": 1.66,
+      "total_score": 10.66,
+      "latency_ms": 5102
     },
     {
       "id": 32,
       "category": "7_uch_hokimiyat",
       "difficulty": "hard",
       "question": "Maxsus huquqiy rejim o'rnatilgan hududda ixtisoslashgan sudlar tuzilishi mumkinmi va bu Oliy sudning yagona maqomiga qanday ta'sir qiladi?",
-      "answer": "Ha, maxsus huquqiy rejim o'rnatilgan hududda Oʻzbekiston Respublikasining Konstitutsiyaviy Qonuni bilan belgilanadigan ixtisoslashgan sudlar tuzilishi mumkin. Bu Oʻzbekiston Respublikasi Oliy sudi fuqarolik, jinoiy, iqtisodiy va maʼmuriy sud ishlarini yuritish sohasida sud hokimiyatining oliy organi hisoblanadigan, bundan maxsus huquqiy rejim oʻrnatishni nazarda tutuvchi hollar mustasno boʻlgan holda amalga oshiriladi.\n\nHuquqiy asos: 131-modda, 2-qism va 134-modda, 1-qism.",
+      "answer": "Maxsus huquqiy rejim oʻrnatilgan hududda faoliyati Oʻzbekiston Respublikasining Konstitutsiyaviy Qonuni bilan belgilanadigan ixtisoslashgan sudlar tuzilishi mumkin. Oʻzbekiston Respublikasi Oliy sudi fuqarolik, jinoiy, iqtisodiy va maʼmuriy sud ishlarini yuritish sohasida sud hokimiyatining oliy organi hisoblanadi, bundan maxsus huquqiy rejim oʻrnatishni nazarda tutuvchi Oʻzbekiston Respublikasining Konstitutsiyaviy Qonuni bilan belgilanadigan hollar mustasno.\n\nHuquqiy asos: 131-modda, 2-qism va 134-modda, 1-qism.",
       "reference_answer": "131-modda 2-qismga ko'ra maxsus huquqiy rejim hududida ixtisoslashgan sudlar tuzilishi mumkin; 134-modda 1-qismda Oliy sudning oliy organ maqomiga bu bo'yicha istisno kiritilgan.",
       "required_articles": [
         131,
@@ -775,40 +797,40 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.3,
-      "total_score": 11.3,
-      "latency_ms": 10450
+      "speed_bonus": 1.4,
+      "total_score": 11.4,
+      "latency_ms": 8997
     },
     {
       "id": 33,
       "category": "8_ozgartirish_tartibi",
       "difficulty": "medium",
       "question": "Konstitutsiyaning qaysi qoidalarini umuman qayta ko'rib chiqish mumkin emas?",
-      "answer": "O‘zbekiston Respublikasi Konstitutsiyasining birorta qoidasi Oʻzbekiston Respublikasining huquq va manfaatlariga, ushbu Konstitutsiyaning birinchi boʻlimida nazarda tutilgan asosiy prinsip va normalarga zarar yetkazadigan tarzda talqin etilishi mumkin emas. Ushbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nHuquqiy asos: 16-modda, 1-qism va 154-modda, 2-qism.",
+      "answer": "O‘zbekiston Respublikasining Konstitutsiyasiga oʻzgartirish va qoʻshimchalar tegishincha Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari va Senati aʼzolari umumiy sonining kamida uchdan ikki qismidan iborat koʻpchiligi tomonidan qabul qilingan konstitutsiyaviy qonun yoki Oʻzbekiston Respublikasining referendumi bilan kiritiladi. Ushbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nHuquqiy asos: 16-modda, 1-qism.\n(Aniqlashtirilgan asos: 154-modda)",
       "reference_answer": "154-modda 2-qismga ko'ra Konstitutsiyaning 1-moddasi va 154-modda 2-qismi qoidalari qayta ko'rib chiqilishi mumkin emas.",
       "required_articles": [
         1,
         154
       ],
       "cited_articles": [
+        154,
         1,
-        16,
-        154
+        16
       ],
       "is_correct": true,
-      "score_correctness": 5.0,
+      "score_correctness": 4.05,
       "score_citation": 2.4,
       "score_completeness": 2.0,
-      "speed_bonus": 1.51,
-      "total_score": 10.91,
-      "latency_ms": 7277
+      "speed_bonus": 1.55,
+      "total_score": 10.0,
+      "latency_ms": 6770
     },
     {
       "id": 34,
       "category": "8_ozgartirish_tartibi",
       "difficulty": "medium",
       "question": "Konstitutsiyani o'zgartirish taklifi Oliy Majlis tomonidan rad etilsa, uni qancha vaqtdan keyin qayta kiritish mumkin?",
-      "answer": "Oʻzbekiston Respublikasi Oliy Majlisi tegishli taklif kiritilgandan keyin olti oy mobaynida Konstitutsiyaga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida keng va har taraflama muhokamani hisobga olgan holda konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, taklif bir yil oʻtgandan keyingina qayta kiritilishi mumkin.\n\nHuquqiy asos: 155-modda.",
+      "answer": "Oʻzbekiston Respublikasi Oliy Majlisi tegishli taklif kiritilgandan keyin olti oy mobaynida Konstitutsiyaga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida keng va har taraflama muhokamani hisobga olgan holda konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, taklif bir yil oʻtgandan keyingina qayta kiritilishi mumkin.\n\nHuquqiy asos: 155-modda, 4-qism.",
       "reference_answer": "155-moddaga ko'ra rad etilgan taklif bir yil o'tgandan keyingina qayta kiritilishi mumkin.",
       "required_articles": [
         155
@@ -817,41 +839,40 @@
         155
       ],
       "is_correct": true,
-      "score_correctness": 3.91,
+      "score_correctness": 3.85,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.48,
-      "total_score": 10.39,
-      "latency_ms": 7823
+      "speed_bonus": 1.52,
+      "total_score": 10.37,
+      "latency_ms": 7196
     },
     {
       "id": 35,
       "category": "9_mantiqiy_vaziyatli",
       "difficulty": "hard",
       "question": "Tuman hokimi ayni vaqtda tuman xalq deputatlari Kengashining raisi etib ham saylandi. 2026-yil holatiga ko'ra bu qonuniymi?",
-      "answer": "Tuman hokimi ayni vaqtning o‘zida tuman xalq deputatlari Kengashining raisi etib saylanishi mumkin emas. Bir shaxs bir vaqtning o‘zida hokim va xalq deputatlari Kengashi raisi lavozimini egallashi mumkin emas.\n\nHuquqiy asos: 120-modda, 121-modda.",
+      "answer": "Tuman hokimi va xalq deputatlari Kengashining raisi lavozimini bir vaqtning o'zida egallashi mumkin emas. Bu vaziyatni to'xtatish uchun tuman xalq deputatlari Kengashi (120-modda 3-qism) hamda tuman hokimi (120-modda 1-qism, 3-band) vakolatlariga muvofiq ish ko'rsatishi shart.\n\nHuquqiy asos: 120-modda, 1-qism, 3-band; 120-modda, 3-qism.",
       "reference_answer": "Yo'q, noqonuniy. 120-modda 3-qismiga ko'ra viloyat, tuman, shahar hokimi bir vaqtda xalq deputatlari Kengashi raisi bo'lishi mumkin emas.",
       "required_articles": [
         120
       ],
       "cited_articles": [
-        120,
-        121
+        120
       ],
       "is_correct": true,
       "score_correctness": 4.33,
-      "score_citation": 2.2,
+      "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.58,
-      "total_score": 10.11,
-      "latency_ms": 6256
+      "speed_bonus": 1.35,
+      "total_score": 10.68,
+      "latency_ms": 9822
     },
     {
       "id": 36,
       "category": "9_mantiqiy_vaziyatli",
       "difficulty": "hard",
       "question": "Fuqaro M. 2026-yilda o'z uyining buzilishi haqida hokim qarorini oldi, biroq sud qarori yo'q va kompensatsiyani bir yildan keyin bo'lib-bo'lib to'lash taklif qilindi. M. qaysi moddaga tayanib sudga murojaat qilishi mumkin?",
-      "answer": "Fuqaroning uy-joyidan mahrum etilishi huquqi qonunda belgilangan tartibda taʼminlanadi. Agar sud qarori yoʻq boʻlsa, hech kim sudning qarorisiz va qonunga zid tarzda uy-joyidan mahrum etilishi mumkin emas. Uy-joyidan mahrum etilgan mulkdorga uy-joyning qiymati hamda u koʻrgan zararlarning oʻrni qonunda nazarda tutilgan hollarda va tartibda oldindan hamda teng qiymatda qoplanishi taʼminlanadi.\n\nHuquqiy asos: 47-modda, 2-qism.",
+      "answer": "Fuqaro M. sudga murojaat qilishi mumkin: Hech kim sudning qarorisiz va qonunga zid tarzda uy-joyidan mahrum etilishi mumkin emas. Uy-joyidan mahrum etilgan mulkdorga uy-joyning qiymati hamda u koʻrgan zararlarning oʻrni qonunda nazarda tutilgan hollarda va tartibda oldindan hamda teng qiymatda qoplanishi taʼminlanadi.\n\nHuquqiy asos: 47-modda, 2-qism.",
       "reference_answer": "47-modda (sud qarorisiz uy-joydan mahrum etmaslik, oldindan va teng qiymatda kompensatsiya) va 55-modda (sud orqali himoyalanish).",
       "required_articles": [
         47,
@@ -864,9 +885,9 @@
       "score_correctness": 4.2,
       "score_citation": 2.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.34,
-      "total_score": 9.54,
-      "latency_ms": 9951
+      "speed_bonus": 1.53,
+      "total_score": 9.73,
+      "latency_ms": 7086
     },
     {
       "id": 37,
@@ -885,9 +906,9 @@
       "score_correctness": 4.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.49,
-      "total_score": 10.49,
-      "latency_ms": 7633
+      "speed_bonus": 1.58,
+      "total_score": 10.58,
+      "latency_ms": 6306
     },
     {
       "id": 38,
@@ -905,16 +926,16 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.51,
-      "total_score": 11.51,
-      "latency_ms": 7297
+      "speed_bonus": 1.65,
+      "total_score": 11.65,
+      "latency_ms": 5265
     },
     {
       "id": 39,
       "category": "9_mantiqiy_vaziyatli",
       "difficulty": "hard",
       "question": "30 yoshli fuqaro deputatlikka, 34 yoshli fuqaro esa Prezidentlikka nomzodini qo'ymoqchi (ikkalasi ham 15 yildan beri O'zbekistonda yashaydi). Qaysi biri Konstitutsiya talabiga javob beradi?",
-      "answer": "30 yoshli fuqaro deputatlikka, 34 yoshli fuqaro esa Prezidentlikka nomzodini qo'ymoqchi bo'lsa, ikkala shaxs ham Konstitutsiya talabiga javob beradi: deputatlik uchun 25 yosh va kamida 5 yil O’zbekiston hududida muqim yashayotgan fuqaro saylanishi mumkin; Prezidentlik uchun esa 35 yoshdan kichik bo'lmagan, davlat tilini yaxshi biladigan, kamida 10 yil muqim yashayotgan fuqaro 7 yil muddatga saylanadi.\n\nHuquqiy asos: 92-modda, 4-qism va 106-modda.",
+      "answer": "30 yoshli fuqaro deputatlikka, 34 yoshli fuqaro esa Prezidentlikka nomzodini qo'ymoqchi bo'lsa, ikkala shaxs ham Konstitutsiya talabiga javob beradi: deputatlik uchun 25 yosh va kamida 5 yil O’zbekiston hududida muqim yashashga ega bo‘lishi shart; Prezidentlik uchun esa 35 yoshdan kichik bo‘lmagan, davlat tilini yaxshi biladigan, bevosita saylovgacha kamida 10 yil O’zbekiston hududida muqim yashayotgan fuqaro 7 yil muddatga saylanishi mumkin.\n\nHuquqiy asos: 92-modda, 4-qism va 106-modda.",
       "reference_answer": "30 yoshli fuqaro deputatlikka (25+ yosh, 92-modda) mos keladi; 34 yoshli fuqaro esa Prezidentlikka (kamida 35 yosh, 106-modda) mos kelmaydi.",
       "required_articles": [
         92,
@@ -928,9 +949,9 @@
       "score_correctness": 5.0,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.2,
-      "total_score": 11.2,
-      "latency_ms": 12046
+      "speed_bonus": 1.32,
+      "total_score": 11.32,
+      "latency_ms": 10267
     },
     {
       "id": 40,
@@ -949,9 +970,9 @@
       "score_correctness": 4.25,
       "score_citation": 3.0,
       "score_completeness": 2.0,
-      "speed_bonus": 1.4,
-      "total_score": 10.65,
-      "latency_ms": 9022
+      "speed_bonus": 1.5,
+      "total_score": 10.75,
+      "latency_ms": 7486
     }
   ]
 }
