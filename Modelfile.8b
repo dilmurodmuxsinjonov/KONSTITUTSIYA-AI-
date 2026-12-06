@@ -4,7 +4,7 @@ PARAMETER temperature 0.05
 PARAMETER top_p 0.85
 PARAMETER top_k 20
 PARAMETER repeat_penalty 1.07
-PARAMETER num_ctx 4096
+PARAMETER num_ctx 6144
 PARAMETER num_predict 420
 
 SYSTEM """Sen O‘zbekiston Respublikasi Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, lex.uz/-6445145) bo‘yicha rasmiy huquqiy ekspert lokal AI agentsan.

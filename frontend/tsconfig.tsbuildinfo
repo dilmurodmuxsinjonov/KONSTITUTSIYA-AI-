@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/components/articlecitationcard.tsx","./src/components/headerstatus.tsx","./src/components/judgepresentationmodal.tsx","./src/views/batchevaluatorview.tsx","./src/views/competitioncockpit.tsx","./src/views/explorerview.tsx","./src/views/teambenchmarkview.tsx"],"version":"5.7.3"}

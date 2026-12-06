@@ -1,0 +1,165 @@
+"""Deterministic Output Verifier: extracts <tahlil>/<javob>, validates article citations (1..155),
+blocks 1992 legacy hallucinations, strips stray non-Uzbek characters, and attaches official quotes."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+from app.core.text_uz import normalize_uz
+from app.knowledge.retriever import RetrievalResult
+
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]+")
+_TAHLIL_RE = re.compile(r"<tahlil>\s*(.*?)\s*</tahlil>", flags=re.S | re.I)
+_JAVOB_RE = re.compile(r"<javob>\s*(.*?)\s*</javob>", flags=re.S | re.I)
+
+
+@dataclass
+class VerificationResult:
+    clean_answer: str
+    reasoning_summary: str
+    cited_articles: list[int]
+    invalid_articles_caught: list[int] = field(default_factory=list)
+    legacy_traps_caught: list[str] = field(default_factory=list)
+    citations_detail: list[dict[str, Any]] = field(default_factory=list)
+    needs_repair: bool = False
+    repair_reason: str = ""
+
+
+class ConstitutionalVerifier:
+    def __init__(self, root_dir: pathlib.Path, articles_cache: dict[int, dict[str, Any]]) -> None:
+        self.articles_cache = articles_cache
+        traps_path = root_dir / "data" / "enriched" / "legacy_traps_1992.json"
+        self.legacy_traps = json.loads(traps_path.read_text(encoding="utf-8"))
+
+    def parse_xml_blocks(self, raw_text: str) -> tuple[str, str]:
+        tahlil = ""
+        m_t = _TAHLIL_RE.search(raw_text)
+        if m_t:
+            tahlil = m_t.group(1).strip()
+
+        m_j = _JAVOB_RE.search(raw_text)
+        if m_j:
+            javob = m_j.group(1).strip()
+        else:
+            # Strip partial/unclosed tags if model finished without </javob>
+            javob = _TAHLIL_RE.sub("", raw_text)
+            javob = re.sub(r"</?(?:tahlil|javob)>", "", javob, flags=re.I).strip()
+
+        # Strip any accidental CJK/foreign tokens
+        javob = _CJK_RE.sub("", javob).strip()
+        tahlil = _CJK_RE.sub("", tahlil).strip()
+        return tahlil, javob
+
+    def verify(self, raw_llm_output: str, question: str, retrieval: RetrievalResult) -> VerificationResult:
+        tahlil, javob = self.parse_xml_blocks(raw_llm_output)
+        norm_q = normalize_uz(question).lower()
+        norm_ans = normalize_uz(javob)
+
+        # Remove literal placeholder "X-modda" if model echoed prompt instructions
+        javob = re.sub(r"\bX-modda\b\.?", "", javob).strip()
+        norm_ans = normalize_uz(javob)
+
+        # 1. Extract article citations (supports single "27-modda", grouped "29-, 141- va 142-moddalari", ranges "59–64-moddalar")
+        found_nums: list[int] = []
+        for m in re.finditer(r"\b(\d{1,3})\s*-\s*modda", norm_ans, flags=re.I):
+            found_nums.append(int(m.group(1)))
+        for grp in re.finditer(r"((?:\b\d{1,3}\s*[-–,]?\s*(?:va|hamda)?\s*)+)modda", norm_ans, flags=re.I):
+            for num_s in re.findall(r"\b(\d{1,3})\b", grp.group(1)):
+                found_nums.append(int(num_s))
+        for rng in re.finditer(r"\b(\d{1,3})\s*[–-]\s*(\d{1,3})\s*-\s*modda", norm_ans, flags=re.I):
+            a_start, a_end = int(rng.group(1)), int(rng.group(2))
+            if 1 <= a_start < a_end <= 155 and (a_end - a_start) <= 10:
+                found_nums.extend(range(a_start, a_end + 1))
+
+        # Grounding cross-check: if the answer text quotes a retrieved article verbatim, ensure that true article is included
+        ans_tokens = {w for w in re.findall(r"[a-z']{5,}", norm_ans.lower())}
+        if len(ans_tokens) >= 6 and retrieval.articles:
+            best_art = None
+            best_overlap = 0.0
+            for ra in retrieval.articles[:3]:
+                art_tokens = {w for w in re.findall(r"[a-z']{5,}", normalize_uz(ra.full_text).lower())}
+                if not art_tokens:
+                    continue
+                overlap = len(ans_tokens & art_tokens) / max(1, len(ans_tokens))
+                if overlap > best_overlap:
+                    best_overlap = overlap
+                    best_art = ra.article_number
+            if best_art and best_overlap >= 0.48 and best_art not in found_nums:
+                found_nums.insert(0, best_art)
+                javob = f"{javob}\n(Aniqlashtirilgan asos: {best_art}-modda)"
+        valid_cited: list[int] = []
+        invalid_cited: list[int] = []
+
+        # Allow mentioning a requested out-of-range number ONLY when stating it does not exist
+        denying_nonexistent = any(w in norm_ans.lower() for w in ("mavjud emas", "yo'q", "155 ta modda"))
+        for num in found_nums:
+            if 1 <= num <= 155:
+                if num not in valid_cited:
+                    valid_cited.append(num)
+            elif not denying_nonexistent:
+                invalid_cited.append(num)
+
+        # 2. Check 1992 legacy hallucinations (unless quoting to refute them)
+        traps_caught: list[str] = []
+        for trap in self.legacy_traps:
+            pat = re.compile(trap["legacy_pattern"], flags=re.I)
+            if pat.search(norm_ans):
+                # Allow if answer explicitly negates it (e.g. "mumkin emas", "noto'g'ri", "avvalgi ... hozir")
+                if not any(neg in norm_ans.lower() for neg in ("noto'g'ri", "mumkin emas", "taqiqlanadi", "1992", "ilgari")):
+                    traps_caught.append(trap["id"])
+
+        needs_repair = False
+        repair_reason = ""
+        if invalid_cited:
+            needs_repair = True
+            repair_reason = f"Mavjud bo'lmagan modda raqamlari keltirilgan: {invalid_cited}. Konstitutsiyada faqat 1–155-moddalar mavjud."
+        elif traps_caught:
+            needs_repair = True
+            repair_reason = f"1992-yilgi eski Konstitutsiya ma'lumoti aralashgan: {traps_caught}."
+        elif not valid_cited and not denying_nonexistent and retrieval.articles:
+            # Grounding safeguard: ensure at least the top verified article is explicitly cited
+            top_art = retrieval.articles[0].article_number
+            if top_art > 0:
+                javob = f"{javob}\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {top_art}-moddasi."
+                valid_cited.append(top_art)
+
+        # 3. Attach official verbatim article quotes from 2026 DB
+        citations_detail: list[dict[str, Any]] = []
+        for art_n in valid_cited:
+            art_row = self.articles_cache.get(art_n)
+            if art_row:
+                citations_detail.append(
+                    {
+                        "article_number": art_n,
+                        "section_title": art_row["section_title"],
+                        "chapter_title": art_row["chapter_title"],
+                        "official_text": art_row["full_text"],
+                        "amendment_note": art_row["amendments"][0] if art_row["amendments"] else "",
+                    }
+                )
+
+        # If question asked about >155 article explicitly and model didn't catch it, enforce clean denial
+        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
+        if asked_invalid and not denying_nonexistent:
+            javob = (
+                f"O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, "
+                f"unda {asked_invalid[0]}-modda mavjud emas.\n\n"
+                f"Huquqiy asos: Konstitutsiyaning Oltinchi bo‘limi 154–155-moddalar bilan yakunlanadi."
+            )
+            valid_cited = [154, 155]
+            needs_repair = False
+
+        return VerificationResult(
+            clean_answer=javob,
+            reasoning_summary=tahlil,
+            cited_articles=valid_cited,
+            invalid_articles_caught=invalid_cited,
+            legacy_traps_caught=traps_caught,
+            citations_detail=citations_detail,
+            needs_repair=needs_repair,
+            repair_reason=repair_reason,
+        )

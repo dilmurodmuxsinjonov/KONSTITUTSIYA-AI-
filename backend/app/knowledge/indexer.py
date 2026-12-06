@@ -1,0 +1,229 @@
+"""Builds data/db/konstitutsiya_2026.db from processed Constitution JSON, enriched matrices, and 25 laws."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import pathlib
+import sqlite3
+from typing import Any
+
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+
+import numpy as np
+from sentence_transformers import SentenceTransformer
+
+from app.core.text_uz import normalize_uz, stem_text_uz
+from app.knowledge.schema import init_db
+
+
+def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any]:
+    const_path = root_dir / "data" / "processed" / "konstitutsiya_2026.json"
+    facts_path = root_dir / "data" / "enriched" / "constitutional_facts_matrix.json"
+    concepts_path = root_dir / "data" / "enriched" / "situational_concepts_uz.json"
+    manifest_path = root_dir / "data" / "legal_library" / "manifest.json"
+    model_dir = root_dir / "models" / "bge-m3"
+    db_path = root_dir / "data" / "db" / "konstitutsiya_2026.db"
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if db_path.exists():
+        db_path.unlink()
+
+    const_data = json.loads(const_path.read_text(encoding="utf-8"))
+    facts_data = json.loads(facts_path.read_text(encoding="utf-8"))
+    concepts_data = json.loads(concepts_path.read_text(encoding="utf-8"))
+    law_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    embedder = SentenceTransformer(str(model_dir), device=device, local_files_only=True)
+
+    conn = sqlite3.connect(str(db_path))
+    init_db(conn)
+
+    # 1. Insert Sections, Chapters, Articles
+    for sec in const_data["sections"]:
+        conn.execute(
+            """INSERT INTO sections VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                sec["section_number"], sec["roman_title"], sec["title"], sec["full_header"],
+                sec["chapter_count"], sec["start_article"], sec["end_article"], sec["article_count"],
+            ),
+        )
+
+    for ch in const_data["chapters"]:
+        conn.execute(
+            """INSERT INTO chapters VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                ch["chapter_number"], ch["section_number"], ch["roman_title"], ch["title"],
+                ch["full_header"], ch["start_article"], ch["end_article"], ch["article_count"],
+            ),
+        )
+
+    # Article 0 = Preamble
+    conn.execute(
+        """INSERT INTO articles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (0, 0, None, "MUQADDIMA", "Muqaddima", const_data["preamble"], "[]", "[]", "[]"),
+    )
+
+    for art in const_data["articles"]:
+        conn.execute(
+            """INSERT INTO articles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                art["article_number"],
+                art["section_number"],
+                art["chapter_number"],
+                art["section_title"],
+                art["chapter_title"],
+                art["full_text"],
+                json.dumps(art["amendments"], ensure_ascii=False),
+                json.dumps(art["lexuz_commentaries"], ensure_ascii=False),
+                json.dumps(art["cross_ref_articles"], ensure_ascii=False),
+            ),
+        )
+
+    # 2. Collect all search units
+    units: list[dict[str, Any]] = []
+
+    units.append({
+        "unit_type": "part",
+        "article_number": 0,
+        "source_title": "O'zbekiston Respublikasi Konstitutsiyasi — Muqaddima",
+        "display_header": "[Muqaddima]",
+        "raw_text": const_data["preamble"],
+        "contextual_text": f"[O'zbekiston Respublikasi Konstitutsiyasi | Muqaddima] {const_data['preamble']}",
+    })
+
+    for art in const_data["articles"]:
+        n = art["article_number"]
+        for p in art["parts"]:
+            pnum = p["part_number"]
+            if p["bands"]:
+                # Index header + every band with Parent-Header Injection
+                for b in p["bands"]:
+                    units.append({
+                        "unit_type": "band",
+                        "article_number": n,
+                        "source_title": f"{n}-modda, {pnum}-qism, {b['band']}-band",
+                        "display_header": f"[{art['section_title']} | {art['chapter_title']} | {n}-modda, {pnum}-qism, {b['band']}-band]",
+                        "raw_text": b["text"],
+                        "contextual_text": b["contextual_text"],
+                    })
+            else:
+                units.append({
+                    "unit_type": "part",
+                    "article_number": n,
+                    "source_title": f"{n}-modda, {pnum}-qism",
+                    "display_header": f"[{art['section_title']} | {art['chapter_title']} | {n}-modda, {pnum}-qism]",
+                    "raw_text": p["combined_text"],
+                    "contextual_text": p["contextual_text"],
+                })
+
+        for cm in art["lexuz_commentaries"]:
+            units.append({
+                "unit_type": "commentary",
+                "article_number": n,
+                "source_title": f"{n}-modda LexUZ sharhi",
+                "display_header": f"[{n}-modda | Rasmiy LexUZ sharhi]",
+                "raw_text": cm["text"],
+                "contextual_text": f"[{n}-modda ({art['chapter_title']}) | Rasmiy LexUZ sharhi] {cm['text']}",
+            })
+
+    # Enriched numerical facts & situational concepts
+    for f_item in facts_data["numerical_and_age_facts"]:
+        primary_art = f_item["articles"][0]
+        kw_str = ", ".join(f_item["keywords"])
+        units.append({
+            "unit_type": "fact",
+            "article_number": primary_art,
+            "source_title": f"Konstitutsiyaviy fakt ({', '.join(str(a) for a in f_item['articles'])}-moddalar)",
+            "display_header": f"[Aniq Faktlar Matritsasi | {', '.join(f'{a}-modda' for a in f_item['articles'])}]",
+            "raw_text": f_item["fact"],
+            "contextual_text": f"[Aniq raqam/muddat | {kw_str}] {f_item['fact']}",
+        })
+
+    for c_item in concepts_data:
+        trig_str = ", ".join(c_item["triggers"])
+        for art_n in c_item["articles"]:
+            units.append({
+                "unit_type": "concept",
+                "article_number": art_n,
+                "source_title": c_item["concept"],
+                "display_header": f"[Vaziyatli Xarita | {art_n}-modda]",
+                "raw_text": f"{c_item['concept']}: {trig_str}",
+                "contextual_text": f"[{art_n}-modda | {c_item['concept']}] Kalit vaziyatlar: {trig_str}",
+            })
+
+    # Index Supreme Court Plenum #16 & O'RQ-1158 & O'RQ-837 key clauses as supplementary law_clause
+    for law_meta in law_manifest["laws"]:
+        slug = law_meta["slug"]
+        if "1992" in slug:
+            continue
+        if not any(
+            k in slug
+            for k in ("plenum_16", "orq_837", "orq_1158", "orq_982", "orq_687", "orq_737")
+        ):
+            continue
+        law_obj = json.loads((root_dir / law_meta["file"]).read_text(encoding="utf-8"))
+        for cl in law_obj.get("clauses", []):
+            body = " ".join(cl.get("paragraphs", []))[:1200].strip()
+            if len(body) < 60:
+                continue
+            units.append({
+                "unit_type": "law_clause",
+                "article_number": 0,
+                "source_title": f"{law_obj['title']} ({cl['header']})",
+                "display_header": f"[{law_obj['title']} | {cl['header']}]",
+                "raw_text": body,
+                "contextual_text": f"[{law_obj['title']} | {cl['header']}] {body}",
+            })
+
+    # 3. Batch encode all contextual texts with BGE-M3
+    texts_to_embed = [normalize_uz(u["contextual_text"]) for u in units]
+    embeddings = embedder.encode(
+        texts_to_embed,
+        batch_size=32,
+        normalize_embeddings=True,
+        show_progress_bar=False,
+    )
+    embeddings_f32 = np.asarray(embeddings, dtype=np.float32)
+
+    for idx, u in enumerate(units):
+        norm_txt = normalize_uz(u["contextual_text"])
+        stem_txt = stem_text_uz(norm_txt)
+        emb_blob = embeddings_f32[idx].tobytes()
+        cur = conn.execute(
+            """INSERT INTO search_units
+               (unit_type, article_number, source_title, display_header, raw_text, contextual_text, normalized_text, stemmed_text, embedding)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                u["unit_type"], u["article_number"], u["source_title"], u["display_header"],
+                u["raw_text"], u["contextual_text"], norm_txt, stem_txt, emb_blob,
+            ),
+        )
+        unit_id = cur.lastrowid
+        conn.execute(
+            """INSERT INTO search_units_fts (unit_id, article_number, normalized_text, stemmed_text)
+               VALUES (?, ?, ?, ?)""",
+            (unit_id, u["article_number"], norm_txt, stem_txt),
+        )
+
+    # 4. Save manifest & SHA-256
+    manifest_meta = {
+        "constitution_sha256": const_data["sha256"],
+        "edition_effective_date": const_data["edition_effective_date"],
+        "embedding_dim": str(embeddings_f32.shape[1]),
+        "total_search_units": str(len(units)),
+    }
+    for k, v in manifest_meta.items():
+        conn.execute("INSERT OR REPLACE INTO kb_manifest VALUES (?, ?)", (k, v))
+
+    conn.commit()
+    conn.close()
+
+    return {
+        "db_path": str(db_path),
+        "total_units": len(units),
+        "embedding_dim": int(embeddings_f32.shape[1]),
+        "db_size_mb": round(db_path.stat().st_size / (1024 * 1024), 2),
+    }

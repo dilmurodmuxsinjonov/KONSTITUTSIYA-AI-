@@ -1,0 +1,61 @@
+"""Adaptive hardware profiler and application configuration."""
+
+from __future__ import annotations
+
+import os
+import pathlib
+import subprocess
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+
+    root_dir: pathlib.Path = pathlib.Path(r"d:\model10101")
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    preferred_model: str = "auto"  # 'auto' | 'konstitutsiya-uz-ft:4b' | 'konstitutsiya-uz:8b' | 'konstitutsiya-uz:4b'
+    embedding_device: str = "cpu"  # Keep 100% of GPU VRAM free for the LLM
+    competition_mode: bool = False
+    max_context_articles: int = 4
+
+
+def detect_gpu_vram_mb() -> int:
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=3,
+        ).strip()
+        if out:
+            return int(out.splitlines()[0].strip())
+    except Exception:
+        pass
+    return 0
+
+
+def detect_hardware_profile() -> dict[str, str | int]:
+    vram_mb = detect_gpu_vram_mb()
+    cpu_count = os.cpu_count() or 4
+    if vram_mb >= 5500:
+        tier = "gpu_high"
+        recommended_fallback = "konstitutsiya-uz:8b"
+    elif vram_mb >= 3000:
+        tier = "gpu_medium"
+        recommended_fallback = "konstitutsiya-uz-ft:4b"
+    else:
+        tier = "cpu_only"
+        recommended_fallback = "konstitutsiya-uz-ft:4b"
+    return {
+        "tier": tier,
+        "vram_mb": vram_mb,
+        "cpu_cores": cpu_count,
+        "recommended_fallback": recommended_fallback,
+    }
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

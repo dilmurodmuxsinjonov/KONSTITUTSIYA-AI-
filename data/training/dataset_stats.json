@@ -1,0 +1,31 @@
+{
+  "total": 1216,
+  "train": 1143,
+  "val": 73,
+  "by_category": {
+    "supreme_court_plenum": 15,
+    "structure_chapter": 27,
+    "article_direct": 155,
+    "article_rag": 155,
+    "part_detail": 363,
+    "lexuz_commentary": 141,
+    "band_parent_header": 124,
+    "article_cyrillic": 70,
+    "constitutional_laws": 71,
+    "orq_1158_2026": 12,
+    "situational_hokimiyat_organlari": 10,
+    "situational_huquq_erkinliklar": 12,
+    "situational_suverenitet_prinsiplar": 2,
+    "structure_section": 6,
+    "facts_matrix": 18,
+    "legacy_trap_shield": 16,
+    "situational_ozgartirish_tartibi": 2,
+    "situational_sud_prokuratura_advokatura": 2,
+    "anti_hallucination": 6,
+    "structure": 1,
+    "situational_jamiyat_shaxs": 4,
+    "structure_preamble": 1,
+    "structure_cyrillic": 1,
+    "situational_fuqaro_burchlari": 2
+  }
+}
