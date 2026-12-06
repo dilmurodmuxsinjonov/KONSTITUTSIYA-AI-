@@ -16,7 +16,7 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_chars: int = 5200) -> str:
+def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_chars: int = 4800) -> str:
     ctx_parts: list[str] = ["KONSTITUTSIYA KONTEKSTI (2026-yil amaldagi rasmiy tahrir):"]
     used_chars = len(ctx_parts[0])
 
@@ -26,8 +26,8 @@ def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_cha
         used_chars += len(s_block)
 
     if retrieval.supplementary_notes:
-        notes_block = "QO‘SHIMCHA ANIQ NORMA:\n" + "\n".join(retrieval.supplementary_notes[:2])
-        ctx_parts.append(notes_block[:900])
+        notes_block = "QO‘SHIMCHA ANIQ NORMA VA KODEKS ASOSI:\n" + "\n".join(retrieval.supplementary_notes[:2])
+        ctx_parts.append(notes_block[:950])
         used_chars += len(ctx_parts[-1])
 
     # Prioritize top-ranked articles; include exact matched bands so long articles (e.g. 95, 109) never clip target bands
@@ -37,7 +37,7 @@ def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_cha
         remaining = max_context_chars - used_chars
         if remaining < 250:
             break
-        per_art_cap = 450 if is_section_lookup else (1600 if idx == 0 else (1000 if idx == 1 else 650))
+        per_art_cap = 450 if is_section_lookup else (1200 if idx == 0 else (850 if idx == 1 else 600))
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
         snip_block = ""
@@ -50,10 +50,19 @@ def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_cha
         ctx_parts.append(block)
         used_chars += len(block)
 
-    ctx_parts.append(
-        "\nSAVOL: " + question.strip() + "\n"
-        "(Ko‘rsatma: Savol matnini qayta yozma va moddani to‘liq ko‘chirma! "
-        "Avval <tahlil> ichida 1-2 gap bilan qaysi modda va raqam mos kelishini tekshir, "
-        "so‘ng <javob> ichida 2–3 ta aniq gap bilan javob va oxirida 'Huquqiy asos: <raqam>-modda' ni yoz.)"
-    )
+    q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
+    if retrieval.question_type == "situational_logical":
+        instruction = (
+            "(Ko‘rsatma: Bu vaziyatli/mantiqiy savol! "
+            "Avval <tahlil> ichida QISQA (faqat 1-2 gapda) shaxs maqomi va KONTEKSTdagi eng mos Konstitutsiya moddalari hamda Kodeks qoidasini tanla. "
+            "So‘ng <javob> ichida tushunarli, tugallangan 3–4 ta aniq gap bilan huquqiy yechim va oxirida 'Huquqiy asos: <raqam>-modda' ni yoz.)"
+        )
+    else:
+        instruction = (
+            "(Ko‘rsatma: Savol matnini qayta yozma va moddani to‘liq ko‘chirma! "
+            "Avval <tahlil> ichida 1-2 gap bilan qaysi modda va raqam mos kelishini tekshir, "
+            "so‘ng <javob> ichida 2–3 ta aniq gap bilan javob va oxirida 'Huquqiy asos: <raqam>-modda' ni yoz.)"
+        )
+
+    ctx_parts.append(f"\nSAVOL: {q_display}\n{instruction}")
     return "\n\n".join(ctx_parts)

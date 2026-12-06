@@ -22,7 +22,14 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-from app.core.text_uz import UZ_STOPWORDS, normalize_uz, split_clauses_uz, stem_text_uz
+from app.core.text_uz import (
+    UZ_STOPWORDS,
+    expand_legal_idioms_uz,
+    normalize_query_uz,
+    normalize_uz,
+    split_clauses_uz,
+    stem_text_uz,
+)
 
 
 @dataclass
@@ -119,6 +126,8 @@ class ConstitutionalRetriever:
                 "agar", "mumkinmi", "huquqi bormi", "qonuniymi", "buzilgan", "buzildi",
                 "holatda", "holat", "javobgar", "ushlab turildi", "rad etdi", "ishdan bo'shat",
                 "nomzod bo'la oladimi", "ovoz berish huquqi", "farq", "qanday tartibda",
+                "qo'lga ol", "o'g'irla", "sotib ol", "nima qilishim", "qanday yo'l",
+                "hibs", "shikoyat", "aldab", "majburlab", "oylik bermay", "buzib",
             )
         ):
             return "situational_logical"
@@ -167,7 +176,7 @@ class ConstitutionalRetriever:
         import time
         t0 = time.perf_counter()
 
-        norm_q = normalize_uz(query)
+        norm_q = normalize_query_uz(query)
         q_type = self.classify_query(norm_q)
         low_q = norm_q.lower()
 
@@ -225,8 +234,12 @@ class ConstitutionalRetriever:
                     if not structural_summary:
                         structural_summary = f"{ch['full_header']}: {ch['start_article']}–{ch['end_article']}-moddalar ({ch['article_count']} ta modda)."
 
-        # 2. Multi-clause query expansion & batch dense encoding (~35ms on CPU)
-        clauses = split_clauses_uz(norm_q, max_clauses=4) if len(norm_q.split()) > 12 else [norm_q]
+        # 2. Multi-clause + legal idiom query expansion & batch dense encoding (~35ms on CPU)
+        clauses = split_clauses_uz(norm_q, max_clauses=4) if len(norm_q.split()) > 10 else [norm_q]
+        idiom_phrases = expand_legal_idioms_uz(low_q)
+        for phr in idiom_phrases:
+            if phr not in clauses and len(clauses) < 7:
+                clauses.append(phr)
         q_vecs = np.asarray(
             self.embedder.encode(clauses, normalize_embeddings=True, show_progress_bar=False),
             dtype=np.float32,
@@ -269,9 +282,13 @@ class ConstitutionalRetriever:
                 rrf *= 1.15
 
             if art_n == 0:
-                # Only include external law clauses when explicitly asked about those laws/resolutions (prevents external article numbers like 1, 27, 83 from confusing Constitution citations)
-                if u_type == "law_clause" and any(k in low_q for k in ("plenum", "o'rq-", "vazirlar mahkamasi to'g'risida", "favqulodda holat to'g'risida")) and v_rank < 4 and len(supplementary_notes) < 1:
-                    supplementary_notes.append(f"{self.unit_headers[idx]} {self.unit_texts[idx][:400]}")
+                # Include relevant Code/Law provisions & Plenum #16 clauses in supplementary_notes
+                # without colliding external article numbers into Constitutional cited_articles
+                if u_type in ("law_clause", "code_norm") and v_rank < 12 and len(supplementary_notes) < 2:
+                    if u_type == "code_norm" or q_type == "situational_logical" or any(
+                        k in low_q for k in ("plenum", "o'rq-", "kodeks", "qonun", "ichki ishlar", "iste'molchi", "advokat", "mehnat", "oila")
+                    ):
+                        supplementary_notes.append(f"{self.unit_headers[idx]} {self.unit_texts[idx][:480]}")
                 elif "muqaddima" in low_q:
                     article_scores[0] = article_scores.get(0, 0.0) + rrf
                 continue
@@ -304,8 +321,16 @@ class ConstitutionalRetriever:
                 for a_n in f_item["articles"]:
                     article_scores[a_n] = article_scores.get(a_n, 0.0) + 0.12 * hits
                 fact_hits.append((hits, f_item))
+
+        # Contextual disambiguation: "telefon" as a physical bought/stolen object should NOT hijack Art. 31 wiretapping privacy
+        privacy_signals = ("tingla", "eshit", "yozishma", "sir", "parol", "tintuv", "pochta", "xabar", "shaxsiy ma'lumot", "tekshir")
+        commerce_theft_signals = ("sotib", "sotuvchi", "o'g'irla", "do'kon", "bozor", "qurilma", "chek", "aldab")
+        if "telefon" in low_q and any(c in low_q for c in commerce_theft_signals) and not any(p in low_q for p in privacy_signals):
+            if 31 in article_scores:
+                article_scores[31] *= 0.25
+
         fact_hits.sort(key=lambda x: x[0], reverse=True)
-        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:1]
+        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:2]
         for hits, f_item in fact_hits[:2]:
             if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):
                 supplementary_notes.append(f"[Aniq Norma] {f_item['fact']}")

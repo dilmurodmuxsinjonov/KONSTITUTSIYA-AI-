@@ -34,7 +34,7 @@ def main() -> None:
     print(f"GPU: {torch.cuda.get_device_name(0)} ({vram_gb:.2f} GB VRAM)")
     print(f"Train file: {TRAIN_FILE} ({sum(1 for _ in TRAIN_FILE.open(encoding='utf-8'))} examples)")
 
-    model_source = str(BASE_LOCAL_DIR) if BASE_LOCAL_DIR.exists() else BASE_MODEL_ID
+    model_source = str(BASE_LOCAL_DIR) if (BASE_LOCAL_DIR / "config.json").exists() else BASE_MODEL_ID
     print(f"Loading tokenizer & 4-bit model from: {model_source}")
 
     tokenizer = AutoTokenizer.from_pretrained(model_source, trust_remote_code=True)
@@ -57,12 +57,6 @@ def main() -> None:
         use_kernels=False,
         trust_remote_code=True,
     )
-
-    # Save local copy of base config/weights if downloaded from HF for future offline merges
-    if not BASE_LOCAL_DIR.exists():
-        print(f"Caching tokenizer locally to {BASE_LOCAL_DIR}...")
-        BASE_LOCAL_DIR.mkdir(parents=True, exist_ok=True)
-        tokenizer.save_pretrained(str(BASE_LOCAL_DIR))
 
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     model.config.use_cache = False

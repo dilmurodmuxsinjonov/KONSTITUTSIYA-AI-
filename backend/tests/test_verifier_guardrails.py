@@ -71,3 +71,17 @@ def test_airgap_enforcer_blocks_external_ips():
     assert AirGapEnforcer.is_allowed_host("localhost") is True
     assert AirGapEnforcer.is_allowed_host("8.8.8.8") is False
     assert AirGapEnforcer.is_allowed_host("api.openai.com") is False
+
+
+def test_verifier_allows_code_article_and_grouped_constitution_cites():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = (
+        "<tahlil>28-modda asosiy.</tahlil>/javob>"
+        "Aybsizlik prezumpsiyasiga ko'ra shaxs aybsizligini isbotlashi shart emas. "
+        "Fuqarolik kodeksi 395-modda hamda Konstitutsiyaning 27-, 28-, 29-, 41-, 55-moddalari amal qiladi."
+    )
+    res = v.verify(raw, "Telefon sotib oldim", _mock_retrieval(28))
+    assert res.needs_repair is False
+    assert res.invalid_articles_caught == []
+    assert "/javob>" not in res.clean_answer
+    assert set([27, 28, 29, 41, 55]).issubset(set(res.cited_articles))

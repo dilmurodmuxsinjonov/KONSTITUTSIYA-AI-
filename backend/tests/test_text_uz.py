@@ -5,7 +5,14 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(r"d:\model10101\backend")))
 
-from app.core.text_uz import cyrillic_to_latin, normalize_uz, split_clauses_uz, stem_text_uz
+from app.core.text_uz import (
+    cyrillic_to_latin,
+    expand_legal_idioms_uz,
+    normalize_query_uz,
+    normalize_uz,
+    split_clauses_uz,
+    stem_text_uz,
+)
 
 
 def test_cyrillic_to_latin_constitution_terms():
@@ -34,3 +41,16 @@ def test_clause_splitter():
     q = "Fuqaro sud qarorisiz 60 soat ushlab turildi, hamda unga advokat bilan uchrashishga ruxsat berilmadi."
     clauses = split_clauses_uz(q)
     assert len(clauses) >= 2
+
+
+def test_colloquial_typo_repair_and_idiom_expansion():
+    noisy = "agr men telefon sotib olgan bolsam sotuchu menga uni sotgandan son meni qolga olishsa , va bu qurilma ogirlagan bolib chiqsa nima qilishim kerak boladi"
+    repaired = normalize_query_uz(noisy)
+    assert "agar" in repaired.lower()
+    assert "sotuvchi" in repaired.lower()
+    assert "qo'lga" in repaired.lower()
+    assert "o'g'irlagan" in repaired.lower()
+    expansions = expand_legal_idioms_uz(repaired)
+    joined = " ".join(expansions).lower()
+    assert "aybsizlik prezumpsiyasi" in joined
+    assert "48 soat" in joined

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import sqlite3
 from typing import Any
 
@@ -154,29 +155,81 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
                 "contextual_text": f"[{art_n}-modda | {c_item['concept']}] Kalit vaziyatlar: {trig_str}",
             })
 
-    # Index Supreme Court Plenum #16 & O'RQ-1158 & O'RQ-837 key clauses as supplementary law_clause
+    # Index Supreme Court Plenum #16, core Constitutional laws, and rights/procedure norms from major Codes
+    code_rights_kws = (
+        "ushlab", "ushlan", "qamoq", "aybsizlik", "o'ziga qarshi", "advokat", "himoyachi",
+        "tintuv", "ashyoviy dalil", "gumon qilinuvchi", "insofli egallovchi", "o'g'irla",
+        "jinoiy yo'l bilan", "oldi-sotdi", "zararni qoplash", "zararni undirish", "mulk huquq",
+        "iste'molchi", "kafolat", "nuqson", "ishdan bo'shat", "majburiy mehnat", "ish haqi",
+        "homilador", "aliment", "voyaga yetmagan", "shikoyat", "murojaat", "shaxsga doir",
+        "ichki ishlar xodimi", "fuqaro huquq", "sud qarori", "kompensatsiya", "snos",
+    )
+    existing_const_laws = {
+        "plenum_16", "orq_837", "orq_1158", "orq_982", "orq_687", "orq_737",
+        "advokatura", "fuqarolik_togrisida", "mahalla", "jamoatchilik_nazorati",
+        "ombudsman", "prokuratura", "sudlar_togrisida", "murojaatlar_togrisida",
+        "istemolchilar_huquqlari", "ichki_ishlar_organlari", "shaxsga_doir_malumotlar",
+    }
+    major_codes = {
+        "jinoyat_protsessual_kodeksi", "fuqarolik_kodeksi_1_qism", "fuqarolik_kodeksi_2_qism",
+        "jinoyat_kodeksi", "mamuriy_javobgarlik_kodeksi", "mehnat_kodeksi_2022", "oila_kodeksi",
+    }
+
     for law_meta in law_manifest["laws"]:
         slug = law_meta["slug"]
         if "1992" in slug:
             continue
-        if not any(
-            k in slug
-            for k in ("plenum_16", "orq_837", "orq_1158", "orq_982", "orq_687", "orq_737")
-        ):
+        is_const_law = any(k in slug for k in existing_const_laws)
+        is_code = slug in major_codes
+        if not is_const_law and not is_code:
             continue
         law_obj = json.loads((root_dir / law_meta["file"]).read_text(encoding="utf-8"))
+        added_for_law = 0
         for cl in law_obj.get("clauses", []):
-            body = " ".join(cl.get("paragraphs", []))[:1200].strip()
+            body = " ".join(cl.get("paragraphs", []))[:1100].strip()
             if len(body) < 60:
                 continue
+            combined_low = normalize_uz(f"{cl['header']} {body}").lower()
+            if is_code and not any(kw in combined_low for kw in code_rights_kws):
+                continue
+            if is_code and added_for_law >= 130:
+                continue
+            u_type = "code_norm" if is_code else "law_clause"
             units.append({
-                "unit_type": "law_clause",
+                "unit_type": u_type,
                 "article_number": 0,
                 "source_title": f"{law_obj['title']} ({cl['header']})",
                 "display_header": f"[{law_obj['title']} | {cl['header']}]",
                 "raw_text": body,
                 "contextual_text": f"[{law_obj['title']} | {cl['header']}] {body}",
             })
+            added_for_law += 1
+
+    # Index curated commentary paragraphs from official Constitutional Book & constitution.uz guides
+    book_path = root_dir / "data" / "books" / "constitution_book_edition.txt"
+    if book_path.exists():
+        raw_book = book_path.read_text(encoding="utf-8", errors="ignore")
+        paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n{2,}", raw_book)]
+        book_added = 0
+        for p in paras:
+            if len(p) < 180 or len(p) > 1500:
+                continue
+            p_norm = normalize_uz(p).lower()
+            if not any(w in p_norm for w in ("modda", "huquq", "erkinlik", "burch", "sud", "prezident", "oliy majlis", "hokim", "fuqaro")):
+                continue
+            art_match = re.search(r"\b(\d{1,3})\s*-\s*modda", p_norm)
+            ref_art = int(art_match.group(1)) if (art_match and 1 <= int(art_match.group(1)) <= 155) else 0
+            units.append({
+                "unit_type": "book_guide",
+                "article_number": ref_art,
+                "source_title": "Konstitutsiya rasmiy kitob sharhi",
+                "display_header": f"[Rasmiy Kitob Sharhi | {ref_art}-modda]" if ref_art else "[Rasmiy Kitob Sharhi]",
+                "raw_text": p[:950],
+                "contextual_text": f"[Konstitutsiya rasmiy kitob sharhi | {ref_art}-modda] {p[:950]}" if ref_art else f"[Konstitutsiya rasmiy kitob sharhi] {p[:950]}",
+            })
+            book_added += 1
+            if book_added >= 220:
+                break
 
     # 3. Batch encode all contextual texts with BGE-M3
     texts_to_embed = [normalize_uz(u["contextual_text"]) for u in units]

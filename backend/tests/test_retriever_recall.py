@@ -35,3 +35,10 @@ def test_retriever_recall_on_40_etalon_questions():
     if misses:
         print("Misses:", misses)
     assert recall >= 0.92, f"Recall@5 too low: {recall:.2%}; misses={misses}"
+
+    # Regression check: noisy real-world stolen-phone detention scenario must retrieve {27, 28, 29}, not Art. 31 at #1
+    noisy_q = "agr men telefon sotib olgan bolsam sotuchu menga uni sotgandan son meni qolga olishsa , va bu qurilma ogirlagan bolib chiqsa nima qilishim kerak boladi"
+    noisy_res = retriever.retrieve(noisy_q, top_k=5)
+    noisy_arts = [a.article_number for a in noisy_res.articles]
+    assert {27, 28, 29}.issubset(set(noisy_arts)), f"Expected 27, 28, 29 in {noisy_arts}"
+    assert noisy_arts[0] != 31, f"Art. 31 privacy trap must not rank #1: {noisy_arts}"
