@@ -61,6 +61,7 @@ class ConstitutionalRetriever:
         self.model_dir = root_dir / "models" / "bge-m3"
 
         self.embedder = SentenceTransformer(str(self.model_dir), device=device, local_files_only=True)
+        self._emb_cache: dict[str, np.ndarray] = {}
         self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
 
@@ -159,6 +160,20 @@ class ConstitutionalRetriever:
                 )
         return "\n".join(lines)
 
+    def _encode_cached(self, texts: list[str]) -> np.ndarray:
+        """Encode query/clause strings with an in-memory cache for static idiom phrases."""
+        missing = [t for t in texts if t not in self._emb_cache]
+        if missing:
+            vecs = np.asarray(
+                self.embedder.encode(missing, normalize_embeddings=True, show_progress_bar=False),
+                dtype=np.float32,
+            )
+            if len(self._emb_cache) + len(missing) > 256:
+                self._emb_cache.clear()
+            for t, v in zip(missing, vecs):
+                self._emb_cache[t] = v
+        return np.vstack([self._emb_cache[t] for t in texts])
+
     def _fts_search(self, query_text: str, limit: int = 25) -> dict[int, int]:
         stem_q = stem_text_uz(query_text)
         tokens = [t for t in stem_q.split() if len(t) >= 3 and t not in UZ_STOPWORDS]
@@ -242,18 +257,16 @@ class ConstitutionalRetriever:
                     if not structural_summary:
                         structural_summary = f"{ch['full_header']}: {ch['start_article']}–{ch['end_article']}-moddalar ({ch['article_count']} ta modda)."
 
-        # 2. Multi-clause + legal idiom query expansion & batch dense encoding (~35ms on CPU)
-        user_clauses = split_clauses_uz(norm_q, max_clauses=4) if len(norm_q.split()) > 10 else [norm_q]
+        # 2. Multi-clause + legal idiom query expansion & cached batch dense encoding
+        user_clauses = split_clauses_uz(norm_q, max_clauses=2) if len(norm_q.split()) > 12 else [norm_q]
         sub_clause_count = len(user_clauses) - 1 if len(user_clauses) > 1 else 1
         clauses = list(user_clauses)
         idiom_phrases = expand_legal_idioms_uz(low_q)
-        for phr in idiom_phrases:
-            if phr not in clauses and len(clauses) < 7:
-                clauses.append(phr)
-        q_vecs = np.asarray(
-            self.embedder.encode(clauses, normalize_embeddings=True, show_progress_bar=False),
-            dtype=np.float32,
-        )
+        if idiom_phrases:
+            combined_idiom = " ".join(idiom_phrases)[:220].strip()
+            if combined_idiom and combined_idiom not in clauses and len(clauses) < 3:
+                clauses.append(combined_idiom)
+        q_vecs = self._encode_cached(clauses)
         # Max cosine similarity across clauses for each indexed unit
         sim_matrix = q_vecs @ self.emb_matrix.T  # shape (num_clauses, N)
         max_sims = sim_matrix.max(axis=0)
@@ -343,12 +356,13 @@ class ConstitutionalRetriever:
                     if "jinoyat-protsessual kodeksi" in hdr_low and "daxlsizlikka ega" in hdr_low and not any(k in low_q for k in ("deputat", "senator", "sudya", "prezident")):
                         continue
                     ext_sc = (1.4 / (50 + e_rank)) + (1.0 / (50 + f_rank) if f_rank < 999 else 0.0)
+                    short_hdr = re.sub(r"^O['‘’ʻ]?ZBEKISTON RESPUBLIKASINING\s+", "", self.unit_headers[idx], flags=re.I)
                     if u_type == "code_norm" and (q_type == "situational_logical" or float(max_sims[idx]) >= 0.60 or f_rank < 20):
-                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{self.unit_headers[idx]} {self.unit_texts[idx][:380]}"))
+                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{short_hdr} {self.unit_texts[idx][:210]}"))
                     elif u_type == "law_clause" and any(
                         k in low_q for k in ("plenum", "o'rq-", "kodeks", "qonun", "ichki ishlar", "iste'molchi", "advokat", "murojaat", "shaxsga doir")
                     ):
-                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{self.unit_headers[idx]} {self.unit_texts[idx][:380]}"))
+                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{short_hdr} {self.unit_texts[idx][:210]}"))
                 continue
 
             rrf = (1.35 / (50 + v_rank) if v_rank < 999 else 0.0) + (1.15 / (50 + f_rank) if f_rank < 999 else 0.0)
@@ -358,7 +372,7 @@ class ConstitutionalRetriever:
             article_scores[art_n] = article_scores.get(art_n, 0.0) + rrf
             if u_type in ("part", "band", "fact"):
                 snips = article_snippets.setdefault(art_n, [])
-                snip_text = f"{self.unit_headers[idx]} {self.unit_texts[idx][:480]}"
+                snip_text = f"{self.unit_headers[idx]} {self.unit_texts[idx][:360]}"
                 if not any(s[1] == snip_text for s in snips):
                     snips.append((rrf + float(max_sims[idx]) * 0.1, snip_text))
 
@@ -373,9 +387,10 @@ class ConstitutionalRetriever:
             seen_ext_txt.add(txt)
             per_code_counts[code_key] = per_code_counts.get(code_key, 0) + 1
             supplementary_notes.append(txt)
-            if len(supplementary_notes) >= 4:
+            if len(supplementary_notes) >= 3:
                 break
 
+        has_comparative_note = False
         # Deterministic legal age/consent boundary note when underage sexual offense / marriage age queried
         if any(k in low_q for k in ("jinsiy aloqa", "nomusga tegish")) and re.search(r"\b(1[4-8])\s*yosh", low_q):
             supplementary_notes.insert(
@@ -385,7 +400,8 @@ class ConstitutionalRetriever:
                 "biroq moddiy qimmatliklar/pul berish orqali bo'lsa JK 128¹-modda (2–4 yil), zo'rlik/qo'rqitish/ojizlikdan foydalanish bo'lsa JK 118-modda (10–15 yil) bilan jazolanadi. "
                 "Oila kodeksi 15-moddaga ko'ra nikoh yoshi 18 yosh."
             )
-            supplementary_notes = supplementary_notes[:4]
+            supplementary_notes = supplementary_notes[:2]
+            has_comparative_note = True
 
         # Deterministic innocent-buyer / stolen-goods disambiguation (prevents FK 395 double-negative inversion)
         if any(k in low_q for k in ("o'g'irla", "o'g'ri")) and any(
@@ -399,7 +415,8 @@ class ConstitutionalRetriever:
                 "JPK 23-modda va Konstitutsiya 28-modda bo'yicha gumon qilinuvchi o'z aybsizligini isbotlashga majbur emas; "
                 "Konstitutsiya 27-, 29-moddalar ushlashda advokat va 48 soat chegarasini kafolatlaydi."
             )
-            supplementary_notes = supplementary_notes[:4]
+            supplementary_notes = supplementary_notes[:2]
+            has_comparative_note = True
 
         # Deterministic Situational Concept & Morphological Trigger Boost
         stem_q = stem_text_uz(low_q)
@@ -436,10 +453,11 @@ class ConstitutionalRetriever:
                 article_scores[28] *= 0.25
 
         fact_hits.sort(key=lambda x: x[0], reverse=True)
-        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:3]
-        for hits, f_item in fact_hits[:2]:
-            if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):
-                supplementary_notes.append(f"[Aniq Norma] {f_item['fact']}")
+        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:2]
+        if not has_comparative_note:
+            for hits, f_item in fact_hits[:1]:
+                if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):
+                    supplementary_notes.append(f"[Aniq Norma] {f_item['fact']}")
 
         ranked_arts = sorted(article_scores.items(), key=lambda x: x[1], reverse=True)[:top_k]
 
@@ -448,7 +466,7 @@ class ConstitutionalRetriever:
             art_row = self.articles_cache.get(art_n)
             if not art_row:
                 continue
-            top_snips = [s[1] for s in sorted(article_snippets.get(art_n, []), key=lambda x: x[0], reverse=True)[:3]]
+            top_snips = [s[1] for s in sorted(article_snippets.get(art_n, []), key=lambda x: x[0], reverse=True)[:2]]
             retrieved.append(
                 RetrievedArticle(
                     article_number=art_n,

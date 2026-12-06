@@ -21,6 +21,8 @@ BASE_MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
 LORA_DIR = ROOT / "models" / "lora" / "konstitutsiya-qwen3-4b-lora"
 MERGED_DIR = ROOT / "models" / "merged" / "konstitutsiya-qwen3-4b-ft"
 GGUF_DIR = ROOT / "models" / "gguf"
+GGUF_Q5 = GGUF_DIR / "konstitutsiya-qwen3-4b-ft-q5_k_m.gguf"
+GGUF_Q4 = GGUF_DIR / "konstitutsiya-qwen3-4b-ft-q4_k_m.gguf"
 GGUF_Q8 = GGUF_DIR / "konstitutsiya-qwen3-4b-ft-q8_0.gguf"
 SCRATCH_CONVERTER = pathlib.Path(
     r"C:\Users\dilmu\.gemini\antigravity\brain\ede507de-2485-49a7-883e-60f983307c70\scratch\llama_conv\convert_hf_to_gguf.py"
@@ -90,15 +92,16 @@ def main() -> None:
     else:
         print(f"3) GGUF Q8_0 already exists at {GGUF_Q8}")
 
+    gguf_target = GGUF_Q5 if GGUF_Q5.exists() else (GGUF_Q4 if GGUF_Q4.exists() else GGUF_Q8)
     # 4. Write Modelfile & register in Ollama
     modelfile_content = (
-        f"FROM {GGUF_Q8.as_posix()}\n"
+        f"FROM {gguf_target.as_posix()}\n"
         "PARAMETER temperature 0.05\n"
         "PARAMETER top_p 0.85\n"
         "PARAMETER top_k 20\n"
         "PARAMETER repeat_penalty 1.07\n"
-        "PARAMETER num_ctx 4608\n"
-        "PARAMETER num_predict 620\n\n"
+        "PARAMETER num_ctx 3584\n"
+        "PARAMETER num_predict 460\n\n"
         'SYSTEM """Sen O‘zbekiston Respublikasi Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, '
         'lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha rasmiy huquqiy ekspert lokal AI agentsan.\n'
         'QAT’IY QOIDALAR:\n'
