@@ -1,0 +1,73 @@
+"""Unit tests for ConstitutionalVerifier and AirGapEnforcer."""
+
+import json
+import pathlib
+import socket
+import sys
+
+import pytest
+
+ROOT = pathlib.Path(r"d:\model10101")
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.agent.verifier import ConstitutionalVerifier  # noqa: E402
+from app.core.security import AirGapEnforcer, OfflineSecurityError  # noqa: E402
+from app.knowledge.retriever import RetrievalResult, RetrievedArticle  # noqa: E402
+
+
+def _mock_cache() -> dict:
+    data = json.loads((ROOT / "data" / "processed" / "konstitutsiya_2026.json").read_text(encoding="utf-8"))
+    return {a["article_number"]: a for a in data["articles"]}
+
+
+def _mock_retrieval(art_num: int = 27) -> RetrievalResult:
+    cache = _mock_cache()
+    a = cache[art_num]
+    return RetrievalResult(
+        query_normalized="test",
+        question_type="situational_logical",
+        articles=[
+            RetrievedArticle(
+                article_number=art_num,
+                section_title=a["section_title"],
+                chapter_title=a["chapter_title"],
+                full_text=a["full_text"],
+                amendments=a["amendments"],
+                score=1.0,
+            )
+        ],
+        supplementary_notes=[],
+    )
+
+
+def test_verifier_catches_invalid_article_and_cjk():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = "<tahlil>Tekshirish</tahlil><javob>Bu masala Konstitutsiyaning 199-moddasida 中文 belgilangan.</javob>"
+    res = v.verify(raw, "Soliq to'lash burchi", _mock_retrieval(63))
+    assert 199 in res.invalid_articles_caught
+    assert res.needs_repair is True
+    assert "中文" not in res.clean_answer
+
+
+def test_verifier_catches_1992_legacy_hallucination():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = "<tahlil>Xato</tahlil><javob>O'zbekiston Prezidenti 5 yil muddatga saylanadi (106-modda).</javob>"
+    res = v.verify(raw, "Prezident necha yilga saylanadi?", _mock_retrieval(106))
+    assert "trap_president_term" in res.legacy_traps_caught
+    assert res.needs_repair is True
+
+
+def test_verifier_allows_accurate_2026_citation():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = "<tahlil>15-modda 2-qism</tahlil><javob>Alohida hududlarda Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilishi mumkin.\n\nHuquqiy asos: 15-modda 2-qism.</javob>"
+    res = v.verify(raw, "Maxsus huquqiy rejim mumkinmi?", _mock_retrieval(15))
+    assert res.needs_repair is False
+    assert res.cited_articles == [15]
+    assert "OʻRQ-1158" in res.citations_detail[0]["amendment_note"]
+
+
+def test_airgap_enforcer_blocks_external_ips():
+    assert AirGapEnforcer.is_allowed_host("127.0.0.1") is True
+    assert AirGapEnforcer.is_allowed_host("localhost") is True
+    assert AirGapEnforcer.is_allowed_host("8.8.8.8") is False
+    assert AirGapEnforcer.is_allowed_host("api.openai.com") is False
