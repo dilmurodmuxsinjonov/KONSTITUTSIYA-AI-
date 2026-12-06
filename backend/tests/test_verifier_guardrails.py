@@ -97,3 +97,17 @@ def test_verifier_denies_178_modda_despite_yoqotish_substring():
     assert res.cited_articles == [154, 155]
     assert "mavjud emas" in res.clean_answer.lower()
     assert res.citations_detail and {c["article_number"] for c in res.citations_detail} == {154, 155}
+
+
+def test_verifier_strips_chained_code_articles_without_leaking_constitution_cites():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = (
+        "<tahlil>80- va 50-modda.</tahlil>"
+        "<javob>Oila kodeksi 109-modda, 125-modda farzandlar majburiyatini tartibga soladi. "
+        "Konstitutsiyaning 80-modda va 50-modda 6-qismi bu huquqlarni kafolatlaydi.</javob>"
+    )
+    res = v.verify(raw, "Mehnatga layoqatsiz ota-ona va nogironligi bor bola huquqi", _mock_retrieval(80))
+    assert res.needs_repair is False
+    assert 109 not in res.cited_articles
+    assert 125 not in res.cited_articles
+    assert set(res.cited_articles) == {80, 50}

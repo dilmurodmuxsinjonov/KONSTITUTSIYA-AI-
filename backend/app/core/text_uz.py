@@ -171,6 +171,8 @@ _COLLOQUIAL_WORD_MAP: dict[str, str] = {
     "qol": "qo'l",
     "ogirlagan": "o'g'irlagan",
     "ogirlangan": "o'g'irlangan",
+    "ogirlangani": "o'g'irlangani",
+    "ogirlanganligi": "o'g'irlanganligi",
     "ogirlik": "o'g'irlik",
     "ogri": "o'g'ri",
     "oz": "o'z",
@@ -214,6 +216,11 @@ _COLLOQUIAL_WORD_MAP: dict[str, str] = {
     "mumkunmi": "mumkinmi",
     "qonuni": "qonuniy",
     "qonunimi": "qonuniymi",
+    "uje": "allaqachon",
+    "qamalamanmi": "qamalamanmi jinoiy javobgarlikka tortilamanmi qamoq jazosi bormi",
+    "qamaladimi": "qamaladimi jinoiy javobgarlik va jazo bormi",
+    "jinsiy": "jinsiy",
+    "rozilik": "rozilik",
 }
 
 _LEGAL_IDIOM_EXPANSIONS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -244,6 +251,10 @@ _LEGAL_IDIOM_EXPANSIONS: tuple[tuple[re.Pattern[str], str], ...] = (
     (
         re.compile(r"(shartnoma|pulni\s+qaytar|firibgar|aldab|kartadan\s+yech|kredit|bank)", re.I),
         "xususiy mulk himoyasi insofli sotib oluvchi zararni qoplash sud orqali himoyalanish bank siri",
+    ),
+    (
+        re.compile(r"(jinsiy\s+aloqa|nomus|nikoh\s+yosh|(?:14|15|16|17)\s+yoshli.*(?:qiz|bola|aloqa|nikoh|uylan|teg))", re.I),
+        "o'n olti yoshga to'lmagan shaxs bilan jinsiy aloqa qilish 128-modda o'n olti yoshdan o'n sakkiz yoshgacha moddiy qimmatliklar berish 128¹-modda nomusga tegish 118-modda nikoh yoshi 18 yosh Oila kodeksi 15-modda bolaning huquqlari 78-modda",
     ),
 )
 
