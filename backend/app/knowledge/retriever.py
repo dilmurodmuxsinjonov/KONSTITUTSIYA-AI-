@@ -284,7 +284,8 @@ class ConstitutionalRetriever:
             if art_n == 0:
                 # Include relevant Code/Law provisions & Plenum #16 clauses in supplementary_notes
                 # without colliding external article numbers into Constitutional cited_articles
-                if u_type in ("law_clause", "code_norm") and v_rank < 12 and len(supplementary_notes) < 2:
+                is_const_invalid_num = any(int(m) > 155 for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", low_q))
+                if not is_const_invalid_num and u_type in ("law_clause", "code_norm") and v_rank < 6 and len(supplementary_notes) < 2:
                     if u_type == "code_norm" or q_type == "situational_logical" or any(
                         k in low_q for k in ("plenum", "o'rq-", "kodeks", "qonun", "ichki ishlar", "iste'molchi", "advokat", "mehnat", "oila")
                     ):
