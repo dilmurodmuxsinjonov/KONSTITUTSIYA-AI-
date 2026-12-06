@@ -7,7 +7,7 @@ import pathlib
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from app.agent.service import KonstitutsiyaAgentService
@@ -52,6 +52,19 @@ app.include_router(system_router)
 FRONTEND_DIST = pathlib.Path(r"d:\model10101\frontend\dist")
 if (FRONTEND_DIST / "assets").exists():
     app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIST / "assets")), name="assets")
+
+
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="14" fill="#047857"/>'
+    '<path d="M20 18h24v6H20zm0 11h24v6H20zm0 11h16v6H20z" fill="#ECFDF5"/>'
+    '</svg>'
+)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def serve_favicon():
+    return Response(content=FAVICON_SVG, media_type="image/svg+xml")
 
 
 @app.get("/")

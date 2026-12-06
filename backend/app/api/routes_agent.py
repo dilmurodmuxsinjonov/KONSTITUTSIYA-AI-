@@ -8,7 +8,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
-from app.api.schemas import AskRequest, AskResponse, BatchAskRequest
+from app.api.schemas import AskRequest, AskResponse, BatchAskRequest, PredictRequest
 
 router = APIRouter(prefix="/api/v1", tags=["Agent"])
 
@@ -17,6 +17,19 @@ router = APIRouter(prefix="/api/v1", tags=["Agent"])
 async def ask_question(req: AskRequest, request: Request) -> dict[str, Any]:
     agent = request.app.state.agent
     return await agent.ask(req.question, model_override=req.model)
+
+
+@router.post("/predict", response_model=AskResponse)
+async def predict_compat(req: PredictRequest, request: Request) -> dict[str, Any]:
+    """Compatibility alias for clients or harnesses posting to /api/v1/predict."""
+    raw = next(
+        (v.strip() for v in (req.question, req.prompt, req.query, req.text, req.input) if isinstance(v, str) and v.strip()),
+        "",
+    )
+    if len(raw) < 2:
+        raise HTTPException(status_code=422, detail="Savol matni ('question', 'prompt', 'query', 'text' yoki 'input') bo'sh bo'lmasligi kerak.")
+    agent = request.app.state.agent
+    return await agent.ask(raw[:2000], model_override=req.model)
 
 
 @router.post("/stream")

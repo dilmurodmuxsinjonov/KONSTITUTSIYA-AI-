@@ -11,6 +11,15 @@ class AskRequest(BaseModel):
     model: str | None = None
 
 
+class PredictRequest(BaseModel):
+    question: str | None = None
+    prompt: str | None = None
+    query: str | None = None
+    text: str | None = None
+    input: str | None = None
+    model: str | None = None
+
+
 class CitationDetail(BaseModel):
     article_number: int
     section_title: str
