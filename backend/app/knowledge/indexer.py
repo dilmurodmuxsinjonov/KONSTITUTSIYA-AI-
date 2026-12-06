@@ -155,44 +155,22 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
                 "contextual_text": f"[{art_n}-modda | {c_item['concept']}] Kalit vaziyatlar: {trig_str}",
             })
 
-    # Index Supreme Court Plenum #16, core Constitutional laws, and rights/procedure norms from major Codes
-    code_rights_kws = (
-        "ushlab", "ushlan", "qamoq", "aybsizlik", "o'ziga qarshi", "advokat", "himoyachi",
-        "tintuv", "ashyoviy dalil", "gumon qilinuvchi", "insofli egallovchi", "o'g'irla",
-        "jinoiy yo'l bilan", "oldi-sotdi", "zararni qoplash", "zararni undirish", "mulk huquq",
-        "iste'molchi", "kafolat", "nuqson", "ishdan bo'shat", "majburiy mehnat", "ish haqi",
-        "homilador", "aliment", "voyaga yetmagan", "shikoyat", "murojaat", "shaxsga doir",
-        "ichki ishlar xodimi", "fuqaro huquq", "sud qarori", "kompensatsiya", "snos",
-    )
-    existing_const_laws = {
-        "plenum_16", "orq_837", "orq_1158", "orq_982", "orq_687", "orq_737",
-        "advokatura", "fuqarolik_togrisida", "mahalla", "jamoatchilik_nazorati",
-        "ombudsman", "prokuratura", "sudlar_togrisida", "murojaatlar_togrisida",
-        "istemolchilar_huquqlari", "ichki_ishlar_organlari", "shaxsga_doir_malumotlar",
-    }
+    # Index ALL active laws & major Codes (all ~5,155 clauses; excluding only 1992 archive)
     major_codes = {
         "jinoyat_protsessual_kodeksi", "fuqarolik_kodeksi_1_qism", "fuqarolik_kodeksi_2_qism",
         "jinoyat_kodeksi", "mamuriy_javobgarlik_kodeksi", "mehnat_kodeksi_2022", "oila_kodeksi",
+        "saylov_kodeksi",
     }
 
     for law_meta in law_manifest["laws"]:
         slug = law_meta["slug"]
         if "1992" in slug:
             continue
-        is_const_law = any(k in slug for k in existing_const_laws)
         is_code = slug in major_codes
-        if not is_const_law and not is_code:
-            continue
         law_obj = json.loads((root_dir / law_meta["file"]).read_text(encoding="utf-8"))
-        added_for_law = 0
         for cl in law_obj.get("clauses", []):
-            body = " ".join(cl.get("paragraphs", []))[:1100].strip()
-            if len(body) < 60:
-                continue
-            combined_low = normalize_uz(f"{cl['header']} {body}").lower()
-            if is_code and not any(kw in combined_low for kw in code_rights_kws):
-                continue
-            if is_code and added_for_law >= 130:
+            body = " ".join(cl.get("paragraphs", []))[:1000].strip()
+            if len(body) < 50:
                 continue
             u_type = "code_norm" if is_code else "law_clause"
             units.append({
@@ -203,7 +181,6 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
                 "raw_text": body,
                 "contextual_text": f"[{law_obj['title']} | {cl['header']}] {body}",
             })
-            added_for_law += 1
 
     # Index curated commentary paragraphs from official Constitutional Book & constitution.uz guides
     book_path = root_dir / "data" / "books" / "constitution_book_edition.txt"
