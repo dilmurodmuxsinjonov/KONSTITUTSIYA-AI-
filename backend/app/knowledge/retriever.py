@@ -51,6 +51,7 @@ class RetrievalResult:
     supplementary_notes: list[str]
     structural_summary: str = ""
     latency_ms: float = 0.0
+    clause_count: int = 1
 
 
 class ConstitutionalRetriever:
@@ -235,7 +236,9 @@ class ConstitutionalRetriever:
                         structural_summary = f"{ch['full_header']}: {ch['start_article']}–{ch['end_article']}-moddalar ({ch['article_count']} ta modda)."
 
         # 2. Multi-clause + legal idiom query expansion & batch dense encoding (~35ms on CPU)
-        clauses = split_clauses_uz(norm_q, max_clauses=4) if len(norm_q.split()) > 10 else [norm_q]
+        user_clauses = split_clauses_uz(norm_q, max_clauses=4) if len(norm_q.split()) > 10 else [norm_q]
+        sub_clause_count = len(user_clauses) - 1 if len(user_clauses) > 1 else 1
+        clauses = list(user_clauses)
         idiom_phrases = expand_legal_idioms_uz(low_q)
         for phr in idiom_phrases:
             if phr not in clauses and len(clauses) < 7:
@@ -249,6 +252,19 @@ class ConstitutionalRetriever:
         max_sims = sim_matrix.max(axis=0)
         vec_top_indices = np.argsort(-max_sims)[:35]
         vec_rank_by_uid = {self.unit_ids[i]: r for r, i in enumerate(vec_top_indices)}
+
+        # Per-clause top Constitution bonus (prevents multi-topic Topic 1 from crowding out Topic 2 without truncating strong #1-#4 hits)
+        if len(user_clauses) > 1:
+            seen_div: set[int] = set()
+            for cl_idx in range(1, len(user_clauses)):
+                cl_scores = sim_matrix[cl_idx]
+                top_for_cl = np.argsort(-cl_scores)[:15]
+                for unit_i in top_for_cl:
+                    cand_art = self.unit_articles[unit_i]
+                    if 1 <= cand_art <= 155 and cand_art not in seen_div:
+                        seen_div.add(cand_art)
+                        article_scores[cand_art] = article_scores.get(cand_art, 0.0) + 0.30
+                        break
 
         # 3. FTS5 BM25 search across main query & clauses
         fts_ranks = self._fts_search(norm_q, limit=30)
@@ -283,13 +299,19 @@ class ConstitutionalRetriever:
 
             if art_n == 0:
                 # Include relevant Code/Law provisions & Plenum #16 clauses in supplementary_notes
-                # without colliding external article numbers into Constitutional cited_articles
+                # Require strong semantic + lexical agreement for code_norm so inverted Code articles don't override Constitution
                 is_const_invalid_num = any(int(m) > 155 for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", low_q))
                 if not is_const_invalid_num and u_type in ("law_clause", "code_norm") and v_rank < 6 and len(supplementary_notes) < 2:
-                    if u_type == "code_norm" or q_type == "situational_logical" or any(
+                    if u_type == "code_norm":
+                        is_oila = "oila kodeksi" in self.unit_headers[idx].lower()
+                        if is_oila and not any(w in low_q for w in ("aliment", "nikoh", "ajrash", "vasiylik")):
+                            continue
+                        if float(max_sims[idx]) >= 0.65 and f_rank < 12:
+                            supplementary_notes.append(f"{self.unit_headers[idx]} {self.unit_texts[idx][:440]}")
+                    elif q_type == "situational_logical" or any(
                         k in low_q for k in ("plenum", "o'rq-", "kodeks", "qonun", "ichki ishlar", "iste'molchi", "advokat", "mehnat", "oila")
                     ):
-                        supplementary_notes.append(f"{self.unit_headers[idx]} {self.unit_texts[idx][:480]}")
+                        supplementary_notes.append(f"{self.unit_headers[idx]} {self.unit_texts[idx][:440]}")
                 elif "muqaddima" in low_q:
                     article_scores[0] = article_scores.get(0, 0.0) + rrf
                 continue
@@ -337,6 +359,7 @@ class ConstitutionalRetriever:
                 supplementary_notes.append(f"[Aniq Norma] {f_item['fact']}")
 
         ranked_arts = sorted(article_scores.items(), key=lambda x: x[1], reverse=True)[:top_k]
+
         retrieved: list[RetrievedArticle] = []
         for art_n, sc in ranked_arts:
             art_row = self.articles_cache.get(art_n)
@@ -363,4 +386,5 @@ class ConstitutionalRetriever:
             supplementary_notes=supplementary_notes,
             structural_summary=structural_summary,
             latency_ms=latency_ms,
+            clause_count=sub_clause_count,
         )

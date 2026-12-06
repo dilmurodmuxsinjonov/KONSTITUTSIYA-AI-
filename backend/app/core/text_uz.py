@@ -125,8 +125,17 @@ def stem_text_uz(text: str) -> str:
 def split_clauses_uz(query: str, max_clauses: int = 4) -> list[str]:
     """Split multi-part situational legal queries into meaningful sub-clauses."""
     norm = normalize_uz(query)
-    parts = re.split(r"[.;?!]+|\s+(?:hamda|lekin|biroq|shuningdek|va\s+shu|agar)\s+|,\s+", norm, flags=re.I)
-    cleaned = [p.strip() for p in parts if len(p.strip()) >= 12]
+    first_pass = re.split(r"[.;?!]+|\s+(?:hamda|lekin|biroq|shuningdek|va\s+shu|agar)\s+|,\s+", norm, flags=re.I)
+    parts: list[str] = []
+    for seg in first_pass:
+        seg_s = seg.strip()
+        if len(seg_s) > 45 and re.search(r"(?:mi|qaysi|qanday|nima|kim|qancha|necha)\s+va\s+", seg_s, flags=re.I):
+            sub_segs = [p.strip() for p in re.split(r"\s+va\s+", seg_s, maxsplit=1, flags=re.I)]
+            if len(sub_segs) == 2 and all(len(s.split()) >= 3 for s in sub_segs):
+                parts.extend(sub_segs)
+                continue
+        parts.append(seg_s)
+    cleaned = [p for p in parts if len(p) >= 12]
     if not cleaned:
         return [norm]
     if norm not in cleaned:

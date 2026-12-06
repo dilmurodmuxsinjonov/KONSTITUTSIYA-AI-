@@ -42,3 +42,9 @@ def test_retriever_recall_on_40_etalon_questions():
     noisy_arts = [a.article_number for a in noisy_res.articles]
     assert {27, 28, 29}.issubset(set(noisy_arts)), f"Expected 27, 28, 29 in {noisy_arts}"
     assert noisy_arts[0] != 31, f"Art. 31 privacy trap must not rank #1: {noisy_arts}"
+
+    # Multi-topic diversity check (U7): both elderly-parent care (80) and inclusive education (50) must be retrieved
+    multi_q = "Ota-ona mehnatga layoqatsiz bo'lib qolganda voyaga yetgan farzandlar ularga g'amxo'rlik qilishdan bosh tortsa bo'ladimi va nogironligi bor bola oddiy maktabda o'qishga haqlimi?"
+    multi_res = retriever.retrieve(multi_q, top_k=5)
+    multi_arts = {a.article_number for a in multi_res.articles}
+    assert {80, 50}.issubset(multi_arts), f"Expected both 80 and 50 in multi-topic retrieval: {multi_arts}"
