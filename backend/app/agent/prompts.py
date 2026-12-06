@@ -16,26 +16,26 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_chars: int = 5300) -> str:
+def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_chars: int = 4600) -> str:
     ctx_parts: list[str] = ["KONSTITUTSIYA KONTEKSTI (2026-yil amaldagi rasmiy tahrir):"]
     used_chars = len(ctx_parts[0])
 
     if retrieval.structural_summary:
-        s_block = retrieval.structural_summary[:1800]
+        s_block = retrieval.structural_summary[:1200]
         ctx_parts.append(s_block)
         used_chars += len(s_block)
 
     # 1. Verified Constitution Articles (1..155) ALWAYS appear FIRST (Art. 15 Constitutional Primacy)
     is_section_lookup = "[SO'RALGAN BO'LIM ANIQ MA'LUMOTI]" in retrieval.structural_summary
-    max_arts_for_prompt = 2 if is_section_lookup else 4
-    notes_reserve = 1250 if retrieval.supplementary_notes else 0
+    max_arts_for_prompt = 2 if is_section_lookup else 3
+    notes_reserve = 950 if retrieval.supplementary_notes else 0
     for idx, art in enumerate(retrieval.articles[:max_arts_for_prompt]):
         if idx >= 2 and art.score < 0.30:
             continue
         remaining = max_context_chars - used_chars - notes_reserve
         if remaining < 250:
             break
-        per_art_cap = 450 if is_section_lookup else (950 if idx == 0 else (750 if idx == 1 else 520))
+        per_art_cap = 450 if is_section_lookup else (950 if idx == 0 else (820 if idx == 1 else 520))
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
         snip_block = ""
@@ -50,28 +50,28 @@ def build_user_prompt(question: str, retrieval: RetrievalResult, max_context_cha
 
     # 2. Supplementary Code / Law / Facts Matrix context placed AFTER Constitution articles
     if retrieval.supplementary_notes:
-        notes_block = "YORDAMCHI KODEKS VA QONUN NORMALARI:\n" + "\n".join(retrieval.supplementary_notes[:4])
-        ctx_parts.append(notes_block[:1550])
+        notes_block = "YORDAMCHI KODEKS VA QONUN NORMALARI:\n" + "\n".join(retrieval.supplementary_notes[:3])
+        ctx_parts.append(notes_block[:1100])
         used_chars += len(ctx_parts[-1])
 
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if retrieval.clause_count >= 2 and retrieval.question_type == "situational_logical":
         instruction = (
             "(Ko‘rsatma: Savolda bir nechta huquqiy masala bor! "
-            "Avval <tahlil> ichida FAQAT 1–2 qisqa jumla bilan shartlarni aniqla. "
-            "So‘ng <javob> ichida moddalar matnini so‘zma-so‘z ko‘chirmasdan, qisqa va ravon O‘zbek tilida har bir masalaga aniq xulosa hamda HAR BIR tegishli Konstitutsiya va Kodeks moddasini raqamlari bilan ko‘rsat; oxirida bitta 'Huquqiy asos: ...' qatorini yoz.)"
+            "Avval <tahlil> ichida 1–2 qisqa gap bilan har bir masalaga mos moddani aniqla. "
+            "So‘ng <javob> ichida moddalar matnini so‘zma-so‘z ko‘chirmasdan, har bir masalaga 1–2 tushunarli gap bilan aniq javob ber va oxirida barcha tegishli Konstitutsiya va Kodeks moddalarini 'Huquqiy asos: ...' ko‘rinishida yoz.)"
         )
     elif retrieval.question_type == "situational_logical":
         instruction = (
-            "(Ko‘rsatma: Bu vaziyatli/mantiqiy savol! "
-            "Avval <tahlil> ichida FAQAT 1–2 qisqa jumla bilan yosh/muddat/shartlarni ('to‘lmagan' vs 'to‘lgan') KONTEKST bilan solishtir. "
-            "So‘ng <javob> ichida modda matnini ko‘chirmasdan, avval aniq huquqiy xulosa va amaliy qadamlarni qisqa/ravon yoz, HAR BIR Konstitutsiya va Kodeks moddasini alohida ko‘rsat; oxirida bitta 'Huquqiy asos: ...' qatorini yoz.)"
+            "(Ko‘rsatma: Vaziyatli savol! "
+            "Avval <tahlil> ichida 1–2 qisqa gap bilan shaxs yoshi, muddati yoki huquqiy shartini KONTEKST va YORDAMCHI KODEKS bilan solishtir. "
+            "So‘ng <javob> ichida modda matnini ko‘chirmasdan 3–4 aniq, ravon gapda amaliy xulosa ber va oxirida tegishli Konstitutsiya va Kodeks moddalarini 'Huquqiy asos: ...' ko‘rinishida ko‘rsat.)"
         )
     else:
         instruction = (
             "(Ko‘rsatma: Savol matnini qayta yozma va moddani to‘liq ko‘chirma! "
-            "Avval <tahlil> ichida 1-2 gap bilan qaysi modda va raqam mos kelishini tekshir, "
-            "so‘ng <javob> ichida 2–3 ta aniq gap bilan javob va oxirida 'Huquqiy asos: <raqam>-modda' ni yoz.)"
+            "Avval <tahlil> ichida 1–2 qisqa gap bilan mos moddani tekshir, "
+            "so‘ng <javob> ichida 2–3 aniq gap va oxirida 'Huquqiy asos: <raqam>-modda' ni yoz.)"
         )
 
     ctx_parts.append(f"\nSAVOL: {q_display}\n{instruction}")
