@@ -75,11 +75,9 @@ class ConstitutionalVerifier:
         norm_ans = normalize_uz(javob)
 
         # 1. Extract Constitution article citations (supports "27-modda", grouped "27-, 28-, 29-, 41-, 55-moddalari", ranges "59–64-moddalar")
-        # Strip external Code/Law article mentions (e.g. "Fuqarolik kodeksi 395-modda", "JPK 23-modda") before validating Constitution 1..155 articles
+        # Strip external Code/Law article mentions (including chained articles like "Oila kodeksi 109-modda, 125-modda") before validating Constitution 1..155 articles
         ans_const_only = re.sub(
-            r"(?:fuqarolik\s+kodeksi?|jinoyat[- ]protsessual\s+kodeksi?|jinoyat\s+kodeksi?|"
-            r"ma'muriy\s+javobgarlik\s+to'g'risidagi\s+kodeksi?|mehnat\s+kodeksi?|oila\s+kodeksi?|"
-            r"saylov\s+kodeksi?|jpk|mjtk|o'rq-\d+|qaror|qonun)[^.\n;]{0,60}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?\s*-\s*modda\w*",
+            r"(?:[a-z'ʻʼ‘’\-]+\s+kodeksi?(?:ning|ga|da|dan|ni)?|\bjk\b|\bjpk\b|\bmjtk\b|\bfk\b|o'rq-\d+|qaror\w*|qonun\w*)(?:(?!konstitutsi)[^.\n;]){0,80}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
             " ",
             norm_ans,
             flags=re.I,
@@ -177,6 +175,12 @@ class ConstitutionalVerifier:
                         "amendment_note": art_row["amendments"][0] if art_row["amendments"] else "",
                     }
                 )
+
+        # Trim incomplete trailing fragment if generation ever hit max token limit mid-word
+        if javob and javob[-1] not in ".!?)\"'’”»":
+            last_dot = javob.rfind(".")
+            if last_dot > max(40, int(len(javob) * 0.55)):
+                javob = javob[: last_dot + 1].strip()
 
         return VerificationResult(
             clean_answer=javob,

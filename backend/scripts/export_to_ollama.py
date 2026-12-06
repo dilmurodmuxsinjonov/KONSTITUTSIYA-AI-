@@ -98,7 +98,7 @@ def main() -> None:
         "PARAMETER top_k 20\n"
         "PARAMETER repeat_penalty 1.07\n"
         "PARAMETER num_ctx 4608\n"
-        "PARAMETER num_predict 520\n\n"
+        "PARAMETER num_predict 620\n\n"
         'SYSTEM """Sen O‘zbekiston Respublikasi Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, '
         'lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha rasmiy huquqiy ekspert lokal AI agentsan.\n'
         'QAT’IY QOIDALAR:\n'

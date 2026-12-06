@@ -56,7 +56,7 @@ class OllamaClient:
         except Exception:
             return False
 
-    async def chat(self, model: str, system_prompt: str, user_prompt: str, num_predict: int = 520) -> dict[str, Any]:
+    async def chat(self, model: str, system_prompt: str, user_prompt: str, num_predict: int = 760) -> dict[str, Any]:
         payload = {
             "model": model,
             "messages": [
@@ -102,7 +102,7 @@ class OllamaClient:
                 "top_p": 0.85,
                 "top_k": 20,
                 "repeat_penalty": 1.07,
-                "num_predict": 520,
+                "num_predict": 760,
             },
         }
         async with self._client.stream("POST", "/api/chat", json=payload) as resp:
