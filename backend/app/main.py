@@ -49,7 +49,7 @@ app.include_router(agent_router)
 app.include_router(openai_router)
 app.include_router(system_router)
 
-FRONTEND_DIST = pathlib.Path(r"d:\model10101\frontend\dist")
+FRONTEND_DIST = get_settings().root_dir / "frontend" / "dist"
 if (FRONTEND_DIST / "assets").exists():
     app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIST / "assets")), name="assets")
 

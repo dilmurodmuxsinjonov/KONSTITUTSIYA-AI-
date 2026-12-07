@@ -1,22 +1,31 @@
-﻿# Konstitutsiya AI Challenge — Musobaqa Kuni Ishga Tushirish Skripti
+﻿# Konstitutsiya AI Challenge — Musobaqa Kuni Ishga Tushirish Skripti (Lokal va Portable USB)
 param(
     [switch]$OfflineLock = $true,
     [int]$Port = 8000
 )
 
 $ErrorActionPreference = "Stop"
-$Root = "d:\model10101"
+$Root = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 Set-Location $Root
 
 Write-Host "=== KONSTITUTSIYA AI CHALLENGE — LOKAL AGENT ===" -ForegroundColor Green
 
-# 1. Start local Ollama daemon if not already running
-$ollamaExe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
-if (-not (Test-Path $ollamaExe)) {
-    $ollamaExe = (Get-Command ollama -ErrorAction SilentlyContinue).Source
+# 1. Resolve portable USB or system Ollama runtime + models directory
+$portableModelsDir = Join-Path $Root "runtime\ollama_models"
+if (Test-Path $portableModelsDir) {
+    $env:OLLAMA_MODELS = $portableModelsDir
 }
-if (-not $ollamaExe) {
-    throw "Ollama topilmadi! Avval Ollama o'rnatilganligiga ishonch hosil qiling."
+
+$ollamaExe = Join-Path $Root "runtime\ollama\ollama.exe"
+if (-not (Test-Path $ollamaExe)) {
+    $ollamaExe = "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe"
+}
+if (-not (Test-Path $ollamaExe)) {
+    $cmd = Get-Command ollama -ErrorAction SilentlyContinue
+    if ($cmd) { $ollamaExe = $cmd.Source }
+}
+if (-not $ollamaExe -or -not (Test-Path $ollamaExe)) {
+    throw "Ollama topilmadi! Avval Ollama o'rnatilganligiga yoki runtime\ollama mavjudligiga ishonch hosil qiling."
 }
 
 $ollamaRunning = Get-Process -Name "ollama" -ErrorAction SilentlyContinue
@@ -36,7 +45,18 @@ if ($OfflineLock) {
     $env:COMPETITION_MODE = "false"
 }
 
-# 3. Launch FastAPI backend + Offline UI
+# 3. Resolve portable USB Python or local .venv and launch FastAPI + Offline UI
+$portablePyDir = Join-Path $Root "runtime\python"
+$pythonExe = Join-Path $portablePyDir "python.exe"
+if (Test-Path $pythonExe) {
+    $env:PYTHONHOME = $portablePyDir
+    $env:PATH = "$portablePyDir;$portablePyDir\Scripts;$env:PATH"
+} elseif (Test-Path "$Root\.venv\Scripts\python.exe") {
+    $pythonExe = "$Root\.venv\Scripts\python.exe"
+} else {
+    $pythonExe = "python"
+}
+
 Write-Host "[3/3] Agent serveri http://127.0.0.1:$Port manzilida ishga tushirilmoqda..." -ForegroundColor Cyan
 Start-Job -ScriptBlock {
     Start-Sleep -Seconds 5
@@ -44,4 +64,4 @@ Start-Job -ScriptBlock {
 } | Out-Null
 
 $env:PYTHONPATH = "$Root\backend"
-& "$Root\.venv\Scripts\uvicorn.exe" app.main:app --host 127.0.0.1 --port $Port --app-dir "$Root\backend"
+& $pythonExe -m uvicorn app.main:app --host 127.0.0.1 --port $Port --app-dir "$Root\backend"

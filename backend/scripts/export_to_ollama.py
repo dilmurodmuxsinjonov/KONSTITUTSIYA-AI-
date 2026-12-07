@@ -16,7 +16,7 @@ import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-ROOT = pathlib.Path(r"d:\model10101")
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE_MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
 LORA_DIR = ROOT / "models" / "lora" / "konstitutsiya-qwen3-4b-lora"
 MERGED_DIR = ROOT / "models" / "merged" / "konstitutsiya-qwen3-4b-ft"
