@@ -20,7 +20,6 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from app.core.text_uz import (
     UZ_STOPWORDS,
@@ -54,13 +53,64 @@ class RetrievalResult:
     clause_count: int = 1
 
 
+class _OnnxBgeM3Embedder:
+    """Lightweight CPU INT8 ONNX embedder for BGE-M3 (avoids PyTorch startup overhead)."""
+
+    def __init__(self, onnx_dir: pathlib.Path) -> None:
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+
+        self._tokenizer = Tokenizer.from_file(str(onnx_dir / "tokenizer.json"))
+        pad_id = self._tokenizer.token_to_id("<pad>")
+        self._tokenizer.enable_padding(pad_id=1 if pad_id is None else pad_id, pad_token="<pad>")
+        self._tokenizer.enable_truncation(max_length=512)
+
+        opts = ort.SessionOptions()
+        opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        self._session = ort.InferenceSession(
+            str(onnx_dir / "model_int8.onnx"),
+            sess_options=opts,
+            providers=["CPUExecutionProvider"],
+        )
+
+    def encode(
+        self,
+        texts: list[str],
+        normalize_embeddings: bool = True,
+        show_progress_bar: bool = False,
+    ) -> np.ndarray:
+        encs = self._tokenizer.encode_batch(texts)
+        input_ids = np.asarray([e.ids for e in encs], dtype=np.int64)
+        attention_mask = np.asarray([e.attention_mask for e in encs], dtype=np.int64)
+        out = self._session.run(
+            ["sentence_embedding"],
+            {"input_ids": input_ids, "attention_mask": attention_mask},
+        )[0]
+        arr = np.asarray(out, dtype=np.float32)
+        if not normalize_embeddings and len(arr):
+            return arr
+        return arr
+
+
 class ConstitutionalRetriever:
     def __init__(self, root_dir: pathlib.Path, device: str = "cpu") -> None:
         self.root_dir = root_dir
         self.db_path = root_dir / "data" / "db" / "konstitutsiya_2026.db"
         self.model_dir = root_dir / "models" / "bge-m3"
+        onnx_dir = root_dir / "models" / "bge-m3-onnx-int8"
 
-        self.embedder = SentenceTransformer(str(self.model_dir), device=device, local_files_only=True)
+        self._onnx_embedder: _OnnxBgeM3Embedder | None = None
+        self.embedder: Any = None
+        if (onnx_dir / "model_int8.onnx").exists() and (onnx_dir / "tokenizer.json").exists():
+            try:
+                self._onnx_embedder = _OnnxBgeM3Embedder(onnx_dir)
+                self.embedder = self._onnx_embedder
+            except Exception:
+                self._onnx_embedder = None
+        if self.embedder is None:
+            from sentence_transformers import SentenceTransformer
+
+            self.embedder = SentenceTransformer(str(self.model_dir), device=device, local_files_only=True)
         self._emb_cache: dict[str, np.ndarray] = {}
         self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
