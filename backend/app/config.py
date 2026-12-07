@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     root_dir: pathlib.Path = pathlib.Path(__file__).resolve().parents[2]
     ollama_base_url: str = "http://127.0.0.1:11434"
-    preferred_model: str = "auto"  # 'auto' | 'konstitutsiya-uz-ft:4b' | 'konstitutsiya-uz:8b' | 'konstitutsiya-uz:4b'
+    preferred_model: str = "auto"  # 'auto' | 'konstitutsiya-uz-ft:2b-q6' | 'konstitutsiya-uz-ft:2b' | 'konstitutsiya-uz-ft:4b' | 'konstitutsiya-uz:8b' | 'konstitutsiya-uz:4b'
     embedding_device: str = "cpu"  # Keep 100% of GPU VRAM free for the LLM
     competition_mode: bool = False
     max_context_articles: int = 4
@@ -44,10 +44,10 @@ def detect_hardware_profile() -> dict[str, str | int]:
         recommended_fallback = "konstitutsiya-uz:8b"
     elif vram_mb >= 3000:
         tier = "gpu_medium"
-        recommended_fallback = "konstitutsiya-uz-ft:4b"
+        recommended_fallback = "konstitutsiya-uz-ft:2b-q6"
     else:
         tier = "cpu_only"
-        recommended_fallback = "konstitutsiya-uz-ft:4b"
+        recommended_fallback = "konstitutsiya-uz-ft:2b-q6"
     return {
         "tier": tier,
         "vram_mb": vram_mb,

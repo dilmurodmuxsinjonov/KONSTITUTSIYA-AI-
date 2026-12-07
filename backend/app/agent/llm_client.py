@@ -28,8 +28,8 @@ class OllamaClient:
         available = await self.list_models()
         if preferred != "auto" and preferred in available:
             return preferred
-        # Priority: fine-tuned champion model first, then 8B (if >=5.5GB VRAM), then 4B
-        priority = ["konstitutsiya-uz-ft:4b"]
+        # Priority: fastest & strongest multi-code fine-tuned Qwen3.5-2B first, then 4B, then 8B
+        priority = ["konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b"]
         if int(hw_profile.get("vram_mb", 0)) >= 5500:
             priority.extend(["konstitutsiya-uz:8b", "konstitutsiya-uz:4b"])
         else:
@@ -56,7 +56,7 @@ class OllamaClient:
         except Exception:
             return False
 
-    async def chat(self, model: str, system_prompt: str, user_prompt: str, num_predict: int = 460) -> dict[str, Any]:
+    async def chat(self, model: str, system_prompt: str, user_prompt: str, num_predict: int = 580) -> dict[str, Any]:
         payload = {
             "model": model,
             "messages": [
@@ -102,7 +102,7 @@ class OllamaClient:
                 "top_p": 0.85,
                 "top_k": 20,
                 "repeat_penalty": 1.07,
-                "num_predict": 460,
+                "num_predict": 580,
             },
         }
         async with self._client.stream("POST", "/api/chat", json=payload) as resp:
