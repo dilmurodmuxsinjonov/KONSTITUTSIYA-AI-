@@ -7,7 +7,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path(r"d:\model10101")
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.agent.service import KonstitutsiyaAgentService  # noqa: E402

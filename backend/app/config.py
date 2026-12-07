@@ -13,7 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    root_dir: pathlib.Path = pathlib.Path(r"d:\model10101")
+    root_dir: pathlib.Path = pathlib.Path(__file__).resolve().parents[2]
     ollama_base_url: str = "http://127.0.0.1:11434"
     preferred_model: str = "auto"  # 'auto' | 'konstitutsiya-uz-ft:4b' | 'konstitutsiya-uz:8b' | 'konstitutsiya-uz:4b'
     embedding_device: str = "cpu"  # Keep 100% of GPU VRAM free for the LLM
