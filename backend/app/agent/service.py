@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any, AsyncIterator
 
@@ -31,13 +32,43 @@ class KonstitutsiyaAgentService:
     async def shutdown(self) -> None:
         await self.llm.close()
 
-    async def ask(self, question: str, model_override: str | None = None) -> dict[str, Any]:
+    @staticmethod
+    def _build_retrieval_query(question: str, history: list[dict[str, str]] | None) -> str:
+        """Enrich follow-up questions with recent user topic so multi-turn RAG stays on-context."""
+        if not history:
+            return question
+        last_user = next(
+            (t.get("content", "").strip() for t in reversed(history) if t.get("role") == "user" and t.get("content")),
+            "",
+        )
+        if not last_user:
+            return question
+        q_low = question.strip().lower()
+        has_explicit_art = bool(re.search(r"\b\d{1,3}\s*-\s*modda", q_low))
+        is_short = len(q_low.split()) <= 7 and not has_explicit_art
+        has_followup_cue = bool(
+            re.search(
+                r"(?:\b(?:bu|bunda|bunday|shu|shunday|o['‘’]?sha|uning|unga|uni|ular|agar|demak|yuqoridagi|keyin|nega|qaysi|yana)\b|-chi\b|чи\b)",
+                q_low,
+            )
+        )
+        if is_short or has_followup_cue:
+            return f"{last_user[:220]} {question}"
+        return question
+
+    async def ask(
+        self,
+        question: str,
+        model_override: str | None = None,
+        history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
         t0 = time.perf_counter()
         model = model_override or self.active_model
-        retrieval = self.retriever.retrieve(question, top_k=self.settings.max_context_articles)
+        retrieval_query = self._build_retrieval_query(question, history)
+        retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
         user_prompt = build_user_prompt(question, retrieval)
 
-        llm_res = await self.llm.chat(model, SYSTEM_PROMPT, user_prompt)
+        llm_res = await self.llm.chat(model, SYSTEM_PROMPT, user_prompt, history=history)
         verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         # Single fast deterministic repair pass if an invalid article or 1992 trap was caught
@@ -47,7 +78,7 @@ class KonstitutsiyaAgentService:
                 f"DIQQAT, TUZATISH TALAB ETILADI: {verification.repair_reason}\n"
                 f"Faqat yuqoridagi KONSTITUTSIYA KONTEKSTIdagi moddalarga tayanib qayta to‘g‘ri javob yoz."
             )
-            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt)
+            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt, history=history)
             verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
@@ -65,10 +96,16 @@ class KonstitutsiyaAgentService:
             "integrity_seal": self.integrity_seal,
         }
 
-    async def stream_ask(self, question: str, model_override: str | None = None) -> AsyncIterator[dict[str, Any]]:
+    async def stream_ask(
+        self,
+        question: str,
+        model_override: str | None = None,
+        history: list[dict[str, str]] | None = None,
+    ) -> AsyncIterator[dict[str, Any]]:
         t0 = time.perf_counter()
         model = model_override or self.active_model
-        retrieval = self.retriever.retrieve(question, top_k=self.settings.max_context_articles)
+        retrieval_query = self._build_retrieval_query(question, history)
+        retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
         user_prompt = build_user_prompt(question, retrieval)
 
         yield {
@@ -79,9 +116,11 @@ class KonstitutsiyaAgentService:
         }
 
         collected: list[str] = []
-        async for tok in self.llm.stream_chat(model, SYSTEM_PROMPT, user_prompt):
+        gen_t0 = time.perf_counter()
+        async for tok in self.llm.stream_chat(model, SYSTEM_PROMPT, user_prompt, history=history):
             collected.append(tok)
             yield {"event": "token", "token": tok}
+        gen_sec = max(0.05, time.perf_counter() - gen_t0)
 
         raw_full = "".join(collected)
         verification = self.verifier.verify(raw_full, question, retrieval)
@@ -90,17 +129,21 @@ class KonstitutsiyaAgentService:
                 f"{user_prompt}\n\nDIQQAT, TUZATISH: {verification.repair_reason}\n"
                 f"Faqat KONTEKSTdagi amaldagi 2026 moddalariga tayanib javob yoz."
             )
-            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt)
+            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt, history=history)
             verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
+        approx_tok_s = round(max(1, len(raw_full.split())) * 1.6 / gen_sec, 1)
         yield {
             "event": "done",
             "answer": verification.clean_answer,
             "reasoning_summary": verification.reasoning_summary,
             "cited_articles": verification.cited_articles,
             "citations_detail": verification.citations_detail,
+            "question_type": retrieval.question_type,
+            "retrieval_ms": retrieval.latency_ms,
             "latency_ms": total_ms,
+            "tokens_per_sec": approx_tok_s,
             "model_used": model,
             "offline_locked": AirGapEnforcer.is_enabled(),
             "integrity_seal": self.integrity_seal,

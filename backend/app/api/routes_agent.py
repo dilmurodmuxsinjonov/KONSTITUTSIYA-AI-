@@ -16,7 +16,8 @@ router = APIRouter(prefix="/api/v1", tags=["Agent"])
 @router.post("/ask", response_model=AskResponse)
 async def ask_question(req: AskRequest, request: Request) -> dict[str, Any]:
     agent = request.app.state.agent
-    return await agent.ask(req.question, model_override=req.model)
+    history = [h.model_dump() for h in req.history] if req.history else None
+    return await agent.ask(req.question, model_override=req.model, history=history)
 
 
 @router.post("/predict", response_model=AskResponse)
@@ -35,9 +36,10 @@ async def predict_compat(req: PredictRequest, request: Request) -> dict[str, Any
 @router.post("/stream")
 async def stream_question(req: AskRequest, request: Request) -> StreamingResponse:
     agent = request.app.state.agent
+    history = [h.model_dump() for h in req.history] if req.history else None
 
     async def event_gen():
-        async for item in agent.stream_ask(req.question, model_override=req.model):
+        async for item in agent.stream_ask(req.question, model_override=req.model, history=history):
             yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
 
     return StreamingResponse(event_gen(), media_type="text/event-stream")

@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 from pydantic import BaseModel, Field
+
+
+class ChatHistoryItem(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=4000)
 
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=2, max_length=2000)
     model: str | None = None
+    history: list[ChatHistoryItem] = Field(default_factory=list, max_length=20)
 
 
 class PredictRequest(BaseModel):

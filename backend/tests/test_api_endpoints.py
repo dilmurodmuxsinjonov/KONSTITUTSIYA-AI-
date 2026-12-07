@@ -60,5 +60,20 @@ def test_api_contracts_status_articles_and_ask():
             )
             assert r_oai.status_code == 200
             assert "48 soat" in r_oai.json()["choices"][0]["message"]["content"]
+
+            # 5. Multi-turn follow-up retains history in LLM call & enriches retrieval query
+            r_followup = client.post(
+                "/api/v1/ask",
+                json={
+                    "question": "Agar u advokat ham so‘rasa-chi?",
+                    "history": [
+                        {"role": "user", "content": "Fuqaro sud qarorisiz 60 soat ushlab turildi."},
+                        {"role": "assistant", "content": "Bu 27-modda 3-qismga zid, 48 soatdan ortiq ushlab turish mumkin emas."},
+                    ],
+                },
+            )
+            assert r_followup.status_code == 200
+            last_call_kwargs = app.state.agent.llm.chat.call_args.kwargs
+            assert last_call_kwargs.get("history") and len(last_call_kwargs["history"]) == 2
         finally:
             app.state.agent.llm.chat = orig_chat
