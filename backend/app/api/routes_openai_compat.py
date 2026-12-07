@@ -18,7 +18,8 @@ async def chat_completions(req: OpenAIChatRequest, request: Request) -> dict[str
     agent = request.app.state.agent
     user_messages = [m.content for m in req.messages if m.role == "user"]
     question = user_messages[-1] if user_messages else ""
-    res = await agent.ask(question)
+    history = [{"role": m.role, "content": m.content} for m in req.messages[:-1] if m.role in ("user", "assistant")]
+    res = await agent.ask(question, history=history or None)
 
     return {
         "id": f"chatcmpl-{uuid.uuid4().hex[:12]}",

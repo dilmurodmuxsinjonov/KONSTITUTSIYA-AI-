@@ -6,6 +6,21 @@ export interface CitationDetail {
   amendment_note: string;
 }
 
+export interface ChatHistoryMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatTurn {
+  id: string;
+  question: string;
+  streamingText: string;
+  response: AskResponse | null;
+  loading: boolean;
+  error: string;
+  timestamp: string;
+}
+
 export interface AskResponse {
   answer: string;
   reasoning_summary: string;
@@ -100,11 +115,15 @@ export async function freezeOffline(): Promise<{ offline_locked: boolean; integr
   return res.json();
 }
 
-export async function askQuestion(question: string, model?: string): Promise<AskResponse> {
+export async function askQuestion(
+  question: string,
+  model?: string,
+  history: ChatHistoryMessage[] = []
+): Promise<AskResponse> {
   const res = await fetch("/api/v1/ask", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, model }),
+    body: JSON.stringify({ question, model, history }),
   });
   if (!res.ok) throw new Error("So'rov bajarilmadi");
   return res.json();
@@ -113,12 +132,13 @@ export async function askQuestion(question: string, model?: string): Promise<Ask
 export async function streamQuestion(
   question: string,
   model: string | undefined,
-  onEvent: (ev: { event: string; [key: string]: unknown }) => void
+  onEvent: (ev: { event: string; [key: string]: unknown }) => void,
+  history: ChatHistoryMessage[] = []
 ): Promise<void> {
   const res = await fetch("/api/v1/stream", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question, model }),
+    body: JSON.stringify({ question, model, history }),
   });
   if (!res.ok || !res.body) throw new Error("Oqimli javob xatoligi");
 

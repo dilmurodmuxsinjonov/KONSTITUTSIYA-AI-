@@ -56,13 +56,36 @@ class OllamaClient:
         except Exception:
             return False
 
-    async def chat(self, model: str, system_prompt: str, user_prompt: str, num_predict: int = 580) -> dict[str, Any]:
+    @staticmethod
+    def _build_messages(
+        system_prompt: str,
+        user_prompt: str,
+        history: list[dict[str, str]] | None = None,
+    ) -> list[dict[str, str]]:
+        """Assemble [system, trimmed recent chat turns, current grounded RAG user prompt]."""
+        msgs: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
+        if history:
+            for turn in history[-6:]:
+                role = turn.get("role", "")
+                content = (turn.get("content") or "").strip()
+                if role in ("user", "assistant") and content:
+                    if len(content) > 600:
+                        content = content[:600].rsplit(" ", 1)[0] + "..."
+                    msgs.append({"role": role, "content": content})
+        msgs.append({"role": "user", "content": user_prompt})
+        return msgs
+
+    async def chat(
+        self,
+        model: str,
+        system_prompt: str,
+        user_prompt: str,
+        num_predict: int = 580,
+        history: list[dict[str, str]] | None = None,
+    ) -> dict[str, Any]:
         payload = {
             "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
+            "messages": self._build_messages(system_prompt, user_prompt, history),
             "stream": False,
             "think": False,
             "keep_alive": -1,
@@ -87,13 +110,16 @@ class OllamaClient:
             "tokens_per_sec": round(eval_count / (eval_ns / 1e9), 1) if eval_count else 0.0,
         }
 
-    async def stream_chat(self, model: str, system_prompt: str, user_prompt: str) -> AsyncIterator[str]:
+    async def stream_chat(
+        self,
+        model: str,
+        system_prompt: str,
+        user_prompt: str,
+        history: list[dict[str, str]] | None = None,
+    ) -> AsyncIterator[str]:
         payload = {
             "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
+            "messages": self._build_messages(system_prompt, user_prompt, history),
             "stream": True,
             "think": False,
             "keep_alive": -1,
