@@ -563,6 +563,8 @@ class ConstitutionalRetriever:
         if "telefon" in low_q and any(c in low_q for c in commerce_theft_signals) and not any(p in low_q for p in privacy_signals):
             if 31 in article_scores:
                 article_scores[31] *= 0.25
+        if any(k in low_q for k in ("telefon", "yozishma", "so'zlashuv", "telekommunikatsiya")) and any(p in low_q for p in ("tingla", "eshit", "sir")):
+            article_scores[31] = article_scores.get(31, 0.0) + 0.42
 
         # Prevent unrelated procedural / local-gov / trial articles from hijacking domain queries
         trial_cues = ("ushlab", "qo'lga", "so'roq", "aybsizlik", "guvohlik", "hibs", "qamoq", "gumon", "ayblan", "sudlan")

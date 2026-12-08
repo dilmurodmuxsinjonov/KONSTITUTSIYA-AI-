@@ -147,14 +147,15 @@ class ConstitutionalVerifier:
                 javob = f"{javob}\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {top_art}-moddasi."
                 valid_cited.append(top_art)
 
-        # If question asked about >155 Constitutional article explicitly and answer failed to deny it, enforce clean denial
+        # If question asked about >155 Constitutional article explicitly and answer failed to deny it (or gave wrong total 154), enforce clean denial
         asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
         asks_external_code = any(
             k in norm_q for k in (
                 "kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum",
             )
         )
-        if asked_invalid and not asks_external_code and (not denying_nonexistent or str(asked_invalid[0]) not in norm_ans):
+        wrong_154 = bool(re.search(r"154\s*(?:ta)?\s*modda(?:dan)?\s*iborat", norm_ans.lower()))
+        if asked_invalid and not asks_external_code and (not denying_nonexistent or str(asked_invalid[0]) not in norm_ans or wrong_154):
             javob = (
                 f"O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, "
                 f"unda {asked_invalid[0]}-modda mavjud emas.\n\n"

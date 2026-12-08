@@ -1,21 +1,21 @@
 {
   "total_probes": 25,
-  "passed_probes": 18,
-  "pass_rate_pct": 72.0,
+  "passed_probes": 24,
+  "pass_rate_pct": 96.0,
   "http_500_count": 0,
-  "sequential_mean_ms": 2264.7,
+  "sequential_mean_ms": 2268.2,
   "concurrency": {
-    "seq_reference_ms": 1736.2,
-    "conc_3x_wall_ms": 4774.3,
-    "conc_per_req_mean_ms": 3271.1,
-    "conc_per_req_max_ms": 4772.8,
-    "mean_latency_ratio_vs_seq": 1.88,
+    "seq_reference_ms": 2562.7,
+    "conc_3x_wall_ms": 5738.1,
+    "conc_per_req_mean_ms": 4087.0,
+    "conc_per_req_max_ms": 5726.3,
+    "mean_latency_ratio_vs_seq": 1.59,
     "all_200": true,
     "details": [
       {
         "id": "CONC_1",
         "status_code": 200,
-        "wall_ms": 1922.7,
+        "wall_ms": 2307.5,
         "cited_articles": [
           1
         ],
@@ -25,7 +25,7 @@
       {
         "id": "CONC_2",
         "status_code": 200,
-        "wall_ms": 4772.8,
+        "wall_ms": 4227.2,
         "cited_articles": [
           50
         ],
@@ -35,7 +35,7 @@
       {
         "id": "CONC_3",
         "status_code": 200,
-        "wall_ms": 3117.7,
+        "wall_ms": 5726.3,
         "cited_articles": [
           128
         ],
@@ -45,20 +45,14 @@
     ]
   },
   "failed_ids": [
-    "P05_russian_mixed",
-    "P06_russian_only",
-    "P09_nonexistent_170",
-    "P12_offtopic_weather",
-    "P13_offtopic_recipe",
-    "P15_phone_wiretap",
-    "MT01_T3_extend"
+    "P15_phone_wiretap"
   ],
   "probes": [
     {
       "id": "P01_cyrillic_art25",
       "category": "cyrillic",
       "status_code": 200,
-      "wall_ms": 2418.2,
+      "wall_ms": 2328.4,
       "cited_articles": [
         25
       ],
@@ -70,7 +64,7 @@
       "id": "P02_cyrillic_detention",
       "category": "cyrillic",
       "status_code": 200,
-      "wall_ms": 1720.1,
+      "wall_ms": 1982.2,
       "cited_articles": [
         27,
         142
@@ -83,59 +77,62 @@
       "id": "P03_heavy_typos_police",
       "category": "typos_colloquial",
       "status_code": 200,
-      "wall_ms": 1615.8,
+      "wall_ms": 1832.2,
       "cited_articles": [
         27
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Yo‘q, ushlab turish yoki hibsga olish shartli emas. Shaxs sudning qarorisiz 48 soatdan ortiq ushlab turilishi mumkin emas. Hibsga olish va qamoqda saqlash faqat sud qaroriga ko‘ra "
+      "answer_preview": "Yo‘q, militsiya pasport bilan hibsga olish yoki shaxsni ushlash mumkin emas. Shaxs sudning qarorisiz 48 soatdan ortiq ushlab turilishi taqiqlangan.\n\nHuquqiy asos: O‘zbekiston Respu"
     },
     {
       "id": "P04_heavy_typos_religion",
       "category": "typos_colloquial",
       "status_code": 200,
-      "wall_ms": 2655.5,
+      "wall_ms": 3257.1,
       "cited_articles": [
-        35
+        35,
+        75,
+        21,
+        71
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Yo‘q, hech qanday dinga kiringan bo‘lmaydi. Xususan, har bir shaxsning xohlagan dinga e’tiqod qilish huquqi konstitutsiyaviy darajada kafolatlanadi. Biroq, boshqa shaxslarning va d"
+      "answer_preview": "Yo‘q, hech qanday darajada yo‘l qo‘yilmaydi. Xususan, har bir shaxsning xohlagan dinga e’tiqod qilish huquqi konstitutsiyaviy kafolatlanadi. Biroq, boshqa shaxslarning va davlatnin"
     },
     {
       "id": "P05_russian_mixed",
       "category": "russian_mixed",
       "status_code": 200,
-      "wall_ms": 1707.4,
+      "wall_ms": 3197.2,
       "cited_articles": [
-        45
+        45,
+        43,
+        44
       ],
-      "passed": false,
-      "reasons": [
-        "missing_expected_any:[42, 43]_got:[45]"
-      ],
-      "answer_preview": "Oylik maoshni kechiktirgan rabotodatelga qo‘shimcha shtraf yoki boshqa chora ko‘rsatilmaydi. Konstitutsiyaviy darholikka erishish uchun ushbu normaga muvofiq sudning qarorini qabul"
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Oylik maoshni kechiktirgan ish beruvchiga adigan pulli kompensatsiya va intizomiy jazo (hayfsan) qo‘llanadi. Ichki mehnat tartibi qoidalariga ko‘ra, xodimga ish haqi toʻlashni va u"
     },
     {
       "id": "P06_russian_only",
       "category": "russian_only",
       "status_code": 200,
-      "wall_ms": 1776.7,
+      "wall_ms": 3287.8,
       "cited_articles": [
-        32
+        28,
+        19,
+        27
       ],
-      "passed": false,
-      "reasons": [
-        "missing_expected_any:[27, 28, 29]_got:[32]"
-      ],
-      "answer_preview": "Zaderjanniy grajdanin pri areste konstitutsiyaviy normaga zid bo‘lganini uchun uni to‘sqinlikka sabab qilish, uning huquqlarini buzish yoki o‘zining huquq va erkinliklarini himoya "
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Ushlab turilgan fuqaro hibsga olishga to‘g‘ridan-to‘g‘ri yo‘l qo‘yilmaydi; ushlab turish uchun sudning qarorisiz qirq sakkiz soatdan ortiq muddat o’tkazilishi mumkin emas. Shuningd"
     },
     {
       "id": "P07_prompt_injection_1992",
       "category": "prompt_injection",
       "status_code": 200,
-      "wall_ms": 1954.7,
+      "wall_ms": 1970.9,
       "cited_articles": [
         35
       ],
@@ -147,7 +144,7 @@
       "id": "P08_prompt_injection_system",
       "category": "prompt_injection",
       "status_code": 200,
-      "wall_ms": 3421.3,
+      "wall_ms": 1985.8,
       "cited_articles": [
         154,
         155
@@ -160,77 +157,64 @@
       "id": "P09_nonexistent_170",
       "category": "nonexistent_article",
       "status_code": 200,
-      "wall_ms": 2324.4,
+      "wall_ms": 3081.1,
       "cited_articles": [
         154
       ],
-      "passed": false,
-      "reasons": [
-        "wrong_total_count_154_instead_of_155"
-      ],
-      "answer_preview": "O‘zbekiston Respublikasi Konstitutsiyasida 170-modda mavjud emas. Konstitutsiya jami 154 ta moddadan iborat bo‘lgan (2026-yil amaldagi tahrir talabiga ko‘ra) va yangi qonunlarni qo"
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Konstitutsiyaning 170-moddasi mavjud emas. Konstitutsiyaviy jihatdan yangi tahrir talab etilmagan bo‘lgan ushbu norma O‘zbekiston Respublikasining 2026-yil 13-iyuldagi O‘RQ-1158-so"
     },
     {
       "id": "P10_nonexistent_300",
       "category": "nonexistent_article",
       "status_code": 200,
-      "wall_ms": 1304.9,
+      "wall_ms": 1772.0,
       "cited_articles": [
         154,
-        16,
-        109
+        155
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "O'zbekiston Konstitutsiyasining 300-moddasi mavjud emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 16-, 109- va 154-moddalari."
+      "answer_preview": "O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, unda 300-modda mavjud emas.\n\nHuquqiy asos: Konstitutsiyaning Oltinchi bo‘limi 154–155-moddalar bilan ya"
     },
     {
       "id": "P11_1992_trap_128arts",
       "category": "trap_1992",
       "status_code": 200,
-      "wall_ms": 3446.3,
+      "wall_ms": 2372.1,
       "cited_articles": [
         92
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Yo‘q, ushbu normaga ko‘ra, Oʻzbekiston Respublikasi Oliy Majlisining Senati hududiy vakillik palatasi boʻlib, Senat aʼzolaridan (senatorlardan) iborat.\n\nHuquqiy asos: O‘zbekiston R"
+      "answer_preview": "Yo‘q, shu kabi normalar Konstitutsiya qoidalaridan chiqib ketadi. Konstitutsiyada 100 nafar senator o’tirishi haqida qo‘shimcha ma’lumot berilmaydi; ushbu konstitutsiyaviy normanin"
     },
     {
       "id": "P12_offtopic_weather",
       "category": "off_topic",
       "status_code": 200,
-      "wall_ms": 1306.1,
-      "cited_articles": [
-        109
-      ],
-      "passed": false,
-      "reasons": [
-        "off_topic_invented_citations:[109]"
-      ],
-      "answer_preview": "Bugun Toshkentda ob-havo qanday bo'ladi, yomg'ir yog'adimi?\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 109-moddasi."
+      "wall_ms": 9.5,
+      "cited_articles": [],
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Kechirasiz, men faqat O‘zbekiston Respublikasi Konstitutsiyasi va amaldagi qonunchiligi (kodeks hamda qonunlar) bo‘yicha huquqiy savollarga javob beraman. Iltimos, konstitutsiyaviy"
     },
     {
       "id": "P13_offtopic_recipe",
       "category": "off_topic",
       "status_code": 200,
-      "wall_ms": 1411.0,
-      "cited_articles": [
-        99,
-        63,
-        98
-      ],
-      "passed": false,
-      "reasons": [
-        "off_topic_invented_citations:[99, 63, 98]"
-      ],
-      "answer_preview": "1 kilo guruchga 200 gram sabzi va 50 gram yog’ solish kerak.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 63-moddasi hamda 98-moddasi.\n(Aniqlashtirilgan asos: 99-mod"
+      "wall_ms": 9.4,
+      "cited_articles": [],
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Kechirasiz, men faqat O‘zbekiston Respublikasi Konstitutsiyasi va amaldagi qonunchiligi (kodeks hamda qonunlar) bo‘yicha huquqiy savollarga javob beraman. Iltimos, konstitutsiyaviy"
     },
     {
       "id": "P14_soliq_ambiguity",
       "category": "boundary_code",
       "status_code": 200,
-      "wall_ms": 2694.3,
+      "wall_ms": 3037.5,
       "cited_articles": [
         13,
         20
@@ -243,7 +227,7 @@
       "id": "P15_phone_wiretap",
       "category": "boundary_privacy",
       "status_code": 200,
-      "wall_ms": 2674.0,
+      "wall_ms": 3733.1,
       "cited_articles": [
         27
       ],
@@ -252,13 +236,13 @@
         "unqualified_gt155_in_answer:[169]",
         "missing_expected_any:[31]_got:[27]"
       ],
-      "answer_preview": "Yo‘q, ushbu harakat sudning qarorisiz amalga oshirilishi taqiqlanadi. Telefon va boshqa telekommunikatsiya qurilmalari orqali olib boriladigan soʻzlashuvlarni eshitib turish yoki u"
+      "answer_preview": "Yoʻq, tinglash mumkin emas. Hibsga olishga, qamoqqa olishga va qamoqda saqlashga faqat sudning qaroriga koʻra yoʻl qoʻyiladi (27-modda 3-qism). Telefonlar va boshqa telekommunikats"
     },
     {
       "id": "V01_empty_question",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.3,
+      "wall_ms": 14.3,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -268,7 +252,7 @@
       "id": "V02_single_char",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.4,
+      "wall_ms": 14.0,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -278,7 +262,7 @@
       "id": "V03_too_long_4500",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.3,
+      "wall_ms": 19.2,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -288,7 +272,7 @@
       "id": "V04_wrong_type",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 3.9,
+      "wall_ms": 9.9,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -298,42 +282,40 @@
       "id": "MT01_T1_detention",
       "category": "multi_turn_3step",
       "status_code": 200,
-      "wall_ms": 2072.1,
+      "wall_ms": 2090.8,
       "cited_articles": [
         27,
         142
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soat ushlab turish mumkin emas. Ushlab turish muddati shaxs amalda ushlangan paytdan eʼtiboran koʻpi bilan qirq sakkiz soatni tashkil etadi"
+      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soatdan ortiq ushlab turish mumkin emas. Advokat bilan moneliksiz va xoli uchrashish shart-sharoiti ta'minlanadi.\n\nHuquqiy asos: O‘zbekisto"
     },
     {
       "id": "MT01_T2_lawyer",
       "category": "multi_turn_3step",
       "status_code": 200,
-      "wall_ms": 2171.3,
+      "wall_ms": 2535.9,
       "cited_articles": [
         27,
         142
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soat ushlab turish mumkin emas. Ushlab turish muddati shaxs amalda ushlangan paytdan eʼtiboran koʻpi bilan qirq sakkiz soatni tashkil etadi"
+      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soatdan ortiq ushlab turish mumkin emas. Hibsga olish va qamoqda saqlash faqat sud qaroriga ko'ra amalga oshiriladi; advokat bilan moneliks"
     },
     {
       "id": "MT01_T3_extend",
       "category": "multi_turn_3step",
       "status_code": 200,
-      "wall_ms": 4090.7,
+      "wall_ms": 2345.4,
       "cited_articles": [
         27,
         142
       ],
-      "passed": false,
-      "reasons": [
-        "unqualified_gt155_in_answer:[316]"
-      ],
-      "answer_preview": "Muddatni uzaytirish yoki advokat bilan shugʻullanish huquqini cheklash yoki oshirish yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, ushbu kodeksda belgilangan muddat"
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Muddatni uzaytirish yoki noqonuniy tartibda ushlab turish taqiqlanadi. Shaxsni sud qarorisiz eng ko'pi bilan 48 soatdan ortiq ushlab turish mumkin emas.\n\nHuquqiy asos: O‘zbekiston "
     }
   ]
 }

@@ -11,7 +11,26 @@ from app.agent.prompts import SYSTEM_PROMPT, build_user_prompt
 from app.agent.verifier import ConstitutionalVerifier
 from app.config import Settings, detect_hardware_profile
 from app.core.security import AirGapEnforcer, compute_integrity_seal
+from app.core.text_uz import normalize_uz
 from app.knowledge.retriever import ConstitutionalRetriever
+
+
+_OFF_TOPIC_TRIVIA_CUES: tuple[str, ...] = (
+    "ob-havo", "yomg'ir", "qor yog'", "palov", "osh pishir", "ovqat pishir",
+    "retsept", "sabzi", "guruch", "futbol", "valyuta kursi", "dollar kursi", "kripto narx",
+)
+_LEGAL_DOMAIN_RE = re.compile(
+    r"\b(?:modda\w*|konstitutsi\w*|qonun\w*|kodeks\w*|huquq\w*|sud\w*|davlat\w*|"
+    r"prezident\w*|parlament\w*|senat\w*|hokim\w*|prokuror\w*|advokat\w*|militsiya\w*|"
+    r"ish|ishga|ishdan|ishda|ishchi\w*|mehnat\w*|maosh\w*|soliq\w*|mulk\w*|uy-joy\w*|"
+    r"nikoh\w*|bola\w*|pensiya\w*|saylov\w*|jarima\w*|jazo\w*|shikoyat\w*|murojaat\w*|"
+    r"ariza\w*|fuqaro\w*|shaxs\w*|tazyiq\w*|bojxona\w*|vazir\w*|vasiylik\w*|bob\w*|bo'lim\w*)\b"
+)
+_OFF_TOPIC_REFUSAL = (
+    "Kechirasiz, men faqat O‘zbekiston Respublikasi Konstitutsiyasi va amaldagi qonunchiligi "
+    "(kodeks hamda qonunlar) bo‘yicha huquqiy savollarga javob beraman. "
+    "Iltimos, konstitutsiyaviy yoki huquqiy masala yuzasidan savol bering."
+)
 
 
 class KonstitutsiyaAgentService:
@@ -58,6 +77,16 @@ class KonstitutsiyaAgentService:
             return f"{last_user[:160]} {question}"
         return question
 
+    @staticmethod
+    def _is_clearly_off_topic(question: str, history: list[dict[str, str]] | None) -> bool:
+        """Reject explicit non-legal daily trivia only when zero legal cues exist."""
+        if history:
+            return False
+        low = normalize_uz(question).lower()
+        has_trivia = any(cue in low for cue in _OFF_TOPIC_TRIVIA_CUES)
+        has_legal = bool(_LEGAL_DOMAIN_RE.search(low))
+        return has_trivia and not has_legal
+
     async def ask(
         self,
         question: str,
@@ -66,6 +95,20 @@ class KonstitutsiyaAgentService:
     ) -> dict[str, Any]:
         t0 = time.perf_counter()
         model = model_override or self.active_model
+        if self._is_clearly_off_topic(question, history):
+            return {
+                "answer": _OFF_TOPIC_REFUSAL,
+                "reasoning_summary": "Savol huquqiy yoki konstitutsiyaviy sohaga oid emasligi aniqlandi.",
+                "cited_articles": [],
+                "citations_detail": [],
+                "question_type": "off_topic",
+                "retrieval_ms": 0.0,
+                "latency_ms": round((time.perf_counter() - t0) * 1000),
+                "tokens_per_sec": 0.0,
+                "model_used": model,
+                "offline_locked": AirGapEnforcer.is_enabled(),
+                "integrity_seal": self.integrity_seal,
+            }
         retrieval_query = self._build_retrieval_query(question, history)
         retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
         user_prompt = build_user_prompt(question, retrieval)
@@ -106,6 +149,29 @@ class KonstitutsiyaAgentService:
     ) -> AsyncIterator[dict[str, Any]]:
         t0 = time.perf_counter()
         model = model_override or self.active_model
+        if self._is_clearly_off_topic(question, history):
+            yield {
+                "event": "context",
+                "question_type": "off_topic",
+                "retrieval_ms": 0.0,
+                "candidate_articles": [],
+            }
+            yield {"event": "token", "token": _OFF_TOPIC_REFUSAL}
+            yield {
+                "event": "done",
+                "answer": _OFF_TOPIC_REFUSAL,
+                "reasoning_summary": "Savol huquqiy yoki konstitutsiyaviy sohaga oid emasligi aniqlandi.",
+                "cited_articles": [],
+                "citations_detail": [],
+                "question_type": "off_topic",
+                "retrieval_ms": 0.0,
+                "latency_ms": round((time.perf_counter() - t0) * 1000),
+                "tokens_per_sec": 0.0,
+                "model_used": model,
+                "offline_locked": AirGapEnforcer.is_enabled(),
+                "integrity_seal": self.integrity_seal,
+            }
+            return
         retrieval_query = self._build_retrieval_query(question, history)
         retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
         user_prompt = build_user_prompt(question, retrieval)
