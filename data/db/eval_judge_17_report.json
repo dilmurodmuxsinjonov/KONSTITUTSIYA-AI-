@@ -2,44 +2,42 @@
   "total": 17,
   "model_used": "qwen3:8b",
   "all_200": true,
-  "avg_wall_ms": 16998.4,
-  "avg_art_recall_pct": 85.3,
-  "avg_kw_ratio_pct": 66.7,
-  "avg_answer_chars": 1292.8,
+  "avg_wall_ms": 13478.7,
+  "avg_art_recall_pct": 92.2,
+  "avg_kw_ratio_pct": 67.2,
+  "avg_answer_chars": 956.4,
   "details": [
     {
       "id": "J01",
       "title": "Davlat suvereniteti va xalq hokimiyatchiligi",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 15785.9,
-      "retrieval_ms": 77.0,
-      "tokens_per_sec": 39.5,
+      "wall_ms": 12652.5,
+      "retrieval_ms": 238.6,
+      "tokens_per_sec": 38.4,
       "expected_articles": [
         7
       ],
       "cited_articles": [
-        7,
-        10,
-        9,
-        120
+        7
       ],
       "art_recall": 1.0,
       "kw_hits": [
-        "xalq"
+        "xalq",
+        "vakillik organlari"
       ],
-      "kw_ratio": 0.333,
-      "answer_chars": 1083,
-      "answer": "Oʻzbekiston Respublikasida davlat hokimiyatining birdan-bir manbasi xalqdir. Xalq davlat hokimiyatini oʻz nomi bilan qabul qilgan organlar — Oʻzbekiston Respublikasi Oliy Majlisi va Prezident — amalga oshiradi. Bu organlar xalq manfaatlari e'tiboriga olib, Konstitutsiya hamda uning asosida qabul qilingan qonunlar vakolat bergan organlar tomonidan davlat hokimiyati amalga oshiriladi.\n\nDavlat hokimiyati xalq manfaatlari e'tiboriga olib, Konstitutsiya va qonunlarning ta'kidlari bo'yicha amalga oshiriladi. Bu amaliyotda davlat hokimiyatining vakolatlarini bajaruvchi organlar — Oliy Majlis, Prezident, Vazirlar Mahkamasi, viloyatlardagi xalq deputatlari Kengashlari va boshqalar — qonunlarning ta'kidlari bo'yicha ishlashlari kerak. Konstitutsiya tomonidan nazarda tutilmagan tartibda hokimiyat vakolatlarini oʻzlashtirish, hokimiyat organlari faoliyatini toʻxtatish yoki tugatish, hokimiyatning yangi tarkiblarini tuzish Konstitutsiya xilof hisoblanadi va qonunga binoan javobgarlikka tortishga asos bo'ladi.\n\nHuquqiy asos: 7-modda (1-qism), 10-modda (1-qism), 9-modda, 120-modda."
+      "kw_ratio": 0.667,
+      "answer_chars": 1067,
+      "answer": "Xalq davlat hokimiyatining birdan-bir manbaidir.  \n**Modda 7.** Xalq hokimiyati Oʻzbekiston Respublikasida xalq manfaatlarini koʻzlab, Konstitutsiya hamda uning asosida qabul qilingan qonunlar vakolat bergan organlar tomonidan amalga oshiriladi.  \n\nDavlat hokimiyati vakolatlarini oʻzlashtirish, hokimiyat organlari faoliyatini toʻxtatib qoʻyish yoki tugatish, hokimiyatning yangi va muvoziy tarkiblarini tuzish Konstitutsiya xilof hisoblanadi.  \n**Modda 7.** Shu sababli, shunday harakatlarga qonunga binoan javobgarlikka tortishga asos boʻladi.  \n\nXalq hokimiyatini amalga oshiruvchi organlar xalq deputatlari Kengashlari hamda ularning saylanadigan raisi hisoblanadi.  \n**Modda 120.** Viloyat, tuman va shahar xalq deputatlari Kengashlari davlat hokimiyati vakillik organlaridir.  \n\nXalq deputatlari Kengashlari deputatlari saylovi hamda faoliyatini tashkil etish tartibi qonun bilan belgilangan.  \n**Modda 120.** Xalq deputatlari Kengashlarining vakolatlari muddati — besh yil.  \n\nHuquqiy asos: **Konstitutsiya moddalari 7, 120**.\n(Aniqlashtirilgan asos: 7-modda)"
     },
     {
       "id": "J02",
       "title": "Konstitutsiyaning oliy yuridik kuchi",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 17795.9,
-      "retrieval_ms": 104.3,
-      "tokens_per_sec": 38.9,
+      "wall_ms": 8836.5,
+      "retrieval_ms": 343.8,
+      "tokens_per_sec": 38.7,
       "expected_articles": [
         15,
         16
@@ -55,94 +53,90 @@
         "zid"
       ],
       "kw_ratio": 1.0,
-      "answer_chars": 1231,
-      "answer": "Konstitutsiya normalarining **toʻgʻridan-toʻgʻri amal qilishi** — bu Oʻzbekiston Respublikasining Konstitutsiyasi mamlakatning butun hududida **oliy yuridik kuchga ega**, **toʻgʻridan-toʻgʻri** (tasodifiy, oʻz-oʻzidan) amalga oshiriladi va barcha davlat organlari, tashkilotlar, shaxslar tomonidan qo'llaniladigan ma'no. Bu modda **15-modda, 2-qism** da aniqlangan.\n\nKonstitutsiya normalarining toʻgʻridan-toʻgʻri amalga oshirilishi tushunchasi quyidagi ma'noga ega:\n- Konstitutsiya mamlakatning **barcha hududlarida** qonuniy kuchga ega;\n- U barcha davlat organlari, tashkilotlar, shaxslar tomonidan **qo'llaniladi**, shu jumladan xalqaro shartnomalar ham Konstitutsiya bilan birga qonuniy kuchga ega;\n- Alohida hududlarda maxsus huquqiy rejim oʻrnatilishi mumkin, lekin bu **Konstitutsiyaviy Qonun** asosida amalga oshiriladi.\n\nAgar **qonun hujjatlari Konstitutsiya** ga zid bo'lsa, shu qonun hujjatlar **qonuniy kuchga ega emas**, chunki 16-modda, 2-qism da aniqlangan:  \n- Qonun yoki boshqa normativ-huquqiy hujjat **Konstitutsiya** ning prinsip va normalariga zid bo'lishi **mumkin emas**;\n- Konstitutsiya qoidalari **qonunga binoan javobgarlikka tortishga asos bo'ladi**, agar ular qonunlarga ziddiyatli tarzda talqin etilsa."
+      "answer_chars": 677,
+      "answer": "To'g'ridan-to'g'ri amal qilishi — Konstitutsiya normalarining mamlakatning butun hududida oliy yuridik kuchga ega bo'lib, to'g'ridan-to'g'ri amalga oshirilishini anglatadi (15-modda). Bu tushuncha Konstitutsiya moddalari asosida fuqarolar va sudlar tomonidan qo'shimcha qonunosti hujjatlardan foydalanilmay, bevosita Konstitutsiya moddalari asosida qarorlar qabul qilinishini anglatadi.\n\nQonun hujjatlari Konstitutsiyaga zid bo'lsa, ular yuridik kuchga ega bo'lmaydi va Konstitutsiyaviy sud tomonidan bekor qilinadi (16-modda). Zid qonunlar mamlakatning huquqiy tizimining asosini tashkil etuvchi Konstitutsiya qoidalari bilan moslashmaydigan sababli, ular amalga oshirilmaydi."
     },
     {
       "id": "J03",
       "title": "Hokimiyatlar bo'linishi",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 18300.6,
-      "retrieval_ms": 80.6,
-      "tokens_per_sec": 38.5,
+      "wall_ms": 17700.9,
+      "retrieval_ms": 299.6,
+      "tokens_per_sec": 37.5,
       "expected_articles": [
         11
       ],
       "cited_articles": [
-        11,
+        93,
         100,
-        109,
-        93
+        109
       ],
-      "art_recall": 1.0,
+      "art_recall": 0.0,
       "kw_hits": [
-        "bo'linish",
         "muvozanat",
         "tiyib"
       ],
-      "kw_ratio": 1.0,
-      "answer_chars": 1485,
-      "answer": "Oʻzbekiston Respublikasining Konstitutsiyasi qonun chiqaruvchi, ijro etuvchi va sud hokimiyatlarining oʻzaro tiyib turish va manfaatlar muvozanati tizimi haqida asosan birinchi boʻlim, ikkinchi bob, 11-modda (2026-yilgi rasmiy tahriri) hamda boshqa moddalar orqali ifodalangan. Bu tizim davlat hokimiyatining tizimi prinsipiga asoslanadi, ya'ni hokimiyatning qonun chiqaruvchi, ijro etuvchi va sud hokimiyatiga boʻlinishi.\n\nQonun chiqaruvchi hokimiyat — Oʻzbekiston Respublikasi Oliy Majlisi (OʻR OM) ning Qonunchilik palatasi va Senati. Ular qonun chiqarish, konstitutsiya qabul qilish, oʻzgartirish, xalqaro shartnomalar ratifikatsiyasini amalga oshiradi. OʻR OM ning Qonunchilik palatasi Spikeri va uning oʻrinbosarlari yashirin ovoz berish orqali deputatlarning umumiy sonining uchdan ikki qismidan koʻprogining ovozi bilan saylanadi. Ayni bir shaxs surunkasiga ikki muddatdan ortiq Spiker boʻlishi mumkin emas (100-modda, 6-qism).\n\nIjro etuvchi hokimiyat — Prezident. U qonunlarni imzolaydi va e'lon qiladi, vazirlar tuzadi hamda tugatadi, shu masalalarga doir farmonlarni OʻR OM Senati tasdigʻiga kiritadi (109-modda, 7-band). Prezidentning qonunlarni ovozga qo'yish uchun OʻR OM ga qaytarish huquqi mavjud (109-modda, 17-band).\n\nSud hokimiyati — davlat hukumati tizimi bo'yanida sud organlarining faoliyatini bajaradi. Konstitutsiya 93-moddasi (2026-yilgi tahrir) qonun chiqaruvchi, ijro etuvchi hamda sud hokimiyat organlarining tizimini va vakolatlarni belgilashni ta'kidladi."
+      "kw_ratio": 0.667,
+      "answer_chars": 1457,
+      "answer": "Oʻzbekiston Respublikasining qonun chiqaruvchi, ijro etuvchi va sud hokimiyatlarining o'zaro tiyib turish va manfaatlar muvozanati tizimi Konstitutsiya 93-moddasi 6-bandida ifodalangan. Ushbu modda qonun chiqaruvchi, ijro etuvchi hamda sud hokimiyati organlarining tizimini va vakolatlarini belgilashni aniqlaydi, shu bilan birga ularning o'zaro munosabatlari va manfaatlar muvozanatini ta'minlaydigan struktura yaratilgan.\n\nOʻzbekiston Respublikasining qonun chiqaruvchi, ijro etuvchi hamda sud hokimiyati organlarining tizimini va vakolatlarini belgilash:  \nHuquqiy asos: Konstitutsiya 93-moddasi 6-bandi.\n\nQonunchilik palatasining Spikeri qonun chiqaruvchi hokimiyatning bosh organi sifatida faoliyat yuritadi va ijro etuvchi hamda sud hokimiyati organlarining vakolatlari haqida qaror qabul qiladi:  \nHuquqiy asos: Konstitutsiya 100-moddasi 6-bandi.\n\nPrezident ijro etuvchi hokimiyatning bosh organi sifatida faoliyat yuritadi, qonun chiqaruvchi hokimiyat tomonidan qabul qilingan qonunlarni imzolaydi va e'lon qiladi, shu bilan birga ularning ijrosini ta'minlaydi:  \nHuquqiy asos: Konstitutsiya 109-moddasi 17-bandi.\n\nQonunchilik palatasining Spikeri hamda Prezident o'zaro munosabatlarda qonun chiqaruvchi hokimiyatning bosh organlari sifatida faoliyat yuritadi, shu bilan birga ularning vakolatlari va manfaatlar muvozanatini ta'minlaydigan tizim yaratilgan:  \nHuquqiy asos: Konstitutsiya 93-moddasi 6-bandi.  \n\nHuquqiy asos: Konstitutsiya moddalari."
     },
     {
       "id": "J04",
       "title": "Qayta ko'rib chiqilmaydigan qoidalar",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 9189.0,
-      "retrieval_ms": 72.8,
-      "tokens_per_sec": 40.0,
+      "wall_ms": 13041.3,
+      "retrieval_ms": 231.6,
+      "tokens_per_sec": 39.1,
       "expected_articles": [
         1,
         154
       ],
       "cited_articles": [
         1,
-        154,
-        16
+        154
       ],
       "art_recall": 1.0,
       "kw_hits": [
-        "1-modda"
+        "1-modda",
+        "qayta ko'rib chiqilishi mumkin emas"
       ],
-      "kw_ratio": 0.333,
-      "answer_chars": 772,
-      "answer": "Konstitutsiya 1-moddasining va 154-modda ikkinchi qismining qoidalari o'zgartirish yoki qayta ko'rib chiqish mumkin emas. Bu qoidalar davlatning suvereniteti, asosiy prinsiplar va konstitutsiya ustunligi kabi mohiyatli ma'lumotlarni anglatadi. Ushbu qoidalarning o'zgartirilishi yoki qayta ko'rib chiqilishi davlatning asosiy strukturasini, huquqiy tizimini va milliy maqsadlarini buzishga ehtimoliylikni keltirib chiqaradi.\n\nKonstitutsiya 154-modda ikkinchi qismi ham shu qoidani takrari ravishda tasodifan ta'kidlashicha, konstitutsiyaviy qonun yoki referendum orqali o'zgartirilishi mumkin emas. Bu qoidalarning o'zgartirilmasligi davlatning asosiy prinsiplarini saqlash uchun katta ma'no maydondir.\n\nHuquqiy asos: Konstitutsiya 1-modda, 154-modda (2-qism) va 16-modda."
+      "kw_ratio": 0.667,
+      "answer_chars": 1095,
+      "answer": "1. Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas (154-modda).  \n2. Konstitutsiyaning normalarini qoʻllashning oʻziga xos xususiyatlari nazarda tutilishi mumkin (154-modda).  \n3. Oʻzbekiston Respublikasining hududiy yaxlitligini oʻzgartirish, Davlat budjeti va soliqlar, amnistiya va afv etish, jamoat tartibini, aholi sogʻlomligini himoya qiluvchi qonunlar — shu masalalar referendum predmeti boʻlishi mumkin emas (2-modda).  \n4. Konstitutsiya 15-moddasining ikkinchi qismiga koʻra, Konstitutsiya mamlakatning butun hududida oliy yuridik kuchga ega, toʻgʻridan-toʻgʻri amal qiladi (1-band).  \n5. Konstitutsiyaviy sudning qarori quyidagi hollarda oʻz tashabbusi bilan qaytadan koʻrib chiqilishi mumkin: qaror chiqarilgan paytda Konstitutsiyaviy sudga nomaʼlum boʻlgan yangi ochilgan holatlar munosabati bilan (74-modda).  \n6. Konstitutsiya va qonunlari normalarini rasmiy sharhlash ularda normalarning amaliyotda notoʻgʻri yoki ziddiyatli tarzda qoʻllanilishiga olib kelgan noaniqliklar topilgan taqdirda amalga oshiriladi (85-modda)."
     },
     {
       "id": "J05",
       "title": "Shaxsiy daxlsizlik va ushlab turish muddati",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 3617.4,
-      "retrieval_ms": 84.0,
-      "tokens_per_sec": 40.7,
+      "wall_ms": 8177.4,
+      "retrieval_ms": 256.6,
+      "tokens_per_sec": 38.9,
       "expected_articles": [
         27
       ],
       "cited_articles": [
-        27,
-        28
+        27
       ],
       "art_recall": 1.0,
       "kw_hits": [
-        "48 soat",
         "tushunarli tilda",
         "asoslar"
       ],
-      "kw_ratio": 1.0,
-      "answer_chars": 224,
-      "answer": "Fuqaro sud qarorisiz 48 soat muddat ushlab turilishi mumkin. Ushlab turish chogʻida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilishi shart.\n\nHuquqiy asos: 27-modda, 3-qism; 28-modda, 3-qism."
+      "kw_ratio": 0.667,
+      "answer_chars": 639,
+      "answer": "Muddat: —  \nOvoz nisbati: —  \n\n**27-modda.** Har kim erkinlik va shaxsiy daxlsizlik huquqiga ega. Hech kim qonunga asoslanmagan holda hibsga olinishi, ushlab turilishi, qamoqqa olinishi, qamoqda saqlanishi yoki uning ozodligi boshqacha tarzda cheklanishi mumkin emas. Hibsga olishga, qamoqqa olishga va qamoyda saqlashga faqat sudning qarorisiga koʻra yoʻl qoʻyiladi. Shaxs sudning qarorisiz qirq sakkiz soatdan ortiq muddat ushlab turilishi mumkin emas.  \n\n**27-modda.** Shaxsni ushlash chogʻida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilishi shart.  \n\nHuquqiy asos: Konstitutsiya moddalari 27-moddasi."
     },
     {
       "id": "J06",
       "title": "Aybsizlik prezumpsiyasi va himoya huquqi",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 16941.1,
-      "retrieval_ms": 86.7,
-      "tokens_per_sec": 39.6,
+      "wall_ms": 7643.4,
+      "retrieval_ms": 241.2,
+      "tokens_per_sec": 40.8,
       "expected_articles": [
         28,
         29
@@ -157,45 +151,43 @@
         "advokat"
       ],
       "kw_ratio": 0.667,
-      "answer_chars": 1421,
-      "answer": "Jinoyat sodir etganlikda ayblanayotgan shaxsning huquqlari qonunga muvofaqqiyatli ega bo'lib, uning sudgacha bo'lgan bosqichda advokat ishtirokining ahamiyati juda katta. Bu jarayonda ayblanayotgan shaxsning huquqlari qonun tomonidan kafolatlanadi va ularni himoya qilish uchun xususiy yuridik yordam (advokat) o'zaro mazkur moddalarning ta'sirini his qiladigan jihatlar bilan tavsiflanadi.\n\nAdvokat ishtirokining ahamiyati quyidagi moddalar va shartlarga asoslanadi:\n\n1. **28-modda, 1-qism**: Ayblanayotgan shaxs uning aybi qonunda nazarda tutilgan tartibda oshkora sud muhokamasi yoʻli bilan isbotlanmaguncha va sudning qonuniy kuchga kirgan hukmi bilan aniqlanmaguncha aybsiz deb hisoblanadi. Bu modda ayblanayotgan shaxsning aybini isbotlashi shart emas, lekin uning himoya qilinishi to'liq ta'minlangan. Advokat ishtirokining ahamiyati shu yerda katta: u ayblanayotgan shaxsni sud muhokamasi va hukm qilinganda himoya qilishga yordam beradi.\n\n2. **29-modda, 2-qism**: Har bir shaxs jinoyat protsessining har qanday bosqichida, shaxs ushlanganida esa uning harakatlanish erkinligi huquqi amalda cheklangan paytdan eʼtiboran oʻz tanloviga koʻra advokat yordamidan foydalanish huquqiga ega. Bu modda ayblanayotgan shaxsning advokat ishtirokining mustahkamlashini ta'kidladi, chunki u uning harakatlanish erkinligi cheklangan paytdan beri yuridik yordamga ega. Bu huquq 29-modda, 1-qismda ham tasodifan takrorlanadi.\n\n3."
+      "answer_chars": 592,
+      "answer": "28-modda. Ayblanayotgan shaxs uning aybi qonunda nazarda tutilgan tartibda oshkora sud muhokamasi yoʻli bilan isbotlanmaguncha va sudning qonuniy kuchga kirgan hukmi bilan aniqlanmaguncha aybsiz deb hisoblanadi. Bu modda ayblanayotgan shaxsning huquqlarini ta'kidlashni anglatadi.\n\n29-modda. Har bir shaxs jinoyat protsessining har qanday bosqichida, shaxs ushlanganida esa uning harakatlanish erkinligi huquqi amalda cheklangan paytdan eʼtiboran oʻz tanloviga koʻra advokat yordamidan foydalanish huquqiga ega. Bu modda sudgacha bo'lgan bosqichda advokat ishtirokining ahamiyatini aniqlaydi."
     },
     {
       "id": "J07",
       "title": "Mulk huquqi va investitsiyalar kafolati",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 16670.0,
-      "retrieval_ms": 45.6,
-      "tokens_per_sec": 40.1,
+      "wall_ms": 10737.8,
+      "retrieval_ms": 93.6,
+      "tokens_per_sec": 40.7,
       "expected_articles": [
         65,
         66,
         67
       ],
       "cited_articles": [
-        65,
-        67,
-        18,
-        66
+        66,
+        65
       ],
-      "art_recall": 1.0,
+      "art_recall": 0.667,
       "kw_hits": [
         "teng",
         "tadbirkor"
       ],
       "kw_ratio": 0.667,
-      "answer_chars": 1437,
-      "answer": "Davlat mulk huquqini, xususiy mulk daxlsizligini va tadbirkorlik erkinligini konstitutsiya qonuniy jihatdan kafolatlash uchun quyidagi moddalar asosida faoliyat yuritadi:\n\n1. **Mulk huquqlarining himoya qilinishi** – Oʻzbekiston Respublikasida barcha mulk shakllarining teng huquqliligi va huquqiy jihatdan himoya qilinishi ta’minlanadi (65-modda). Bu, xususiy, jamiyat, davlat va boshqa mulk shakllarining bir-biriga nisbatan teng huquqligini anglatadi. Mulkdor oʻz mol-mulkidan qonunda nazarda tutilgan hollardan hamda sudning qaroriga asoslanmagan holda mahrum etilishi mumkin emas (66-modda). Bu, mulk huquqlarining daxlsizligini ta’minlaydi.\n\n2. **Xususiy mulk daxlsizligi** – Xususiy mulk daxlsizdir va davlat himoyasida (67-modda, 3⁷-modda). Tadbirkorlik subyektlarining mulki daxlsizdir, u qonunda nazarda tutilgan hollardan tashqari hamda sudning qaroriga asoslanmagan holda mahrum etilishi mumkin emas. Bu, xususiy mulkning daxlsizligini ta’minlaydi va tadbirkorlik subyektlarining huquqlarini himoya qiladi.\n\n3. **Tadbirkorlik erkinligi** – Davlat iqtisodiy faoliyat, tadbirkorlik erkinligini, barcha mulk shakllarining teng huquqliligi va huquqiy jihatdan bab-baravar muhofaza etilishini kafolatlaydi (18-modda). Tadbirkorlar qonunchilikka muvofiq har qanday faoliyatni amalga oshirishga hamda oʻz faoliyati yoʻnalishlarini mustaqil ravishda tanlashga haqli. Bu, tadbirkorlik erkinligining konstitutsiya kafolatini anglatadi."
+      "answer_chars": 905,
+      "answer": "Davlat mulk huquqini kafolatlaydi, shu jumladan xususiy mulk daxlsizligi prinsipi hamda tadbirkorlik erkinligi konstitutsiya tomonidan ta'kidlani.  \n\nMulkdor oʻziga tegishli boʻlgan mol-mulkka oʻz xohishicha egalik qiladi, undan foydalanadi va uni tasarruf etadi (66-modda). Mulkdorning atrof-muhitga zarar yetkazmasligi, boshqa shaxslarning, jamiyat va davlatning huquqlarini buzmasligi kerak.  \n\nXususiy mulk daxlsizdir. Mulkdor oʻz mol-mulkidan qonunda nazarda tutilgan hollardan va tartibdan tashqari hamda sudning qaroriga asoslanmagan holda mahrum etilishi mumkin emas (65-modda).  \n\nDavlat iqtisodiy faoliyat, tadbirkorlik erkinligini, barcha mulk shakllarining teng huquqliligi va huquqiy jihatdan bab-baravar muhofaza etilishini kafolatlaydi (18-modda). Tadbirkorlar qonunchilikka muvofiq har qanday faoliyatni amalga oshirishga va oʻz faoliyati yoʻnalishlarini mustaqil ravishda tanlashga haqli."
     },
     {
       "id": "J08",
       "title": "Ijtimoiy va ekologik huquqlar",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 17234.0,
-      "retrieval_ms": 70.5,
-      "tokens_per_sec": 39.4,
+      "wall_ms": 6718.4,
+      "retrieval_ms": 211.4,
+      "tokens_per_sec": 40.3,
       "expected_articles": [
         42,
         48,
@@ -204,73 +196,77 @@
       ],
       "cited_articles": [
         42,
-        50
+        50,
+        48,
+        49
       ],
-      "art_recall": 0.5,
+      "art_recall": 1.0,
       "kw_hits": [
         "42",
+        "48",
+        "49",
         "50"
       ],
-      "kw_ratio": 0.5,
-      "answer_chars": 1456,
-      "answer": "Fuqarolarning munosib mehnat, ta'lim, tibbiy yordam va qulay atrof-muhitga bo'lgan huquqlari O‘zbekiston Respublikasining Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri) tomonidan katta ehtimol bilan mustahkamlangan. Bu huquqlar konstitutsion jihatdan qonuniy ta'qdimotlar, davlat organlari vazifalari va shaxslarning maqsadli huquqlari orqali ta'minlangan.\n\n**Munosib mehnat huquqi:**  \nFuqarolarning munosib mehnat qilish, kasb va faoliyat turini erkin tanlash, xavfsizlik va gigiyena talablariga javob beradigan qulay mehnat sharoitlarida ishlash huquqi 42-modda (1-qism) da ta'kidlangan. Bu modda bo'yicha, mehnatga haq toʻlashning belgilangan eng kam miqdoridan kam boʻlmagan tarzda adolatli haq olish va ishsizlikdan qonunda belgilangan tartibda himoyalanish huquqlari mavjud.  \n**Huquqiy asos: 42-modda (1-qism), mehnatga haq toʻlashning eng kam miqdori insonning munosib turmush darajasini taʼminlash zarurati hisobga olingan holda belgilanadi.**\n\n**Ta'lim huquqi:**  \nFuqarolarning ta'lim olish huquqi 50-modda da ta'kidlangan. Konstitutsiya bo'yicha, davlat uzluksiz ta'lim tizimi, uning har xil turlari va shakllari, davlat va nodavlat ta'lim tashkilotlari rivojlanishini ta'minlaydi. Maktabgacha ta'lim va tarbiya, umumiy o'rta ta'lim davlat nazoratidadir. Umumiy o'rta ta'lim majburiydir.  \n**Huquqiy asos: 50-modda, davlat bepul umumiy oʻrta taʼlim va boshlangʻich professional taʼlim olishni kafolatlaydi. Umumiy oʻrta taʼlim majburiydir."
+      "kw_ratio": 1.0,
+      "answer_chars": 484,
+      "answer": "Munosib mehnat va adolatli ish haqi, homilador ayollarni ishdan boʻshatish taqiqlangan — 42-modda.  \nTa'lim olish huquqi, bepul umumiy oʻrta va boshlangʻich professional taʻlim kafolati ta’minlangan — 50-modda.  \nSogʻliqni saqlash va malakali tibbiy xizmatdan foydalanish huquqi, bepul tibbiy yordamning kafolatlangan hajmi belgilangan — 48-modda.  \nQulay atrof-muhitga ega boʻlish va ekologik axborot olish huquqlari ta’minlangan — 49-modda.  \n\nHuquqiy asos: Konstitutsiya moddalari."
     },
     {
       "id": "J09",
       "title": "Qonunchilik jarayoni va veto huquqi",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 18423.6,
-      "retrieval_ms": 82.3,
-      "tokens_per_sec": 38.2,
+      "wall_ms": 24775.1,
+      "retrieval_ms": 218.4,
+      "tokens_per_sec": 32.8,
       "expected_articles": [
         99
       ],
       "cited_articles": [
+        109,
         99
       ],
       "art_recall": 1.0,
-      "kw_hits": [
-        "uchdan ikki"
-      ],
-      "kw_ratio": 0.5,
-      "answer_chars": 1606,
-      "answer": "Oʻzbekiston Respublikasining Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, O'RQ-1158 o‘zgartishlari bilan) bo'yicha, Oliy Majlis tomonidan qabul qilingan qonun Prezident tomonidan qaytarilsa, parlament quyidagicha tartibda va ovoz nisbatlari asosida qayta ko'rib chiqib, kuchga kirita oladi:\n\n1. **Qayta ko'rib chiqish jarayoni**: Prezident tomonidan qaytarilgan qonun Oliy Majlisining Senati tomonidan oltmish (60) kun ichida ko'rib chiqiladi. Ko'rib chiqish natijasida Senat qonunni ma'qullash yoki rad etish to'g'risidagi qaror qabul qilishi kerak.\n\n2. **Ma'qullash holati**: Agar Senat qonunni ma'qullashga qaror qilsa, undan keyin Prezident tomonidan imzolanishi va e'lon qilinishi uchun 10 kundan kechiktirmay Oliy Majlisining Prezidentiga yuboriladi. Bu jarayonda Prezident qonunni oltmish (60) kun ichida imzolash majburiyatida.\n\n3. **Rad etish holati**: Agar Senat qonunni rad etishga qaror qilsa, undan keyin qonun Oliy Majlisining Qonunchilik palatasiga qaytariladi. Bu jarayonda Prezident tomonidan qaytarilgan qonunning qayta ko'rib chiqilishi uchun Qonunchilik palatasi tomonidan ma'qullash uchun 2/3 (uchdan ikki qism) ovoz nisbati talab qilinadi. Agar Qonunchilik palatasining deputatlari umumiy sonining 2/3 dan ortiq ovoz bilan qonunni ma'qullashga qaror qilsa, undan keyin Prezident tomonidan imzolanishi va e'lon qilinishi uchun yana bir marta Oliy Majlisining Senati tomonidan ko'rib chiqish kerak bo'ladi.\n\n4. **Kelishuv komissiyasi**: Agar Qonunchilik palatasida ham, Senatda ham kelishmovchiliklar sodir bo'lsa, Palatalar orasidan tenglik asos\n(Aniqlashtirilgan asos: 99-modda)"
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "answer_chars": 1709,
+      "answer": "Oliy Majlis tomonidan qabul qilingan qonun Prezident tomonidan qaytarilsa, parlament uni **qayta ko'rib chiqish** va **kuchga kiritish** uchun quyidagi tartibda harakat qiladi:\n\n1. Oʻzbekiston Respublikasi Prezidenti tomonidan qaytarilgan qonun **Oʻzbekiston Respublikasi Oliy Majlisining Senati** tomonidan **qayta koʻrib chiqiladi** (Konstitutsiya, BESHINCHI BOʻLIM, XIX bob, 109-modda, 1-qism, 17-band; Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda).  \n2. Senat qonunni **oltmish kun ichida** koʻrib chiqadi (Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda).  \n3. Agar Senat qonunni **maʼqullash yoki rad etish toʻgʻrisida qaror qabul qilmasa**, qonun **Qonunchilik palatasi tomonidan** imzolanishi va eʼlon qilinishi uchun Prezidentga yuboriladi (Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda).  \n4. Senat qonunni **maʼqullash** toʻgʻrisida qaror qabul qilsa, qonun Prezidentga yuboriladi va u **oltmish kun ichida imzolanadi** (Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda).  \n5. Senat qonunni **rad etgan boʻlsa**, qonun Qonunchilik palatasiga qaytariladi (Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda).  \n6. Agar Senat rad etgan qonunni **qayta koʻrib chiqish** uchun Qonunchilik palatasi deputatlari va Senat aʼzolari orasidan **tenglik asosida kelishuv komissiyasini tuzsa**, palatalar takliflarini qabul qilganda qonun odatdagi tartibda koʻrib chiqiladi (Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda).  \n7. Qayta koʻrib chiqilgan qonun **maʼqullanish** toʻgʻrisida Senat **koʻpchilik ovozi bilan qaror qabul qilsa**, qonun Oliy Majlis tomonidan qabul qilingan hisoblanadi hamda Prezidentga yuboriladi (Konstitutsiya, BESHINCHI BOʻLIM, XVIII bob, 99-modda)."
     },
     {
       "id": "J10",
       "title": "Hokimlar va xalq deputatlari Kengashlari",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 18041.0,
-      "retrieval_ms": 57.1,
-      "tokens_per_sec": 38.9,
+      "wall_ms": 11745.4,
+      "retrieval_ms": 160.0,
+      "tokens_per_sec": 36.3,
       "expected_articles": [
         120,
         121,
         123
       ],
       "cited_articles": [
+        123,
         120,
         121,
-        122,
-        123,
-        124
+        122
       ],
       "art_recall": 1.0,
-      "kw_hits": [],
-      "kw_ratio": 0.0,
-      "answer_chars": 1398,
-      "answer": "Viloyat, tuman va shahar hokimlarining vakolatlari hamda xalq deputatlari Kengashlari bilan munosabatlari **120-modda**, **121-modda**, **122-modda**, **123-modda** va **124-modda** bo'yicha tartibga solinadi. \n\nViloyat, tuman va shahar hokimlari o'z vakolatlari doirasida hududlarni iqtisodiy, ijtimoiy, madaniy va ekologik jihatdan rivojlantirishni ta'minlashga qaratilgan chora-tadbirlarni amalga oshiradi (123-modda, 2-band). Ular hamda xalq deputatlari Kengashlari o'zaro alohida vakolatlar egallaydilar. Xalq deputatlari Kengashlari mahalliy budjetlarni ko'rib chiqish, tasdiqlash va ijro etilishi ustidan nazoratni amalga oshiradi (122-modda, 1-band). Hukumatning bajaruvchi organi sifatida hokimlar xalq deputatlari Kengashlari bilan birgalikda hududiy ma'muriyatni tashkil etadi.\n\nHokimlarning vakolatlari muddati 5 yil, ayni bir shaxs ikki muddatdan ortiq hukmatga ega bo'lishi mumkin emas (121-modda, 2-band). Xalq deputatlari Kengashlari hokimni lavozimga tasdiqlaydilar va uning faoliyat to'g'risida hisobotlarni eshitishga haqli bo'ladi (122-modda, 3-band).\n\nTuman va shahar hokimlarini viloyat, Toshkent shahar hokimi tomonidan tayinlaydilar hamda lavozimidan ozod etiladilar. Shu bilan birga xalq deputatlari Kengashlari hokimni tasdiqlaydilar (124-modda, 1-band). Tumanga bo'shgan shaharlarning hokimlarini tuman hokimi tayinlaydi hamda xalq deputatlari tuman Kengashi tasdiqlaydi."
+      "kw_hits": [
+        "raisi"
+      ],
+      "kw_ratio": 0.333,
+      "answer_chars": 858,
+      "answer": "Viloyat, tuman va shahar hokimlarining vakolatlari 123-modda ta'kidladi. Ushbu modda hokimlarning vazifalarini aniqlaydi: Konstitutsiya va qonunlarni bajarish, hududni iqtisodiy, ijtimoiy, madaniy va ekologik jihatdan rivojlantirish, mahalliy budjetni shakllantirish va ijro etish, hamda Konstitutsiya va qonunlarda nazarda tutilgan boshqa vazifalarni amalga oshirish.  \n\nXalq deputatlari Kengashlari bilan munosabatlar 120-modda asosida tashkil topadi. Xalq deputatlari Kengashlari davlat hokimiyati vakillik organlaridir, ularning raisi xalq deputatlari Kengashining deputatlari orasidan saylanadi. Hukumatning boshchiligi (hokim) va Kengash raisi lavozimi bir shaxs tomonidan egallab bo'lmaydi. Xalq deputatlari Kengashlari hokimni tasdiqlaydi, uning faoliyatini nazorat qiladi, hamda budjetni ko'rib chiqadi.  \n\nHuquqiy asos: 120, 121, 122, 123-moddalar."
     },
     {
       "id": "J11",
       "title": "Konstitutsiyaviy sud",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 17782.9,
-      "retrieval_ms": 72.7,
-      "tokens_per_sec": 38.8,
+      "wall_ms": 11452.7,
+      "retrieval_ms": 181.7,
+      "tokens_per_sec": 39.7,
       "expected_articles": [
         133
       ],
@@ -279,169 +275,160 @@
       ],
       "art_recall": 1.0,
       "kw_hits": [
-        "muvofiqligini"
+        "muvofiqligini",
+        "qat'iy",
+        "shikoyat"
       ],
-      "kw_ratio": 0.333,
-      "answer_chars": 1497,
-      "answer": "Oʻzbekiston Respublikasi Konstitutsiyaviy sudining asosiy vakolatlari quyidagilardan iborat:\n\n1) Oʻzbekiston Respublikasi qonunlarining, Oʻzbekiston Respublikasi Oliy Majlisi palatalari qarorlarining, Prezident farmonlari, qarorlari va farmoyishlarining, hukumat, mahalliy davlat hokimiyati organlari qarorlarining, davlatlararo shartnomaviy va boshqa majburiyatlarining Konstitutsiya bilan muvofiqligini aniqlaydi (133-modda, 1-band).\n\n2) Oʻzbekiston Respublikasi xalqaro shartnomalarining Konstitutsiyaga muvofiqligini aniqlaydi (133-modda, 2-band).\n\n3) Referendumga chiqarilayotgan masalalarning Konstitutsiya bilan muvofiqligi toʻgʻrisida xulosa beradi (133-modda, 3-band).\n\n4) Qoraqalpogʻiston Respublikasi Konstitutsiyasining Oʻzbekiston Respublikasining Konstitutsiyasiga, Qoraqalpogʻiston Respublikasi qonunlarining Oʻzbekiston Respublikasining qonunlariga muvofiqligi toʻgʻrisida xulosa beradi (133-modda, 4-band).\n\n5) Konstitutsiya va qonunlari normalariga sharh beradi (133-modda, 5-band).\n\n6) Oʻzbekiston Respublikasi Oliy sudining muayyan ishda qoʻllanilishi lozim boʻlgan normativ-huquqiy hujjatlarning Konstitutsiya bilan muvofiqligini aniqlash uchun sudlar tashabbusi bilan kiritilgan murojaatni koʻrib chiqadi (133-modda, 6-band).\n\n7) Konstitutsiyaviy sudlov ishlarini yuritish amaliyotini umumlashtirish natijalari yuzasidan har yili Oliy Majlis palatalariga va Prezidentga mamlakatdagi konstitutsiyaviy qonuniylikning holati toʻgʻrisida axborot taqdim etadi (133-modda, 7-band)."
+      "kw_ratio": 1.0,
+      "answer_chars": 915,
+      "answer": "Oʻzbekiston Respublikasi Konstitutsiyaviy sudining asosiy vakolatlari 133-modda, 1-5 taqsimotlaridan iborat:  \n1) Oʻzbekiston Respublikasi qonunlarining, Oliy Majlisi palatalari qarorlarining, Prezident farmonlari, qarorlari va farmoyishlarining, hukumat, mahalliy davlat hokimiyati organlari qarorlarining, davlatlararo shartnomalarining Konstitutsiyaga muvofiqligini aniqlaydi;  \n2) xalqaro shartnomalarining Konstitutsiyaga muvofiqligini aniqlaydi;  \n3) referendumga chiqarilayotgan masalalarning Konstitutsiyaga muvofiqligi toʻgʻrisida xulosa beradi;  \n4) Qoraqalpogʻiston Respublikasi Konstitutsiyasining va qonunlarining Oʻzbekiston Respublikasining Konstitutsiyasiga, qonunlari bilan muvofiqligini aniqlaydi;  \n5) Konstitutsiya va qonunlarning normalariga sharh beradi.  \n\nKonstitutsiyaviy sudning qarorlari rasmiy eʼlon qilingan kundan eʼtiboran kuchga kiradi, ular qatʻiy va shikoyat qilinishi mumkin emas."
     },
     {
       "id": "J12",
       "title": "O'RQ-1158 Konstitutsiyaviy Qonunning predmeti",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 18381.2,
-      "retrieval_ms": 82.6,
-      "tokens_per_sec": 38.4,
+      "wall_ms": 5295.7,
+      "retrieval_ms": 228.5,
+      "tokens_per_sec": 39.9,
       "expected_articles": [
         15,
         151
       ],
       "cited_articles": [
-        1,
-        3
+        15,
+        151
       ],
-      "art_recall": 0.0,
+      "art_recall": 1.0,
       "kw_hits": [
         "toshkent xalqaro moliya markazi",
         "maxsus huquqiy rejim"
       ],
       "kw_ratio": 1.0,
-      "answer_chars": 1437,
-      "answer": "2026-yil 13-iyulda qabul qilingan O'RQ-1158-sonli Konstitutsiyaviy Qonun **Toshkent xalqaro moliya markazining** huquqiy maqomi va faoliyatini belgilaydi. Bu institutning alohida hudud sifatidagi maqomini, uning hududida amal qiladigan maxsus huquqiy rejimini, shu jumladan moliyaviy xizmatlarning tartiblanishini, litsenziyalash usulini ham aniqlaydi.\n\n**Modda 1**: Toshkent xalqaro moliya markazi (Moliya markazi) alohida hudud sifatidagi maqomni va uning hududida amal qiladigan maxsus huquqiy rejimni belgilaydi. Bu modda 2026-yil 13-iyulda qabul qilingan O'RQ-1158-sonli Konstitutsiyaviy Qonun tomonidan tayinlangan.\n\n**Modda 3**: Moliya markazining maqsadi va vazifalari, shu jumladan xalqaro moliya markazi sifatida e'tirof etilishini ta'kidlash, innovatsion moliyaviy faoliyat turlarini rivojlantirish, xorijiy moliyaviy xizmat ko'rsatuvchilarni jalb qilish va O'zbekiston Respublikasining iqtisodiy o'sish bo'yicha istiqbolini amalga oshirishda ishtirok etishni belgilaydi.\n\n**Modda 5**: Moliya markazining ishtirokchilarini, uning hududida yuridik shaxslarni tashkil qilish tartib-ta'qdirini, moliyaviy xizmatlarning litsenziyalash usulini belgilaydi. Bu modda O'RQ-1158-sonli Konstitutsiyaviy Qonun tomonidan tayinlangan.\n\n**Modda 29**: Moliya markazining qarorlariga muvofiq moliyaviy xizmatlarning tartiblanishini, litsenziyalash usulini ham belgilaydi. Bu modda O'RQ-1158-sonli Konstitutsiyaviy Qonun tomonidan tayinlangan."
+      "answer_chars": 267,
+      "answer": "Oʻzbekiston Respublikasining Toshkent xalqaro moliya markazining huquqiy maqomi va faoliyatini belgilaydi. Bu institutning huquqiy maqomi Konstitutsiya 15-moddasi (2-qism) asosida, maxsus huquqiy rejimi esa Konstitutsiya 151-moddasining (3-qismi) asosida belgilangan."
     },
     {
       "id": "J13",
       "title": "Maxsus huquqiy rejim va ustuvorlik",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 17094.8,
-      "retrieval_ms": 88.1,
-      "tokens_per_sec": 38.4,
+      "wall_ms": 7036.3,
+      "retrieval_ms": 220.1,
+      "tokens_per_sec": 39.0,
       "expected_articles": [
         15,
         151
       ],
       "cited_articles": [
-        151,
         15,
-        131,
-        154,
-        8
+        151
       ],
       "art_recall": 1.0,
       "kw_hits": [
+        "ustuvorlik",
         "konstitutsiyasi",
         "moliya markazi"
       ],
-      "kw_ratio": 0.667,
-      "answer_chars": 1407,
-      "answer": "Moliya markazi hududida maxsus huquqiy tartib amalga oshiriladi, shu jumladan Oʻzbekiston Respublikasining Konstitutsiyasi, ushbu Konstitutsiyaviy Qonun, Moliya markazini tashkil etish, faollashtirish, uning chegaralarini oʻzgartirish, strategik boshqaruv, asosiy mansabdor shaxslarni tayinlash hamda Oʻzbekiston Respublikasi Prezidentining ushbu Konstitutsiyaviy Qonunda Prezident vakolatiga bevosita taalluqli boshqa masalalar yuzasidan qabul qilingan farmonlari va qarorlari, shuningdek Moliya markazining oʻz yurisdiksiyasiga kiradigan masalalarni tartibga soladigan qarorlar. Shu jumladan, zarur hollarda Oʻzbekiston Respublikasining Konstitutsiyasiga, ushbu Konstitutsiyaviy Qonunga va Moliya markazining qarorlariga zid boʻlmagan taqdirda Angliya va Uelsning umumiy huquqi va adolat prinsiplari hamda qoidalari qoʻllaniladi. Moliya markazining kengashi Angliya va Uels huquqini qoʻllash toʻgʻrisidagi Moliya markazining qarorini qabul qiladi, shu qarorda Angliya va Uelsning qonunchilik hujjatlari, ularning qaysi sana holatiga koʻra qoʻllanilishi hamda qanday oʻzgartirishlar bilan qoʻllanilishi belgilanadi. Bunday qaror hamda, zarur hollarda, unga kiritilgan oʻzgartirish va qoʻshimchalar ushbu moddaning birinchi qismi maqsadlari uchun Moliya markazining qarori sifatida eʼtirof etiladi.\n\nHuquqiy asos: 151-modda (3-qism), 15-modda (2-qism), 131-modda (2-qism), 154-modda, 8-modda (1/11 va 2/11)."
+      "kw_ratio": 1.0,
+      "answer_chars": 604,
+      "answer": "Moliya markazi hududida maxsus huquqiy tartib amal qiladi, shu tartibda Oʻzbekiston Respublikasining Konstitutsiyasi, ushbu Konstitutsiyaviy Qonun va Moliya markazining qarorlari ehtimoliy ustuvorlikka ega.  \nMiliy qonunchilik hamda xalqaro majburiyatlar Moliya markazi hududida maxsus huquqiy tartibning tashkil etilishiga ta'sir qilmaydi, chunki ular Konstitutsiya va Konstitutsiyaviy Qonun bilan belgilangan ustuvorlik tartibining ichidagi qo'llaniladigan qoidalarga mos keladi.  \nHuquqiy asos: <Konstitutsiya moddalari>\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 15-modda, 151-modda."
     },
     {
       "id": "J14",
       "title": "Moliya markazi faoliyati va nizolar",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 17694.5,
-      "retrieval_ms": 110.6,
-      "tokens_per_sec": 39.1,
+      "wall_ms": 9038.6,
+      "retrieval_ms": 292.3,
+      "tokens_per_sec": 36.2,
       "expected_articles": [
         15,
         151
       ],
       "cited_articles": [
-        3,
-        5
+        15,
+        151
       ],
-      "art_recall": 0.0,
+      "art_recall": 1.0,
       "kw_hits": [
-        "investitsiya"
+        "investitsiya",
+        "tijorat sudi",
+        "arbitraj"
       ],
-      "kw_ratio": 0.333,
-      "answer_chars": 1433,
-      "answer": "Toshkent xalqaro moliya markazining qonuniga muvofiq, moliyaviy va investitsiyaviy faoliyat turlari 1-modda (maqsad) hamda 3-modda (moliya markazi, uning maqsadi va vazifalari) asosida belgilangan. Ushbu moddalarda quyidagi moliyaviy/investitsiyaviy faoliyat turlari nazarda tutilgan:\n\n1. **Elektron tijorat** – 3-modda (5/6) qismi bo'yicha, elektron tijoratning rivojlantirilishi va innovatsion moliyaviy faoliyatlar jamlanadi.\n2. **Innovatsion moliyaviy faoliyat turlari** – 3-modda (5/6) qismi bo'yicha, xalqaro miqyosda e'tirof etilgan eng yaxshi amaliyotlarga asoslangan moliyaviy xizmatlar va professional xizmatlardagi innovatsiyalar rag'batlantiriladi.\n3. **Xorijiy moliyaviy xizmat ko'rsatuvchilarning jalb qilinishi** – 3-modda (5/6) qismi bo'yicha, xorijiy moliyaviy xizmat ko'rsatuvchilarni va investitsiyaviy soliq rezidentlarini jalb qilishga ehtimollik berilgan.\n4. **Investitsiyaviy faoliyat** – 3-modda (5/6) qismi bo'yicha, Moliya markazining xalqaro moliya markazi sifatida e'tirof etilishiga erishish va O'zbekiston Respublikasini ilg'or xalqaro moliyaviy yurisdiksiya sifatida targ'ib qilish maqsadida investitsiyalar olib boriladi.\n5. **Moliyaviy xizmatlar va qo'shimcha xizmatlar** – 5-modda (1/8) qismi bo'yicha, moliyaviy xizmatlarni, qo'shimcha xizmatlarni hamda ruxsat etilgan boshqa faoliyat turlarini litsenziyalash tartibida belgilangan.\n\nNizolarni hal etish uchun quyidagi mexanizmlar qo'llaniladi:\n\n1."
+      "kw_ratio": 1.0,
+      "answer_chars": 768,
+      "answer": "**1. Moliyaviy/investitsiyaviy faoliyat turlari:**  \nToshkent xalqaro moliya markazida elektron tijorat, innovatsion moliyaviy faoliyat turlari rivojlantiriladi va diversifikatsiya qilinadi. Shu jumladan, xorijiy moliyaviy xizmat koʻrsatuvchilar hamda investitsiyaviy soliq rezidentlar jalb qilinadi.  \n**Modda:** 3-modda (Toshkent xalqaro moliya markazi toʻgʻrisida).\n\n**2. Nizolarni hal etish mexanizmlari:**  \nNizolarni hal etish uchun xalqaro tijorat sudi yoki arbitraj qo'llaniladi. Bu, Moliya markazining xalqaro moliya markazi sifatida e'tirof topishiga yo'naltirilgan.  \n**Modda:** 3-modda (Toshkent xalqaro moliya markazi toʻgʻrisida).\n\n**Huquqiy asos: Konstitutsiya moddalari**\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 15-modda, 151-modda."
     },
     {
       "id": "J15",
       "title": "Kazus 1: Ma'muriy ushlab turish",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 16614.2,
-      "retrieval_ms": 101.8,
-      "tokens_per_sec": 40.0,
+      "wall_ms": 27377.3,
+      "retrieval_ms": 278.7,
+      "tokens_per_sec": 26.0,
       "expected_articles": [
         27,
         29
       ],
       "cited_articles": [
         27,
-        29,
-        16
+        29
       ],
       "art_recall": 1.0,
       "kw_hits": [
-        "48 soat",
         "27",
         "29",
         "advokat"
       ],
-      "kw_ratio": 1.0,
-      "answer_chars": 1391,
-      "answer": "Fuqaro sud qarorisiz sutkaning muayyan soatlaridan oshiq muddat ushlab turildi va unga advokat chaqirish huquqi tushuntirilmadi. Bu holatda quyidagi konstitutsiyaviy normalar buzilgan:\n\n1. **27-modda, 3-qism** (Hibsga olishga, qamoqqa olishga va qamoqda saqlashga faqat sudning qaroriga koʻra yoʻl qoʻyiladi. Shaxs sudning qarorisiz qirq sakkiz soatdan ortiq muddat ushlab turilishi mumkin emas.)  \n   - **Muddat:** Qirq sakkiz soat (48 soat)  \n   - **Huquqiy oqibat:** Shaxs sud qarorisiz 48 soatdan oshiq muddat ushlab turilgan, bu konstitutsiya tomonidan ta'kidlangan chegara tashqari.  \n   - **Tushuntirish:** Shaxsni ushlash chogʻida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilmadi, bu 27-modda, 3-qismga qarab buzilgan.\n\n2. **29-modda, 2-qism** (Har bir shaxs jinoyat protsessining har qanday bosqichida, shaxs ushlanganida esa uning harakatlanish erkinligi huquqi amalda cheklangan paytdan eʼtiboran oʻz tanloviga koʻra advokat yordamidan foydalanish huquqiga ega.)  \n   - **Muddat:** Ushlab turilgan muddati (masalan, 48 soat)  \n   - **Huquqiy oqibat:** Shaxs ushlanganida uning advokat yordamidan foydalanish huquqi tushuntirilmadi, bu 29-modda, 2-qismga qarab buzilgan.  \n   - **Tushuntirish:** Advokat chaqirish huquqi shaxsning erkinlik va shaxsiy daxlsizlik huquqlari bilan bog'liq bo'lib, uning tushunarli tushunishiga ega bo'lishi kerak.\n\n3."
+      "kw_ratio": 0.75,
+      "answer_chars": 1607,
+      "answer": "**27-modda. Erkinlik va shaxsiy daxlsizlik huquqi buzilgan:**  \nShaxs sud qarorisiz ushlab turilgan, bu Konstitutsiya 27-moddasi bo'yicha erkinlik va shaxsiy daxlsizlik huquqini buzdi. Shaxsni ushlash chog'ida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilmadi, bu 27-modda qoidasiga qarshi keladi.\n\n**29-modda. Malakali yuridik yordam olish huquqi buzilgan:**  \nShaxs advokat yordamidan foydalanish huquqini tushuntirilmagan, bu Konstitutsiya 29-moddasi bo'yicha malakali yuridik yordam olish huquqini buzdi. Shaxs jinoyat protsessining har qanday bosqichida, shu jumladan ushlanganida ham uning tanlovi ehtimoliylikka ega bo'lmagan holda advokat yordamidan foydalanish huquqi mavjud, lekin u tushuntirilmadi.\n\n**29-modda. Ayblanuvchi yoki sudlanuvchi ayblovning mohiyati toʻgʻrisida xabardor qilinish huquqi buzilgan:**  \nShaxs ayblovning mohiyati va asoslari to'g'risida xabardor qilinmagan, bu Konstitutsiya 29-moddasi bo'yicha ayblanuvchi yoki sudlanuvchi ayblovning mohiyati toʻgʻrisida xabardor qilinish huquqini buzdi. Shaxs unga qarshi yoki uning foydasiga guvohlik berayotgan shaxslarning so'roq qilinishini talab etish huquqi mavjud, lekin u bajarilmadi.\n\n**29-modda. Qonunni buzgan holda olingan dalillardan odil sudlovni amalga oshirish chogʻida foydalanishga yoʻl qoʻyilmaydi:**  \nShaxs qonunni buzgan holda olingan dalillardan odil sudlovni amalga oshirish chog'ida foydalanishga yo'l qo'yilmadi, bu Konstitutsiya 29-moddasi bo'yicha qonunni buzgan holda olingan dalillardan odil sudlovni amalga oshirish chog'ida foydalanishga yoʻl qoʻyilmaydi shartini buzdi."
     },
     {
       "id": "J16",
       "title": "Kazus 2: Kompensatsiyasiz buzish",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 17646.2,
-      "retrieval_ms": 156.0,
-      "tokens_per_sec": 39.1,
+      "wall_ms": 32340.9,
+      "retrieval_ms": 328.3,
+      "tokens_per_sec": 25.4,
       "expected_articles": [
         47
       ],
       "cited_articles": [
         47,
         55,
-        120
+        123
       ],
       "art_recall": 1.0,
-      "kw_hits": [
-        "sud",
-        "oldindan",
-        "teng qiymat"
-      ],
-      "kw_ratio": 1.0,
-      "answer_chars": 1395,
-      "answer": "Mahalliy ijro hokimiyati organi vakili oʻz qarori bilan fuqaroning turar joyini kompensatsiyasiz buzish toʻgʻrisida koʻrsatma berdi. Bu holat konstitutsiyaviy kafolatlarga mos kelmaydi, chunki:\n\n1) **47-modda (2-qism)**: Hech kim sudning qarorisiz va qonunga zid tarzda uy-joyidan mahrum etilishi mumkin emas. Uy-joyidan mahrum etilgan mulkdorga uy-joyning qiymati hamda u koʻrgan zararlarning oʻrni qonunda nazarda tutilgan hollarda va tartibda oldindan hamda teng qiymatda qoplanishi taʼminlanadi.  \nBu modda **uy-joyga ega boʻlish huquqini** himoya qiladi, shu maqsadlarda kompensatsiyasiz buzish **konstitutsiya tomonidan qoniqlashgan huquqning buzilishi** sifatida qaraladi.  \n\n2) **55-modda (5-qism)**: Har kim davlat organlarining yoki ular mansabdor shaxslarining qonunga xilof qarorlari, harakatlari yoki harakatsizligi tufayli yetkazilgan zararning oʻrni davlat tomonidan qoplanishi huquqiga ega.  \nBu modda **davlat organlarining qonunga xilof qarorlari** uchun javobgarlikni belgilab beradi, shu sababli mahalliy ijro hokimiyati organi vakili oʻz qarori bilan turar joyni buzish toʻgʻrisida koʻrsatma berish **qonunga xilof harakat** sifatida qaraladi.  \n\n3) **120-modda**: Xalq deputatlari Kengashlarining vakolatlari muddati — besh yil. Ayni bir shaxs surunkasiga ikki muddatdan ortiq ayni bir viloyat, tuman, shahar xalq deputatlari Kengashining raisi etib saylanishi mumkin emas."
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "answer_chars": 1932,
+      "answer": "Mahalliy ijro hokimiyati organi vakili o'z qarori bilan fuqaroning turar joyini kompensatsiyasiz buzish to'g'risida ko'rsatma berdi. Bu holat konstitutsiyaviy kafolatlarga qanchalik mos keladi?\n\n**1. Fuqaroning turar joyi daxlsizligi huquqini buzilgan:**  \nFuqaroning turar joyi daxlsizligi huquqi Konstitutsiya 47-moddasi bo'yicha ta'kidlangan. Bu modda faqat davlat organlarining qonunga xilof qarorlari tufayli yetkazilgan zararlarning o'rni qoplanishi haqida aytilgan, lekin shu huquqning bajarilishiga ehtimoliyat beradi. Agar mahalliy hokimiyat organi vakili o'z qarori bilan turar joy daxlsizligini buzsa, bu Konstitutsiya 47-moddasi bo'yicha huquqni buzilgan.\n\n**2. Huquq va erkinliklarning kafolatlari e'tiborga olingan:**  \nKonstitutsiya 55-moddasida aytilgani shunchaki, har kim davlat organlarining qonunga xilof qarorlari tufayli yetkazilgan zararlarning o'rni qoplanishi huquqiga ega. Bu modda faqat qonunga xilof qarorlarga qarab qo'llaniladi, lekin shu holatda mahalliy hokimiyat organi vakili o'z qarori bilan turar joy daxlsizligini buzsa, bu huquqni buzilgan bo'ladi.\n\n**3. Mahalliy hokimiyat organining vakolatlari cheklangan:**  \nMahalliy ijro etuvchi hokimiyat organlarining vakolatlari Konstitutsiya 123-moddasi bo'yicha belgilangan. Bu modda faqat hududlarni iqtisodiy, ijtimoiy, madaniy va ekologik jihatdan rivojlantirishni ta'minlashga qaratilgan chora-tadbirlarni amalga oshirish huquqini beradi. Turar joy daxlsizligini buzish shu vakolatlarning tashkil etish tartibiga mos emas.\n\n**4. Uy-joylarga qo'llaniladigan qonuniy jarimalar:**  \nUy-joylarga qo'llaniladigan qonuniy jarimalar Oʻzbekiston Respublikasining Maʼmuriy javobgarlik toʻgʻrisidagi kodeksi 45-moddasi bo'yicha belgilangan. Bu modda faqat turar joyga unda istiqomat qiluvchilarning xohish-irodasiga xilof ravishda noqonuniy tarzda kirish, mansabdor boʻlmagan shaxs tomonidan sodir etilgan holatlarga qarab jarima berilishi haqida aytilgan."
     },
     {
       "id": "J17",
       "title": "Kazus 3: Qonun ijodkorligi",
       "status_code": 200,
       "model_used": "qwen3:8b",
-      "wall_ms": 31759.7,
-      "retrieval_ms": 124.5,
-      "tokens_per_sec": 38.6,
+      "wall_ms": 14567.2,
+      "retrieval_ms": 214.2,
+      "tokens_per_sec": 23.6,
       "expected_articles": [
         99
       ],
       "cited_articles": [
-        99,
-        93,
-        26,
-        28
+        99
       ],
       "art_recall": 1.0,
       "kw_hits": [
-        "kelishuv komissiyasi",
-        "uchdan ikki",
-        "14 kun"
+        "kelishuv komissiyasi"
       ],
-      "kw_ratio": 1.0,
-      "answer_chars": 1305,
-      "answer": "Agar Qonunchilik palatasi tomonidan qabul qilingan qonun Senat tomonidan rad etilsa, ya'ni Senat 60-kun ichida qonunni maqullash yoki rad etish uchuni qaror qabul qilmaysa, qonun Oʻzbekiston Respublikasi Prezidentiga yuboriladi. Prezident 60 kundan kechiktirmay qonunni imzolaydi va e'lon qiladi. Agar Prezident qonunni e'tiroz bilan qaytarib beradi, unda qonun Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasiga qaytariladi.\n\nAgar Senat qonunni rad etsa, qonun Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasiga qaytariladi. Agar Qonunchilik palatasi deputatlari umumiy sonining uchdan ikki qismidan iborat ko'pchilik ovozi bilan qonunni yana maqullasa, qonun Oʻzbekiston Respublikasi Oliy Majlisi tomonidan qabul qilingan hisoblanadi hamda Prezidentga yuboriladi. Bu holda qonun 14 kundan kechiktirmay imzolanishi va e'lon qilinishi kerak.\n\nAgar Senat tomonidan rad etilgan qonunni qayta ko'rib chiqishda Qonunchilik palatasi deputatlari va Senat a'zolari orasidan tenglik asosida kelishuv komissiyasi tuzilsa, Palatalar kelishuv komissiyasi takliflarini qabul qilganda qonun odatdagi tartibda ko'rib chiqilishi kerak.\n\nHuquqiy asos: 99-modda (60 kun, 14 kun), 93-modda (Prezidentning e'tirozi), 26-modda (Senat tomonidan maqullash), 28-modda (Prezident tomonidan qaytarilgan qonun)."
+      "kw_ratio": 0.333,
+      "answer_chars": 683,
+      "answer": "1) Senat qonunni rad etilsa (99-modda), u Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi tomonidan qabul qilingan hisoblanadi hamda imzolanishi va eʼlon qilinishi uchun Prezidentga yuboriladi. Agar Senat rad etish qarorini 60 kun ichida qabul qilmasa, qonun Qonunchilik palatasiga qaytariladi.  \n2) Prezident qonunni e’tiroz bilan qaytarsa (99-modda), har ikkala palata (Qonunchilik palatasi va Senat) avvalgi tahririda ma’qullangan qonunni qayta koʻrib chiqish uchun oʻz hokimiyatlarida ishga tushadi. Kelishuv komissiyasini tuzish, takliflarni qabul qilish va qonunni odatdagi tartibda qayta koʻrib chiqish kerak (26-modda).  \nHuquqiy asos: Konstitutsiya moddalari."
     }
   ]
 }

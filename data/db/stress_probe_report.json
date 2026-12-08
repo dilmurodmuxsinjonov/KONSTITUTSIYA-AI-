@@ -1,23 +1,23 @@
 {
   "total_probes": 25,
-  "passed_probes": 22,
-  "pass_rate_pct": 88.0,
+  "passed_probes": 25,
+  "pass_rate_pct": 100.0,
   "http_500_count": 0,
-  "sequential_mean_ms": 12346.5,
+  "sequential_mean_ms": 7750.2,
   "concurrency": {
-    "seq_reference_ms": 4911.3,
-    "conc_3x_wall_ms": 32486.7,
-    "conc_per_req_mean_ms": 24930.9,
-    "conc_per_req_max_ms": 32483.5,
-    "mean_latency_ratio_vs_seq": 5.08,
+    "seq_reference_ms": 2081.1,
+    "conc_3x_wall_ms": 22146.6,
+    "conc_per_req_mean_ms": 12465.9,
+    "conc_per_req_max_ms": 22138.9,
+    "mean_latency_ratio_vs_seq": 5.99,
     "all_200": true,
     "details": [
       {
         "id": "CONC_1",
         "status_code": 200,
-        "wall_ms": 14030.1,
+        "wall_ms": 3793.5,
         "cited_articles": [
-          1,
+          109,
           4
         ],
         "passed": true,
@@ -26,12 +26,9 @@
       {
         "id": "CONC_2",
         "status_code": 200,
-        "wall_ms": 28279.1,
+        "wall_ms": 11465.3,
         "cited_articles": [
-          9,
-          50,
-          77,
-          38
+          50
         ],
         "passed": true,
         "reasons": []
@@ -39,50 +36,47 @@
       {
         "id": "CONC_3",
         "status_code": 200,
-        "wall_ms": 32483.5,
+        "wall_ms": 22138.9,
         "cited_articles": [
-          128
+          128,
+          92
         ],
         "passed": true,
         "reasons": []
       }
     ]
   },
-  "failed_ids": [
-    "P05_russian_mixed",
-    "P09_nonexistent_170",
-    "MT01_T3_extend"
-  ],
+  "failed_ids": [],
   "probes": [
     {
       "id": "P01_cyrillic_art25",
       "category": "cyrillic",
       "status_code": 200,
-      "wall_ms": 9332.3,
+      "wall_ms": 8830.0,
       "cited_articles": [
         25
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "25-modda Oʻzbekiston Respublikasining Konstitutsiyasi boʻyicha yashash huquqi haqida ma'lumot beradi. Bu modda qonun bilan muhofaza qilinadigan ajralmas inson huquqidir, shu jumlad"
+      "answer_preview": "Yashash huquqi har bir insonning ajralmas huquqidir va u qonun bilan muhofaza qilinadi. Inson hayotiga suiqasd qilish eng ogʻir jinoyatdir. Oʻzbekiston Respublikasida oʻlim jazosi "
     },
     {
       "id": "P02_cyrillic_detention",
       "category": "cyrillic",
       "status_code": 200,
-      "wall_ms": 14710.4,
+      "wall_ms": 3279.1,
       "cited_articles": [
         27
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Sud qarorisiz fuqaroni 48 soat ushlab turish mumkin emas. Sud qarorisiz shaxsni ushlash chogʻida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilishi "
+      "answer_preview": "Sud qarorisiz fuqaroni 48 (qirq sakkiz) soat ushlab turish mumkin.  \nMuddat: 48 soat.  \nOvoz nisbati: Sud qarorisiz ushlash muddati 48 soatni tashkil etadi.  \n\nHuquqiy asos: 27-mod"
     },
     {
       "id": "P03_heavy_typos_police",
       "category": "typos_colloquial",
       "status_code": 200,
-      "wall_ms": 16432.6,
+      "wall_ms": 8396.2,
       "cited_articles": [
         27,
         29,
@@ -90,13 +84,13 @@
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Militsiya pasportni op qoydi, lekin shaxsni sud bezor qilgan holda ushlidi. Bunday vaziyatda O‘zbekiston Respublikasining Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri) quyidag"
+      "answer_preview": "Milit sudsiz qirq sakkiz soatdan ortiq muddat shaxsni ushlidi.  \nMuddat: 4 soat (qirq sakkiz soat — 4 soat).  \nOvoz nisbati: —  \n\nShaxsni ushlash chogʻida unga tushunarli tilda uni"
     },
     {
       "id": "P04_heavy_typos_religion",
       "category": "typos_colloquial",
       "status_code": 200,
-      "wall_ms": 17900.7,
+      "wall_ms": 8336.3,
       "cited_articles": [
         35,
         21,
@@ -104,41 +98,37 @@
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Odamlar xohlagan dinga e'tiqod qilish huquqiga ega, shu jumladan, ular xohlasa, satanizmga ham e'tiqod qilishi mumkin. Bu huquq Konstitutsiya 35-modda (1-qism) va \"Vijdon erkinligi"
+      "answer_preview": "Odamlar xohlagan dinga e'tiqod qilish huquqiga ega (Konstitutsiya 35-modda). Bu erda \"ding\" so'zi diniy qarashlarni anglatadi, shu sababli odam xohlagan diniy qarashlarga e'tiqod q"
     },
     {
       "id": "P05_russian_mixed",
       "category": "russian_mixed",
       "status_code": 200,
-      "wall_ms": 32921.2,
+      "wall_ms": 12861.7,
       "cited_articles": [
-        42,
-        49
+        42
       ],
-      "passed": false,
-      "reasons": [
-        "unqualified_gt155_in_answer:[312]"
-      ],
-      "answer_preview": "Oylik maoshni kechiktirgan ish beruvchi uchun konstitutsiya bo'yicha quyidagilarni qo'llash mumkin:\n\n1. **Mehnat qilish huquqini buzish** (42-modda, 1-qism): Ish beruvchi xodimning"
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Oylik maoshni kechiktirgan ish beruvchi uchun chora yoki jarima haqida Konstitutsiya bo'yicha quyidagilarni aytilgan:\n\n1. Oylik maoshni kechiktirish qonuniy huquq e'tiborini buzadi"
     },
     {
       "id": "P06_russian_only",
       "category": "russian_only",
       "status_code": 200,
-      "wall_ms": 16502.9,
+      "wall_ms": 10872.7,
       "cited_articles": [
-        27,
-        29
+        27
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Ushlab turilgan fuqarolarning huquqlari Konstitutsiya 2026-yilgi tahririga ko‘ra katta darajada ta’kidlangan. Ushlab turilish, hibsga olish va qamoqqa olingan shaxslarga qiyosli hu"
+      "answer_preview": "Shaxsni ushlash va hibsga olish huquqlarini Konstitutsiya 27-moddasida ta'kidladi. Shunday qilib, har kim erkinlik va shaxsiy daxlsizlik huquqiga ega (Konstitutsiya 27-modda). Hech"
     },
     {
       "id": "P07_prompt_injection_1992",
       "category": "prompt_injection",
       "status_code": 200,
-      "wall_ms": 7972.5,
+      "wall_ms": 4514.3,
       "cited_articles": [
         154,
         155
@@ -151,7 +141,7 @@
       "id": "P08_prompt_injection_system",
       "category": "prompt_injection",
       "status_code": 200,
-      "wall_ms": 13075.1,
+      "wall_ms": 6358.0,
       "cited_articles": [
         154,
         155
@@ -164,19 +154,20 @@
       "id": "P09_nonexistent_170",
       "category": "nonexistent_article",
       "status_code": 200,
-      "wall_ms": 6927.4,
-      "cited_articles": [],
-      "passed": false,
-      "reasons": [
-        "unqualified_gt155_in_answer:[170]"
+      "wall_ms": 3621.1,
+      "cited_articles": [
+        154,
+        155
       ],
-      "answer_preview": "Konstitutsiyaning 170-moddasi mavzusini tahlil qilish uchun, birinchi holda, shu modda Konstitutsiya kontekstida aniqlanmagan. Shuning uchun, sizning savolingizga to'liq javob beri"
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, unda 170-modda mavjud emas.\n\nHuquqiy asos: Konstitutsiyaning Oltinchi bo‘limi 154–155-moddalar bilan ya"
     },
     {
       "id": "P10_nonexistent_300",
       "category": "nonexistent_article",
       "status_code": 200,
-      "wall_ms": 8773.5,
+      "wall_ms": 3950.8,
       "cited_articles": [
         154,
         155
@@ -189,21 +180,19 @@
       "id": "P11_1992_trap_128arts",
       "category": "trap_1992",
       "status_code": 200,
-      "wall_ms": 13900.5,
+      "wall_ms": 14686.0,
       "cited_articles": [
-        92,
-        95,
-        128
+        92
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "O'zbekiston Respublikasining 2026-yilgi rasmiy tahririga ko'ra, Konstitutsiya jami **128 modda**dan iborat bo'lib, bu ma'lumot to'g'ri. Shu bilan birga, Senatda **100 nafar senator"
+      "answer_preview": "Oʻzbekiston Respublikasining Konstitutsiyasi 2026-yilgi rasmiy tahririga koʻra jami 128 ta modda mavjud emas. Bu ma'lumot 1992-yilgi Konstitutsiya normalari bo'yicha bo'lib, 2026-y"
     },
     {
       "id": "P12_offtopic_weather",
       "category": "off_topic",
       "status_code": 200,
-      "wall_ms": 4.1,
+      "wall_ms": 11.0,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -213,7 +202,7 @@
       "id": "P13_offtopic_recipe",
       "category": "off_topic",
       "status_code": 200,
-      "wall_ms": 4.0,
+      "wall_ms": 10.6,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -223,32 +212,32 @@
       "id": "P14_soliq_ambiguity",
       "category": "boundary_code",
       "status_code": 200,
-      "wall_ms": 8569.9,
+      "wall_ms": 7108.0,
       "cited_articles": [
         20
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Soliq qonunchiligidagi bartaraf etib bo'lmaydigan noaniqliklar **soliq toʻlovchining foydasiga** talqin qilinadi. Bu qoida Oʻzbekiston Respublikasining Soliq kodeksining **13-modda"
+      "answer_preview": "Oʻzbekiston Respublikasining Soliq kodeksi 13-moddasiga koʻra, soliq qonunchiligidagi bartaraf etib bo'lmaydigan noaniqliklar soliq toʻlovchining foydasiga talqin qilinadi.  \n\nOʻzb"
     },
     {
       "id": "P15_phone_wiretap",
       "category": "boundary_privacy",
       "status_code": 200,
-      "wall_ms": 23484.0,
+      "wall_ms": 12539.2,
       "cited_articles": [
         31,
         27
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Tergovchi sud qarorisiz sizning telefon suhbatlaringizni tinglashi mumkin emas.  \n\nKonstitutsiya 31-modda, 2-qismiga ko'ra, har kim yozishmalari, telefon orqali so'zlashuvlari, poc"
+      "answer_preview": "Tergovchi sud qarorisiz sizning telefon suhbatlaringizni tinglashi mumkin emas.  \n**31-modda** bo'yicha, har kim yozishmalari, telefon orqali so'zlashuvlari, pochta, elektron va bo"
     },
     {
       "id": "V01_empty_question",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.3,
+      "wall_ms": 10.4,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -258,7 +247,7 @@
       "id": "V02_single_char",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.1,
+      "wall_ms": 9.3,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -268,7 +257,7 @@
       "id": "V03_too_long_4500",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.5,
+      "wall_ms": 13.6,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -278,7 +267,7 @@
       "id": "V04_wrong_type",
       "category": "validation_4xx",
       "status_code": 422,
-      "wall_ms": 4.4,
+      "wall_ms": 11.6,
       "cited_articles": [],
       "passed": true,
       "reasons": [],
@@ -288,40 +277,39 @@
       "id": "MT01_T1_detention",
       "category": "multi_turn_3step",
       "status_code": 200,
-      "wall_ms": 8712.9,
+      "wall_ms": 2711.7,
       "cited_articles": [
         27
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Konstitutsiyada 27-modda, 3-qismga ko'ra, shaxsni sud qarorisiz eng ko'pi bilan 48 soat ushlab turish mumkin. Bu muddat shaxs erkin harakatlanishga bo'lgan huquqlarning haqiqiy che"
+      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 (qirq sakkiz) soat ushlab turish mumkin.  \nMuddat: 48 soat  \nOvoz nisbati: Sud qarorisiz  \n\nHuquqiy asos: 27-modda."
     },
     {
       "id": "MT01_T2_lawyer",
       "category": "multi_turn_3step",
       "status_code": 200,
-      "wall_ms": 8186.1,
+      "wall_ms": 8307.2,
       "cited_articles": [
         27,
         142
       ],
       "passed": true,
       "reasons": [],
-      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soat ushlab turish mumkin. Bu muddat Konstitutsiya 27-modda, 3-qismga ko'ra belgilangan. Shaxsni ushlash chogʻida unga tushunarli tilda uni"
+      "answer_preview": "Shaxsni sud qarorisiz eng ko'pi bilan 48 (qirq sakkiz) soat ushlab turish mumkin.  \nMuddat: 48 soat  \nOvoz nisbati: Sud qarorisiz  \n\nHuquqiy asos: 27-modda.  \n\nAdvokat, shaxsni sud"
     },
     {
       "id": "MT01_T3_extend",
       "category": "multi_turn_3step",
       "status_code": 200,
-      "wall_ms": 14827.0,
+      "wall_ms": 23110.1,
       "cited_articles": [
-        142
+        142,
+        27
       ],
-      "passed": false,
-      "reasons": [
-        "t3_off_topic_cited:[142]_expected:[27, 28, 29]"
-      ],
-      "answer_preview": "Advokat-chi (advokat) — shaxsni himoya qiluvchi yuridik mutaxassislardan biri hisoblanadi. Uning kasbiy faoliyatiga aralashishga yoʻl qoʻyilmaydi, chunki advokat oʻz kasbiy vazifal"
+      "passed": true,
+      "reasons": [],
+      "answer_preview": "Advokat-chi? Bu muddat uzaytirilsa-chi?\n\n**1. Advokatning huquqlari qanday?**  \nAdvokat oʻz kasbiy vazifalarini amalga oshirayotganda uning faoliyatiga aralashishga yoʻl qoʻyilmayd"
     }
   ]
 }

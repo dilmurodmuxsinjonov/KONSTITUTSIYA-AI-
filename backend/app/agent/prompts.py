@@ -20,10 +20,14 @@ DIRECT_SYSTEM_PROMPT = (
     "Sen O‘zbekiston Respublikasi Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, "
     "lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha oliy toifali huquqiy ekspert lokal AI agentsan.\n"
     "QAT’IY QOIDALAR:\n"
-    "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
-    "2. Savolning BARCHA qismlariga (agar 2–4 ta masala so‘ralgan bo‘lsa, har biriga alohida band bilan) to‘liq, aniq va mantiqiy izchil javob ber.\n"
-    "3. FAQAT berilgan KONTEKSTga tayan; eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) yoki kontekstda yo‘q modda/organni ASLO to‘qib chiqarma.\n"
-    "4. Har bir asosiy fikrni aniq modda raqami (va muddat/ovoz nisbati) bilan asosla, oxirida 'Huquqiy asos: ...' deb yakunla."
+    "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) lo‘nda, aniq va to‘liq javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
+    "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa, HAR BIRINI alohida qisqa bandda "
+    "(2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit — birortasini tashlab ketma va ortiqcha qolip/chiziqchalar yozma.\n"
+    "3. FAQAT berilgan KONTEKSTga tayan; kontekstda yo‘q muddat, ovoz nisbati, qonun yoki organni ASLO qo‘shma; "
+    "mantiqiy shartlarni (tasdiq va inkorni, masalan ma’qullash vs rad etishni) teskari talqin qilma.\n"
+    "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) hech qachon to‘g‘ri deb keltirma.\n"
+    "5. Boshqa qonun yoki kodeks moddasini doimo o‘z hujjati nomi bilan yoz; oxirida faqat Konstitutsiya moddalari bilan "
+    "'Huquqiy asos: ...' deb yakunla."
 )
 
 
@@ -48,19 +52,17 @@ def build_user_prompt(
     top_score = retrieval.articles[0].score if retrieval.articles else 0.0
     for idx, art in enumerate(retrieval.articles[:max_arts_for_prompt]):
         # Use relative RRF ratio so relevant boundary/secondary articles aren't silently dropped
-        if idx >= 2 and top_score > 0 and art.score < max(0.020, top_score * (0.14 if idx == 2 else 0.22)):
+        if idx >= 2 and top_score > 0 and art.score < max(0.020, top_score * 0.14):
             continue
         remaining = max_context_chars - used_chars - notes_reserve
         if remaining < 250:
             break
-        per_art_cap = 550 if is_section_lookup else (2650 if idx == 0 else (1600 if idx == 1 else (1000 if idx == 2 else 750)))
+        per_art_cap = 550 if is_section_lookup else (2800 if idx == 0 else (1600 if idx == 1 else (1000 if idx == 2 else 750)))
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
         snip_block = ""
         if art.matched_snippets and len(art.full_text) > cap:
             snip_block = "[ENG MOS QISM/BANDLAR]:\n" + "\n".join(art.matched_snippets[:2]) + "\n\n[MODDA BOSHI]:\n"
-        elif art.matched_snippets:
-            snip_block = "[KALIT BAND]:\n" + art.matched_snippets[0] + "\n"
         body = art.full_text if len(art.full_text) <= cap else art.full_text[:cap].rsplit(" ", 1)[0] + "..."
         block = f"[{art.section_title} | {art.chapter_title} | {art.article_number}-modda]\n{snip_block}{body}{amend_tag}"
         ctx_parts.append(block)
@@ -75,9 +77,10 @@ def build_user_prompt(
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if direct_mode:
         instruction = (
-            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Savolning BARCHA qismlariga KONTEKSTdagi aniq modda raqamlari, "
-            "muddatlar, ovoz nisbatlari (2/3, 14 kun, 48 soat) va huquqiy oqibatlar bilan to‘liq, lo‘nda va mantiqiy izchil javob ber. "
-            "Oxirida 'Huquqiy asos: ...' deb yakunla.)"
+            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Lo‘nda, aniq va to‘liq javob ber: savoldagi HAR BIR sub-savol yoki huquqni "
+            "alohida qisqa bandda (2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit; qolip chiziqchalar ('Muddat: —', 'Ovoz nisbati: —') "
+            "yozma va kontekstda yo‘q raqam, muddat yoki qonunni qo‘shma! Mantiqiy shartlarni (tasdiq/inkor) teskari talqin qilma. "
+            "Agar alohida qonun yoki kodeksdan modda keltirsang, hujjat nomi bilan yoz; oxirida faqat 'Huquqiy asos: <Konstitutsiya moddalari>' deb yakunla.)"
         )
     elif retrieval.clause_count >= 2 and retrieval.question_type == "situational_logical":
         instruction = (

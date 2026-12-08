@@ -176,6 +176,12 @@ class ConstitutionalRetriever:
         self.facts_matrix = json.loads(facts_path.read_text(encoding="utf-8"))["numerical_and_age_facts"]
         concepts_path = root_dir / "data" / "enriched" / "situational_concepts_uz.json"
         self.concepts_map = json.loads(concepts_path.read_text(encoding="utf-8"))
+        law_graph_path = root_dir / "backend" / "app" / "knowledge" / "law_graph.json"
+        self.law_graph_clusters: list[dict[str, Any]] = (
+            json.loads(law_graph_path.read_text(encoding="utf-8")).get("clusters", [])
+            if law_graph_path.exists()
+            else []
+        )
 
         # Pre-warm ONNX session + cache static idiom phrase vectors so runtime calls stay <150ms
         from app.core.text_uz import _LEGAL_IDIOM_EXPANSIONS
@@ -617,6 +623,8 @@ class ConstitutionalRetriever:
             article_scores[56] = article_scores.get(56, 0.0) + 0.25
         if any(k in low_q for k in ("qayerga murojaat", "rozi bo'lmasam", "sudga shikoyat")):
             article_scores[55] = article_scores.get(55, 0.0) + 0.38
+        if any(k in low_q for k in ("oylik", "maosh", "ish haqi", "zarplata")) and any(k in low_q for k in ("kechiktir", "bermay", "ish beruvchi", "rabotodatel", "jarima", "shtraf")):
+            article_scores[42] = article_scores.get(42, 0.0) + 0.55
         if "kodeks" in low_q and any(k in low_q for k in ("konstitutsiyada yo'q", "bekor qilingan")):
             article_scores[15] = article_scores.get(15, 0.0) + 0.45
             supplementary_notes.insert(
@@ -625,49 +633,23 @@ class ConstitutionalRetriever:
             )
             supplementary_notes = supplementary_notes[:4]
 
-        # Multi-topic & institutional completeness boosts (prevents partial omissions on compound questions)
-        if "birdan-bir manba" in low_q or ("xalq" in low_q and "hokimiyat" in low_q and any(k in low_q for k in ("shakl", "bevosita", "amalga"))):
-            article_scores[7] = article_scores.get(7, 0.0) + 0.45
-            article_scores[9] = article_scores.get(9, 0.0) + 0.25
-            article_scores[10] = article_scores.get(10, 0.0) + 0.25
-            article_scores[120] = article_scores.get(120, 0.0) + 0.15
-            if 121 in article_scores:
-                article_scores[121] *= 0.4
-        if "to'g'ridan-to'g'ri amal" in low_q or ("konstitutsiya" in low_q and "zid" in low_q and not any(k in low_q for k in ("uy-joy", "mahrum"))):
-            article_scores[15] = article_scores.get(15, 0.0) + 0.45
-            article_scores[16] = article_scores.get(16, 0.0) + 0.45
-        if "tiyib turish" in low_q or "manfaatlar muvozanat" in low_q or ("qonun chiqaruvchi" in low_q and "ijro etuvchi" in low_q and "sud" in low_q):
-            article_scores[11] = article_scores.get(11, 0.0) + 0.50
-            article_scores[93] = article_scores.get(93, 0.0) + 0.25
-            article_scores[109] = article_scores.get(109, 0.0) + 0.20
-            article_scores[133] = article_scores.get(133, 0.0) + 0.25
-            if 121 in article_scores:
-                article_scores[121] *= 0.3
-        if any(k in low_q for k in ("ayblan", "aybsizlik", "jinoyat sodir")) and any(k in low_q for k in ("advokat", "himoya", "sudgacha")):
-            article_scores[28] = article_scores.get(28, 0.0) + 0.40
-            article_scores[29] = article_scores.get(29, 0.0) + 0.40
-        if "mulk" in low_q and any(k in low_q for k in ("tadbirkor", "investitsi", "ishbilarmon", "daxlsiz")):
-            article_scores[65] = article_scores.get(65, 0.0) + 0.38
-            article_scores[66] = article_scores.get(66, 0.0) + 0.32
-            article_scores[67] = article_scores.get(67, 0.0) + 0.35
-            article_scores[68] = article_scores.get(68, 0.0) + 0.25
-        social_pairs = (
-            (("mehnat",), 42),
-            (("tibbiy", "sog'liq"), 48),
-            (("atrof-muhit", "ekolog"), 49),
-            (("ta'lim",), 50),
-        )
-        social_matched = [art_n for kws, art_n in social_pairs if any(k in low_q for k in kws)]
-        if len(social_matched) >= 2:
-            for art_n in social_matched:
-                article_scores[art_n] = article_scores.get(art_n, 0.0) + 0.42
-        if "konstitutsiyaviy sud" in low_q and any(k in low_q for k in ("vakolat", "qaror", "yuridik kuch", "qat'iy")):
-            article_scores[133] = article_scores.get(133, 0.0) + 0.55
-            article_scores[132] = article_scores.get(132, 0.0) + 0.28
         if any(k in low_q for k in ("1158", "moliya markaz", "13-iyul")):
-            article_scores[15] = article_scores.get(15, 0.0) + 0.35
-            article_scores[151] = article_scores.get(151, 0.0) + 0.35
-            article_scores[131] = article_scores.get(131, 0.0) + 0.20
+            article_scores[15] = article_scores.get(15, 0.0) + 0.55
+            article_scores[151] = article_scores.get(151, 0.0) + 0.55
+            article_scores[131] = article_scores.get(131, 0.0) + 0.25
+            if not any(k in low_q for k in ("suverenitet", "154-modda")):
+                for noisy_art in (1, 16, 154):
+                    if noisy_art in article_scores:
+                        article_scores[noisy_art] *= 0.20
+            if not any(k in low_q for k in ("prezident", "administratsiya")):
+                if 109 in article_scores:
+                    article_scores[109] *= 0.30
+            moliya_const_note = (
+                "[KONSTITUTSIYAVIY ASOS]: 2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonun "
+                "O‘zbekiston Konstitutsiyasining 15-moddasi (2-qism) va 151-moddasi (3-qism) asosida "
+                "Toshkent xalqaro moliya markazi alohida hududining huquqiy maqomi, maxsus huquqiy rejimi "
+                "va faoliyatini belgilaydi."
+            )
             moliya_filters: list[str] = ["(1-modda."]
             if any(k in low_q for k in ("ustuvor", "tartib", "milliy qonunchilik", "xalqaro majburiyat", "maxsus huquqiy", "rejim")):
                 moliya_filters.extend([
@@ -682,16 +664,15 @@ class ConstitutionalRetriever:
                     "(29-modda. Toshkent xalqaro tijorat sudi (14/",
                 ])
             pinned_moliya: list[str] = []
-            for mf in moliya_filters[:4]:
+            for mf in moliya_filters[:3]:
                 row_m = self.conn.execute(
                     "SELECT source_title, raw_text FROM search_units WHERE unit_type = 'law_clause' AND source_title LIKE ? LIMIT 1",
                     (f"Toshkent xalqaro moliya markazi%{mf}%",),
                 ).fetchone()
                 if row_m:
                     pinned_moliya.append(f"[{row_m[0]}]: {row_m[1]}")
-            if pinned_moliya:
-                other_notes = [n for n in supplementary_notes if n not in pinned_moliya]
-                supplementary_notes = (pinned_moliya + other_notes)[:4]
+            other_notes = [n for n in supplementary_notes if n not in pinned_moliya and n != moliya_const_note]
+            supplementary_notes = ([moliya_const_note] + pinned_moliya + other_notes)[:4]
 
         fact_hits.sort(key=lambda x: x[0], reverse=True)
         supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:4]
@@ -720,6 +701,9 @@ class ConstitutionalRetriever:
             for hits, f_item in fact_hits[:1]:
                 if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):
                     supplementary_notes.append(f"[Aniq Norma] {f_item['fact']}")
+
+        # Bounded 1-hop Law-Graph cross-article expansion right before final ranking
+        self._apply_law_graph_expansion(low_q, article_scores)
 
         ranked_arts = sorted(article_scores.items(), key=lambda x: x[1], reverse=True)[:top_k]
 
@@ -751,3 +735,38 @@ class ConstitutionalRetriever:
             latency_ms=latency_ms,
             clause_count=sub_clause_count,
         )
+
+    def _apply_law_graph_expansion(self, low_q: str, article_scores: dict[int, float]) -> None:
+        """Apply bounded 1-hop graph expansion using declarative cluster definitions in law_graph.json."""
+        top_existing = {art for art, _ in sorted(article_scores.items(), key=lambda x: x[1], reverse=True)[:3]}
+        for cluster in self.law_graph_clusters:
+            excludes = cluster.get("exclude_if", [])
+            if excludes and any(ex in low_q for ex in excludes):
+                continue
+            matched = False
+            if "trigger_groups" in cluster:
+                group_hits = sum(
+                    1 for grp in cluster["trigger_groups"] if any(kw in low_q for kw in grp)
+                )
+                matched = group_hits >= int(cluster.get("min_group_hits", 2))
+            else:
+                triggers = cluster.get("triggers", [])
+                trig_hits = sum(1 for t in triggers if t in low_q)
+                anchors_hit = bool(top_existing & set(cluster.get("anchors", [])))
+                min_hits = int(cluster.get("min_trigger_hits", 1))
+                # Require stronger lexical evidence if none of the anchors scored in top-3 yet
+                req_hits = min_hits if anchors_hit else (min_hits + 1 if len(triggers) >= 2 else min_hits)
+                matched = trig_hits >= req_hits
+            if not matched:
+                continue
+            a_boost = float(cluster.get("anchor_boost", 0.40))
+            c_boost = float(cluster.get("companion_boost", 0.25))
+            for anc in cluster.get("anchors", []):
+                article_scores[anc] = article_scores.get(anc, 0.0) + a_boost
+            for comp in cluster.get("companions", []):
+                if comp not in cluster.get("anchors", []):
+                    article_scores[comp] = article_scores.get(comp, 0.0) + c_boost
+            for art_s, factor in cluster.get("dampen", {}).items():
+                art_i = int(art_s)
+                if art_i in article_scores:
+                    article_scores[art_i] *= float(factor)

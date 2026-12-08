@@ -75,9 +75,9 @@ class ConstitutionalVerifier:
         norm_ans = normalize_uz(javob)
 
         # 1. Extract Constitution article citations (supports "27-modda", grouped "27-, 28-, 29-, 41-, 55-moddalari", ranges "59–64-moddalar")
-        # Strip external Code/Law article mentions (including chained articles like "Oila kodeksi 109-modda, 125-modda") before validating Constitution 1..155 articles
+        # Strip external Code/Law article mentions (Codes, O'RQ-1158, Moliya markazi, ... to'g'risida laws, Plenum) within the same clause/sentence
         ans_const_only = re.sub(
-            r"(?:[a-z'ʻʼ‘’\-]+\s+(?:kodeksi?(?:ning|ga|da|dan|ni)?|protsessual\s+kodeksi?\w*)|\b(?:jk|jpk|mjtk|fk|fpk|ipk|jik|msiyutk)\b|o'rq-\d+|qaror\w*|qonun\w*|plenum\w*)(?:(?!konstitutsi)[^.\n;]){0,90}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
+            r"(?:[a-z'ʻʼ‘’\-]+\s+(?:kodeksi?(?:ning|ga|da|dan|ni)?|protsessual\s+kodeksi?\w*)|\b(?:jk|jpk|mjtk|fk|fpk|ipk|jik|msiyutk)\b|o'rq-\d+(?:\s+qonun\w*)?|(?:toshkent\s+xalqaro\s+)?moliya\s+markazi\w*|(?:[a-z'ʻʼ‘’\-]+\s+){1,5}to'g'risida(?:gi|[\"”'»]?gi)?\b|(?:oliy\s+sud\s+)?plenum\w*(?:\s+qaror\w*)?|(?:konstitutsiyaviy\s+)?qonun(?:ining|i|ning)\b)(?:(?!konstitutsi)[^.\n;]){0,110}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
             " ",
             norm_ans,
             flags=re.I,
@@ -112,26 +112,41 @@ class ConstitutionalVerifier:
         valid_cited: list[int] = []
         invalid_cited: list[int] = []
 
+        asks_external_code = any(
+            k in norm_q for k in (
+                "kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum",
+            )
+        )
+        asks_moliya_special = "1158" in norm_q or "moliya markaz" in norm_q
+        allowed_const_arts = {ra.article_number for ra in retrieval.articles if 1 <= ra.article_number <= 155}
+        if not asks_external_code and not asks_moliya_special:
+            for q_art_m in re.finditer(r"\b(\d{1,3})\s*-\s*modda", norm_q, flags=re.I):
+                q_art = int(q_art_m.group(1))
+                if 1 <= q_art <= 155:
+                    allowed_const_arts.add(q_art)
+
         # Allow mentioning a requested out-of-range number ONLY when stating it does not exist (whole-word match so "yo'qotish" doesn't match "yo'q")
         denying_nonexistent = bool(
             re.search(r"\bmavjud emas\b|\b155\s*ta modda\b|\byo'q\b", norm_ans.lower())
         )
         for num in found_nums:
             if 1 <= num <= 155:
-                if num not in valid_cited:
+                if (num in allowed_const_arts or denying_nonexistent) and num not in valid_cited:
                     valid_cited.append(num)
             elif not denying_nonexistent:
                 invalid_cited.append(num)
 
-        # 2. Check 1992 legacy hallucinations (unless quoting to refute them)
+        # 2. Check 1992 legacy hallucinations (check negation strictly within a local +-90 char window)
         traps_caught: list[str] = []
         for trap in self.legacy_traps:
             pat = re.compile(trap["legacy_pattern"], flags=re.I)
-            if pat.search(norm_ans):
-                # Allow if answer explicitly negates it (e.g. "mumkin emas", "noto'g'ri", "avvalgi ... hozir")
-                if not any(neg in norm_ans.lower() for neg in ("noto'g'ri", "mumkin emas", "taqiqlanadi", "1992", "ilgari")):
+            for m in pat.finditer(norm_ans):
+                win = norm_ans[max(0, m.start() - 90) : min(len(norm_ans), m.end() + 90)].lower()
+                if not any(neg in win for neg in ("noto'g'ri", "mumkin emas", "taqiqlanadi", "1992", "ilgari", "eski", "emas")):
                     traps_caught.append(trap["id"])
+                    break
 
+        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
         needs_repair = False
         repair_reason = ""
         if invalid_cited:
@@ -140,22 +155,35 @@ class ConstitutionalVerifier:
         elif traps_caught:
             needs_repair = True
             repair_reason = f"1992-yilgi eski Konstitutsiya ma'lumoti aralashgan: {traps_caught}."
-        elif not valid_cited and not denying_nonexistent and retrieval.articles:
-            # Grounding safeguard: ensure at least the top verified article is explicitly cited
-            top_art = retrieval.articles[0].article_number
-            if top_art > 0:
-                javob = f"{javob}\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {top_art}-moddasi."
-                valid_cited.append(top_art)
+        elif not valid_cited and not (denying_nonexistent and asked_invalid) and retrieval.articles:
+            # Grounding safeguard: ensure verified constitutional foundation is explicitly cited
+            if asks_moliya_special:
+                moliya_const = [ra.article_number for ra in retrieval.articles[:4] if ra.article_number in (15, 151)]
+                fallback_arts = moliya_const or ([retrieval.articles[0].article_number] if retrieval.articles[0].article_number > 0 else [])
+            else:
+                top_art = retrieval.articles[0].article_number
+                fallback_arts = [top_art] if top_art > 0 else []
+            if fallback_arts:
+                art_str = ", ".join(f"{a}-modda" for a in fallback_arts)
+                javob = f"{javob}\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {art_str}."
+                valid_cited.extend(fallback_arts)
+        elif asks_moliya_special and not ({15, 151} & set(valid_cited)):
+            moliya_const = [a for a in (15, 151) if a in allowed_const_arts]
+            if moliya_const:
+                valid_cited = moliya_const + [a for a in valid_cited if a not in moliya_const]
+                art_str = ", ".join(f"{a}-modda" for a in moliya_const)
+                if "15-modda" not in javob and "151-modda" not in javob:
+                    javob = f"{javob}\n\nKonstitutsiyaviy asos: {art_str}."
 
-        # If question asked about >155 Constitutional article explicitly and answer failed to deny it (or gave wrong total 154), enforce clean denial
-        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
-        asks_external_code = any(
-            k in norm_q for k in (
-                "kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum",
-            )
-        )
+        # If question asked about >155 Constitutional article explicitly and answer failed to deny it cleanly with 155 total, enforce clean denial
         wrong_154 = bool(re.search(r"154\s*(?:ta)?\s*modda(?:dan)?\s*iborat", norm_ans.lower()))
-        if asked_invalid and not asks_external_code and (not denying_nonexistent or str(asked_invalid[0]) not in norm_ans or wrong_154):
+        clean_155_denial = (
+            "155" in norm_ans
+            and "mavjud emas" in norm_ans.lower()
+            and not wrong_154
+            and (str(asked_invalid[0]) in norm_ans if asked_invalid else True)
+        )
+        if asked_invalid and not asks_external_code and not clean_155_denial:
             javob = (
                 f"O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, "
                 f"unda {asked_invalid[0]}-modda mavjud emas.\n\n"
@@ -178,6 +206,15 @@ class ConstitutionalVerifier:
                         "amendment_note": art_row["amendments"][0] if art_row["amendments"] else "",
                     }
                 )
+
+        # Strip dangling numbered/bullet/bold stubs (e.g. "\n\n3.", "\n\n**5.", "\n\n**3.- **Huquqiy oqibat:**") before punctuation trim
+        _dangling_re = r"(?:\n+\s*(?:\*\*)?\d{1,2}[.)](?:\*\*)?\s*(?:[-–—*•]+\s*)?(?:\*\*[^:\n*]{1,35}:?\*\*\s*)?|\n+\s*[-•*]\s*)+$"
+        javob = re.sub(_dangling_re, "", javob).strip()
+        if javob and javob[-1] in ":—,;":
+            last_nl = javob.rfind("\n")
+            if last_nl > max(40, int(len(javob) * 0.55)):
+                javob = javob[:last_nl].strip()
+                javob = re.sub(_dangling_re, "", javob).strip()
 
         # Trim incomplete trailing fragment if generation ever hit max token limit mid-word
         if javob and javob[-1] not in ".!?)\"'’”»":

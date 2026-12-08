@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     embedding_device: str = "cpu"  # Keep 100% of GPU VRAM free for the LLM
     competition_mode: bool = False
     max_context_articles: int = 5
+    enable_dual_router: bool = False  # Gate: 8GB VRAM dual swap measured +97.2% (>10% limit); single-warm qwen3:8b default
 
 
 def detect_gpu_vram_mb() -> int:

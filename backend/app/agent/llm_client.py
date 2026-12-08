@@ -79,7 +79,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        num_predict: int = 620,
+        num_predict: int = 760,
         history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         payload = {
@@ -115,6 +115,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
+        num_predict: int = 760,
         history: list[dict[str, str]] | None = None,
     ) -> AsyncIterator[str]:
         payload = {
@@ -129,7 +130,7 @@ class OllamaClient:
                 "top_k": 20,
                 "repeat_penalty": 1.10,
                 "num_ctx": 6144,
-                "num_predict": 620,
+                "num_predict": num_predict,
             },
         }
         async with self._client.stream("POST", "/api/chat", json=payload) as resp:
