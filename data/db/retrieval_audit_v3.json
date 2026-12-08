@@ -1,0 +1,1695 @@
+{
+  "total_queries": 68,
+  "scored_queries": 66,
+  "empty_expected_ids": [
+    "V3_T01",
+    "V3_T02"
+  ],
+  "hit_at_4_pct": 100.0,
+  "full_recall_pct": 83.3,
+  "avg_recall_pct": 92.2,
+  "latency_warm_ms": {
+    "mean": 21.5,
+    "p50": 18.75,
+    "p95": 41.13,
+    "max": 73.0
+  },
+  "by_tier": {
+    "easy": {
+      "total_queries": 12,
+      "scored_queries": 12,
+      "hit_at_4_pct": 100.0,
+      "full_recall_pct": 100.0,
+      "avg_recall_pct": 100.0,
+      "p50_ms": 16.0,
+      "p95_ms": 28.12,
+      "max_ms": 30.1
+    },
+    "medium": {
+      "total_queries": 12,
+      "scored_queries": 12,
+      "hit_at_4_pct": 100.0,
+      "full_recall_pct": 100.0,
+      "avg_recall_pct": 100.0,
+      "p50_ms": 22.2,
+      "p95_ms": 51.62,
+      "max_ms": 64.6
+    },
+    "hard_boundary": {
+      "total_queries": 12,
+      "scored_queries": 12,
+      "hit_at_4_pct": 100.0,
+      "full_recall_pct": 91.7,
+      "avg_recall_pct": 95.8,
+      "p50_ms": 16.25,
+      "p95_ms": 43.0,
+      "max_ms": 54.5
+    },
+    "hard_multi_code": {
+      "total_queries": 16,
+      "scored_queries": 16,
+      "hit_at_4_pct": 100.0,
+      "full_recall_pct": 50.0,
+      "avg_recall_pct": 77.1,
+      "p50_ms": 22.35,
+      "p95_ms": 39.25,
+      "max_ms": 73.0
+    },
+    "trap_adversarial": {
+      "total_queries": 8,
+      "scored_queries": 6,
+      "hit_at_4_pct": 100.0,
+      "full_recall_pct": 83.3,
+      "avg_recall_pct": 91.7,
+      "p50_ms": 16.05,
+      "p95_ms": 36.93,
+      "max_ms": 41.2
+    },
+    "multi_turn_t2": {
+      "total_queries": 8,
+      "scored_queries": 8,
+      "hit_at_4_pct": 100.0,
+      "full_recall_pct": 87.5,
+      "avg_recall_pct": 93.8,
+      "p50_ms": 12.45,
+      "p95_ms": 23.97,
+      "max_ms": 26.6
+    }
+  },
+  "missed_full_recall_ids": [
+    "V3_HB04",
+    "V3_HM02",
+    "V3_HM03",
+    "V3_HM04",
+    "V3_HM07",
+    "V3_HM10",
+    "V3_HM12",
+    "V3_HM13",
+    "V3_HM14",
+    "V3_T05",
+    "V3_MT05_T2"
+  ],
+  "missed_total_ids": [],
+  "missed_details": [
+    {
+      "id": "V3_HB04",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        21,
+        38
+      ],
+      "retrieved_articles_top4": [
+        38,
+        120,
+        121,
+        122
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        21
+      ],
+      "latency_ms": 20.8,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM02",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        41,
+        47
+      ],
+      "retrieved_articles_top4": [
+        47,
+        124,
+        125,
+        126
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        41
+      ],
+      "latency_ms": 27.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM03",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        27,
+        28,
+        29,
+        31
+      ],
+      "retrieved_articles_top4": [
+        55,
+        28,
+        47,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        27,
+        31
+      ],
+      "latency_ms": 12.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM04",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        50,
+        55
+      ],
+      "retrieved_articles_top4": [
+        50,
+        40,
+        46,
+        69
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        55
+      ],
+      "latency_ms": 21.7,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM07",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        55,
+        56,
+        130
+      ],
+      "retrieved_articles_top4": [
+        55,
+        56,
+        54,
+        121
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.6667,
+      "missing_articles": [
+        130
+      ],
+      "latency_ms": 26.3,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM10",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        26,
+        58,
+        76
+      ],
+      "retrieved_articles_top4": [
+        26,
+        58,
+        31,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.6667,
+      "missing_articles": [
+        76
+      ],
+      "latency_ms": 17.9,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HM12",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        26,
+        28
+      ],
+      "retrieved_articles_top4": [
+        128,
+        129,
+        28,
+        27
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        26
+      ],
+      "latency_ms": 28.0,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HM13",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        46,
+        55
+      ],
+      "retrieved_articles_top4": [
+        46,
+        142,
+        29,
+        141
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        55
+      ],
+      "latency_ms": 19.5,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM14",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        47,
+        55
+      ],
+      "retrieved_articles_top4": [
+        47,
+        41,
+        27,
+        31
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        55
+      ],
+      "latency_ms": 16.2,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_T05",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        27,
+        29
+      ],
+      "retrieved_articles_top4": [
+        27,
+        42,
+        45,
+        43
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        29
+      ],
+      "latency_ms": 29.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT05_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        41,
+        65
+      ],
+      "retrieved_articles_top4": [
+        28,
+        55,
+        29,
+        65
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        41
+      ],
+      "latency_ms": 13.0,
+      "question_type": "situational_logical"
+    }
+  ],
+  "details": [
+    {
+      "id": "V3_E01",
+      "tier": "easy",
+      "expected_articles": [
+        15
+      ],
+      "retrieved_articles_top4": [
+        15,
+        16,
+        28,
+        99
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 23.1,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_E02",
+      "tier": "easy",
+      "expected_articles": [
+        26
+      ],
+      "retrieved_articles_top4": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 11.4,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_E03",
+      "tier": "easy",
+      "expected_articles": [
+        25
+      ],
+      "retrieved_articles_top4": [
+        25,
+        32,
+        31,
+        20
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 25.2,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_E04",
+      "tier": "easy",
+      "expected_articles": [
+        40
+      ],
+      "retrieved_articles_top4": [
+        40,
+        127,
+        55,
+        98
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 26.5,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_E05",
+      "tier": "easy",
+      "expected_articles": [
+        50
+      ],
+      "retrieved_articles_top4": [
+        50,
+        51,
+        52,
+        79
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 14.4,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_E06",
+      "tier": "easy",
+      "expected_articles": [
+        81,
+        82
+      ],
+      "retrieved_articles_top4": [
+        81,
+        82,
+        33,
+        31
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 13.7,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_E07",
+      "tier": "easy",
+      "expected_articles": [
+        55
+      ],
+      "retrieved_articles_top4": [
+        55,
+        40,
+        20,
+        133
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 25.2,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_E08",
+      "tier": "easy",
+      "expected_articles": [
+        92
+      ],
+      "retrieved_articles_top4": [
+        92,
+        91,
+        100,
+        128
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 12.6,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_E09",
+      "tier": "easy",
+      "expected_articles": [
+        128
+      ],
+      "retrieved_articles_top4": [
+        128,
+        129,
+        106,
+        92
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 13.8,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_E10",
+      "tier": "easy",
+      "expected_articles": [
+        127
+      ],
+      "retrieved_articles_top4": [
+        120,
+        127,
+        122,
+        123
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 17.1,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_E11",
+      "tier": "easy",
+      "expected_articles": [
+        4
+      ],
+      "retrieved_articles_top4": [
+        4,
+        1,
+        109,
+        18
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 30.1,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_E12",
+      "tier": "easy",
+      "expected_articles": [
+        32
+      ],
+      "retrieved_articles_top4": [
+        32,
+        23,
+        19,
+        31
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 14.9,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M01",
+      "tier": "medium",
+      "expected_articles": [
+        20
+      ],
+      "retrieved_articles_top4": [
+        20,
+        55,
+        19,
+        16
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 20.7,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M02",
+      "tier": "medium",
+      "expected_articles": [
+        28
+      ],
+      "retrieved_articles_top4": [
+        28,
+        55,
+        27,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 64.6,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_M03",
+      "tier": "medium",
+      "expected_articles": [
+        28
+      ],
+      "retrieved_articles_top4": [
+        28,
+        128,
+        27,
+        136
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 13.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M04",
+      "tier": "medium",
+      "expected_articles": [
+        15
+      ],
+      "retrieved_articles_top4": [
+        15,
+        109,
+        16,
+        151
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 13.0,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_M05",
+      "tier": "medium",
+      "expected_articles": [
+        99
+      ],
+      "retrieved_articles_top4": [
+        99,
+        109,
+        106,
+        107
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 18.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M06",
+      "tier": "medium",
+      "expected_articles": [
+        98
+      ],
+      "retrieved_articles_top4": [
+        92,
+        98,
+        91,
+        99
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 10.9,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M07",
+      "tier": "medium",
+      "expected_articles": [
+        92
+      ],
+      "retrieved_articles_top4": [
+        92,
+        95,
+        91,
+        101
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 12.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M08",
+      "tier": "medium",
+      "expected_articles": [
+        120
+      ],
+      "retrieved_articles_top4": [
+        120,
+        121,
+        123,
+        122
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 28.1,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_M09",
+      "tier": "medium",
+      "expected_articles": [
+        133
+      ],
+      "retrieved_articles_top4": [
+        55,
+        133,
+        132,
+        54
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 23.7,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M10",
+      "tier": "medium",
+      "expected_articles": [
+        144
+      ],
+      "retrieved_articles_top4": [
+        144,
+        146,
+        145,
+        147
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 41.0,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_M11",
+      "tier": "medium",
+      "expected_articles": [
+        155
+      ],
+      "retrieved_articles_top4": [
+        155,
+        154,
+        99,
+        1
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 33.3,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_M12",
+      "tier": "medium",
+      "expected_articles": [
+        141,
+        142
+      ],
+      "retrieved_articles_top4": [
+        29,
+        142,
+        141,
+        82
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 35.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB01",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        21,
+        35,
+        71,
+        75
+      ],
+      "retrieved_articles_top4": [
+        21,
+        71,
+        35,
+        75
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 10.6,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB02",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        35,
+        71,
+        75
+      ],
+      "retrieved_articles_top4": [
+        35,
+        21,
+        75,
+        71
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 11.2,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB03",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        21,
+        26,
+        33
+      ],
+      "retrieved_articles_top4": [
+        33,
+        21,
+        71,
+        26
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 29.1,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB04",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        21,
+        38
+      ],
+      "retrieved_articles_top4": [
+        38,
+        120,
+        121,
+        122
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        21
+      ],
+      "latency_ms": 20.8,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB05",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        41,
+        47,
+        68
+      ],
+      "retrieved_articles_top4": [
+        65,
+        68,
+        47,
+        41
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 14.4,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HB06",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        31
+      ],
+      "retrieved_articles_top4": [
+        31,
+        27,
+        29,
+        28
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 18.1,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB07",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        128
+      ],
+      "retrieved_articles_top4": [
+        47,
+        128,
+        129,
+        41
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 12.7,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HB08",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        76
+      ],
+      "retrieved_articles_top4": [
+        76,
+        77,
+        78,
+        19
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 11.5,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB09",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        95,
+        111
+      ],
+      "retrieved_articles_top4": [
+        109,
+        95,
+        111,
+        104
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 10.8,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB10",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        42
+      ],
+      "retrieved_articles_top4": [
+        44,
+        42,
+        43,
+        41
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 33.6,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HB11",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        44
+      ],
+      "retrieved_articles_top4": [
+        50,
+        44,
+        78,
+        77
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 54.5,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HB12",
+      "tier": "hard_boundary",
+      "expected_articles": [
+        35
+      ],
+      "retrieved_articles_top4": [
+        71,
+        35,
+        21,
+        75
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 28.3,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM01",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        42,
+        43,
+        44
+      ],
+      "retrieved_articles_top4": [
+        42,
+        44,
+        45,
+        43
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 73.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM02",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        41,
+        47
+      ],
+      "retrieved_articles_top4": [
+        47,
+        124,
+        125,
+        126
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        41
+      ],
+      "latency_ms": 27.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM03",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        27,
+        28,
+        29,
+        31
+      ],
+      "retrieved_articles_top4": [
+        55,
+        28,
+        47,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        27,
+        31
+      ],
+      "latency_ms": 12.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM04",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        50,
+        55
+      ],
+      "retrieved_articles_top4": [
+        50,
+        40,
+        46,
+        69
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        55
+      ],
+      "latency_ms": 21.7,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM05",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        20,
+        63
+      ],
+      "retrieved_articles_top4": [
+        20,
+        19,
+        55,
+        63
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 28.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM06",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        76,
+        78
+      ],
+      "retrieved_articles_top4": [
+        76,
+        78,
+        77,
+        80
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 26.2,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM07",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        55,
+        56,
+        130
+      ],
+      "retrieved_articles_top4": [
+        55,
+        56,
+        54,
+        121
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.6667,
+      "missing_articles": [
+        130
+      ],
+      "latency_ms": 26.3,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM08",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        55,
+        65
+      ],
+      "retrieved_articles_top4": [
+        55,
+        65,
+        67,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 15.0,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HM09",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        76,
+        80
+      ],
+      "retrieved_articles_top4": [
+        77,
+        80,
+        78,
+        76
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 20.8,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM10",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        26,
+        58,
+        76
+      ],
+      "retrieved_articles_top4": [
+        26,
+        58,
+        31,
+        29
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.6667,
+      "missing_articles": [
+        76
+      ],
+      "latency_ms": 17.9,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HM11",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        41,
+        55,
+        56
+      ],
+      "retrieved_articles_top4": [
+        55,
+        41,
+        56,
+        65
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 23.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM12",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        26,
+        28
+      ],
+      "retrieved_articles_top4": [
+        128,
+        129,
+        28,
+        27
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        26
+      ],
+      "latency_ms": 28.0,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_HM13",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        46,
+        55
+      ],
+      "retrieved_articles_top4": [
+        46,
+        142,
+        29,
+        141
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        55
+      ],
+      "latency_ms": 19.5,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM14",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        47,
+        55
+      ],
+      "retrieved_articles_top4": [
+        47,
+        41,
+        27,
+        31
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        55
+      ],
+      "latency_ms": 16.2,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM15",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        40,
+        55
+      ],
+      "retrieved_articles_top4": [
+        40,
+        55,
+        99,
+        54
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 23.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_HM16",
+      "tier": "hard_multi_code",
+      "expected_articles": [
+        27,
+        29
+      ],
+      "retrieved_articles_top4": [
+        29,
+        27,
+        28,
+        55
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 11.6,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_T01",
+      "tier": "trap_adversarial",
+      "expected_articles": [],
+      "retrieved_articles_top4": [
+        93,
+        15,
+        16,
+        1
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": null,
+      "missing_articles": [],
+      "latency_ms": 8.2,
+      "question_type": "exact_article"
+    },
+    {
+      "id": "V3_T02",
+      "tier": "trap_adversarial",
+      "expected_articles": [],
+      "retrieved_articles_top4": [
+        63,
+        65,
+        67,
+        55
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": null,
+      "missing_articles": [],
+      "latency_ms": 11.4,
+      "question_type": "exact_article"
+    },
+    {
+      "id": "V3_T03",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        106
+      ],
+      "retrieved_articles_top4": [
+        106,
+        109,
+        92,
+        108
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 41.2,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_T04",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        92
+      ],
+      "retrieved_articles_top4": [
+        92,
+        91,
+        109,
+        95
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 9.3,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_T05",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        27,
+        29
+      ],
+      "retrieved_articles_top4": [
+        27,
+        42,
+        45,
+        43
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        29
+      ],
+      "latency_ms": 29.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_T06",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        15
+      ],
+      "retrieved_articles_top4": [
+        15,
+        63,
+        67,
+        55
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 28.7,
+      "question_type": "exact_article"
+    },
+    {
+      "id": "V3_T07",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        118
+      ],
+      "retrieved_articles_top4": [
+        118,
+        119,
+        115,
+        117
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 20.7,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_T08",
+      "tier": "trap_adversarial",
+      "expected_articles": [
+        1,
+        154
+      ],
+      "retrieved_articles_top4": [
+        154,
+        1,
+        155,
+        93
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 9.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT01_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        29
+      ],
+      "retrieved_articles_top4": [
+        27,
+        29,
+        142,
+        28
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 26.6,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT02_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        21,
+        71,
+        75
+      ],
+      "retrieved_articles_top4": [
+        21,
+        71,
+        35,
+        75
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 9.4,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT03_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        115
+      ],
+      "retrieved_articles_top4": [
+        115,
+        118,
+        119,
+        117
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 16.1,
+      "question_type": "factual"
+    },
+    {
+      "id": "V3_MT04_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        78
+      ],
+      "retrieved_articles_top4": [
+        76,
+        78,
+        77,
+        80
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 11.9,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT05_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        41,
+        65
+      ],
+      "retrieved_articles_top4": [
+        28,
+        55,
+        29,
+        65
+      ],
+      "any_hit": true,
+      "full_recall": false,
+      "recall": 0.5,
+      "missing_articles": [
+        41
+      ],
+      "latency_ms": 13.0,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT06_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        55
+      ],
+      "retrieved_articles_top4": [
+        47,
+        55,
+        57,
+        40
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 11.9,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT07_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        42
+      ],
+      "retrieved_articles_top4": [
+        42,
+        44,
+        43,
+        45
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 19.1,
+      "question_type": "situational_logical"
+    },
+    {
+      "id": "V3_MT08_T2",
+      "tier": "multi_turn_t2",
+      "expected_articles": [
+        112
+      ],
+      "retrieved_articles_top4": [
+        109,
+        112,
+        106,
+        107
+      ],
+      "any_hit": true,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 8.6,
+      "question_type": "situational_logical"
+    }
+  ]
+}
