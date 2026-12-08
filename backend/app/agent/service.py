@@ -7,7 +7,7 @@ import time
 from typing import Any, AsyncIterator
 
 from app.agent.llm_client import OllamaClient
-from app.agent.prompts import SYSTEM_PROMPT, build_user_prompt
+from app.agent.prompts import DIRECT_SYSTEM_PROMPT, SYSTEM_PROMPT, build_user_prompt
 from app.agent.verifier import ConstitutionalVerifier
 from app.config import Settings, detect_hardware_profile
 from app.core.security import AirGapEnforcer, compute_integrity_seal
@@ -111,9 +111,11 @@ class KonstitutsiyaAgentService:
             }
         retrieval_query = self._build_retrieval_query(question, history)
         retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
-        user_prompt = build_user_prompt(question, retrieval)
+        is_direct = "-ft:" not in model
+        sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
+        user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
 
-        llm_res = await self.llm.chat(model, SYSTEM_PROMPT, user_prompt, history=history)
+        llm_res = await self.llm.chat(model, sys_prompt, user_prompt, history=history)
         verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         # Single fast deterministic repair pass if an invalid article or 1992 trap was caught
@@ -123,7 +125,7 @@ class KonstitutsiyaAgentService:
                 f"DIQQAT, TUZATISH TALAB ETILADI: {verification.repair_reason}\n"
                 f"Faqat yuqoridagi KONSTITUTSIYA KONTEKSTIdagi moddalarga tayanib qayta to‘g‘ri javob yoz."
             )
-            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt, history=history)
+            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, history=history)
             verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
@@ -174,7 +176,9 @@ class KonstitutsiyaAgentService:
             return
         retrieval_query = self._build_retrieval_query(question, history)
         retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
-        user_prompt = build_user_prompt(question, retrieval)
+        is_direct = "-ft:" not in model
+        sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
+        user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
 
         yield {
             "event": "context",
@@ -185,7 +189,7 @@ class KonstitutsiyaAgentService:
 
         collected: list[str] = []
         gen_t0 = time.perf_counter()
-        async for tok in self.llm.stream_chat(model, SYSTEM_PROMPT, user_prompt, history=history):
+        async for tok in self.llm.stream_chat(model, sys_prompt, user_prompt, history=history):
             collected.append(tok)
             yield {"event": "token", "token": tok}
         gen_sec = max(0.05, time.perf_counter() - gen_t0)
@@ -197,7 +201,7 @@ class KonstitutsiyaAgentService:
                 f"{user_prompt}\n\nDIQQAT, TUZATISH: {verification.repair_reason}\n"
                 f"Faqat KONTEKSTdagi amaldagi 2026 moddalariga tayanib javob yoz."
             )
-            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt, history=history)
+            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, history=history)
             verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         total_ms = round((time.perf_counter() - t0) * 1000)

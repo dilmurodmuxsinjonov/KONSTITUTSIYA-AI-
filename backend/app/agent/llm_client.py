@@ -28,12 +28,11 @@ class OllamaClient:
         available = await self.list_models()
         if preferred != "auto" and preferred in available:
             return preferred
-        # Priority: fastest & strongest multi-code fine-tuned Qwen3.5-2B first, then 4B, then 8B
-        priority = ["konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b"]
+        # Priority: on GPU high (>=5.5GB VRAM), prefer full-context direct Qwen3-8B for exhaustive accuracy
         if int(hw_profile.get("vram_mb", 0)) >= 5500:
-            priority.extend(["konstitutsiya-uz:8b", "konstitutsiya-uz:4b"])
+            priority = ["qwen3:8b", "konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b", "konstitutsiya-uz:8b"]
         else:
-            priority.extend(["konstitutsiya-uz:4b", "konstitutsiya-uz:8b"])
+            priority = ["konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b", "konstitutsiya-uz:4b", "konstitutsiya-uz:8b"]
         for candidate in priority:
             if candidate in available:
                 return candidate
@@ -80,7 +79,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        num_predict: int = 580,
+        num_predict: int = 620,
         history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         payload = {
@@ -93,7 +92,8 @@ class OllamaClient:
                 "temperature": 0.05,
                 "top_p": 0.85,
                 "top_k": 20,
-                "repeat_penalty": 1.07,
+                "repeat_penalty": 1.10,
+                "num_ctx": 6144,
                 "num_predict": num_predict,
             },
         }
@@ -127,8 +127,9 @@ class OllamaClient:
                 "temperature": 0.05,
                 "top_p": 0.85,
                 "top_k": 20,
-                "repeat_penalty": 1.07,
-                "num_predict": 580,
+                "repeat_penalty": 1.10,
+                "num_ctx": 6144,
+                "num_predict": 620,
             },
         }
         async with self._client.stream("POST", "/api/chat", json=payload) as resp:
