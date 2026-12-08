@@ -317,3 +317,23 @@ def test_extract_required_issues_and_verifier_missing_issue_repair():
     res = v.verify(incomplete_ans, q, _mock_retrieval(85, 86, 88, 89, 90))
     assert res.needs_repair is True
     assert "yoritilmagan" in res.repair_reason
+
+    # Anti-Echo gate: echoing questions without novel legal analysis must trigger repair, while R03-Q02 style (echo + full answer) passes
+    echo_only = (
+        "<javob>1) Qoraqalpog‘iston Respublikasining konstitutsiyaviy-huquqiy maqomi qanday? "
+        "2) Uning hududi va chegaralarini o‘z roziligisiz o‘zgartirish mumkinmi?\n\nHuquqiy asos: 85-, 88-moddalar.</javob>"
+    )
+    res_echo = v.verify(echo_only, q, _mock_retrieval(85, 86, 88, 89, 90))
+    assert res_echo.needs_repair is True
+
+    q2_with_answer = (
+        "<javob>O‘zbekiston Respublikasi Qurolli Kuchlari qanday maqsadlarda tuziladi? "
+        "1) Qurolli Kuchlar davlat suverenitetini va hududiy yaxlitligini, aholining tinch hayoti va xavfsizligini himoya qilish uchun tuziladi (152-modda). "
+        "2) Davlat o'z xavfsizligini ta'minlash uchun yetarli darajada Qurolli Kuchlariga ega (153-modda).\n\nHuquqiy asos: 152-, 153-moddalar.</javob>"
+    )
+    res_q2 = v.verify(
+        q2_with_answer,
+        "O‘zbekiston Respublikasi Qurolli Kuchlari qanday maqsadlarda tuziladi? Davlat o‘z xavfsizligini ta’minlash uchun qanday konstitutsiyaviy majburiyatlarga ega?",
+        _mock_retrieval(152, 153),
+    )
+    assert res_q2.needs_repair is False

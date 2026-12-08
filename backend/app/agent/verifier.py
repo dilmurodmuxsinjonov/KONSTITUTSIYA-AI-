@@ -112,9 +112,10 @@ class ConstitutionalVerifier:
         valid_cited: list[int] = []
         invalid_cited: list[int] = []
 
-        asks_external_code = any(
-            k in norm_q for k in (
-                "kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum",
+        asks_external_code = bool(
+            re.search(
+                r"\b(?:kodeks\w*|qonun(?:i|ida|iga|idan|ining|lar\w*)?|mjtk|jpk|fpk|ipk|jik|msiyutk|plenum)\b",
+                norm_q.lower(),
             )
         )
         asks_moliya_special = "1158" in norm_q or "moliya markaz" in norm_q
@@ -192,32 +193,68 @@ class ConstitutionalVerifier:
         elif not asked_invalid and not retrieval.structural_summary and not asks_moliya_special:
             from app.agent.prompts import extract_required_issues
 
-            req_issues = extract_required_issues(question)
-            if len(req_issues) >= 2:
-                _generic_words = {
-                    "qanday", "qancha", "qaysi", "mumkin", "mumkinmi", "muvofiq", "muvofiqmi",
-                    "qonuniy", "qonuniymi", "huquqiy", "konstitutsiyaviy", "konstitutsiya",
-                    "respublikasi", "ozbekiston", "amaldagi", "tartibda", "baho", "bering",
-                    "baholang", "tushuntir", "aniqla", "yorit", "alohida", "masala", "holat",
-                    "harakat", "modda", "asosida", "nazaridan", "barcha", "uchta", "ikkita",
-                }
-                ans_low = norm_ans.lower()
-                missing_issues: list[str] = []
-                for iss in req_issues:
-                    iss_norm = normalize_uz(iss).lower()
-                    stems = [
-                        w[:5]
-                        for w in re.findall(r"[a-z']{5,}", iss_norm)
-                        if w not in _generic_words and not w.startswith("konstitut")
-                    ]
-                    if stems and not any(st in ans_low for st in stems):
-                        missing_issues.append(iss[:90])
-                if missing_issues:
-                    needs_repair = True
-                    repair_reason = (
-                        f"Savolning quyidagi majburiy qismlari javobda yoritilmagan: {missing_issues}. "
-                        f"Oldingi to'g'ri qismlarni saqlab, aynan shu yetishmayotgan bandlarni ham kontekstdagi moddalar bilan raqamlab to'liq yoz."
-                    )
+            # Anti-Echo Check: strip Huquqiy asos footer on raw javob (preserving newlines) before normalizing
+            raw_no_footer = re.sub(r"(?im)^.*huquqiy\s+asos\s*:.*$", "", javob).strip()
+            body_no_footer = normalize_uz(raw_no_footer)
+            q_toks = re.findall(r"[a-z']{4,}", norm_q.lower())
+            a_toks = re.findall(r"[a-z']{4,}", body_no_footer.lower())
+            q_set = set(q_toks)
+            novel_toks = [t for t in a_toks if t not in q_set]
+            q_4grams = {tuple(q_toks[i : i + 4]) for i in range(max(0, len(q_toks) - 3))}
+            a_4grams = [tuple(a_toks[i : i + 4]) for i in range(max(0, len(a_toks) - 3))]
+            echo_ratio = (sum(1 for g in a_4grams if g in q_4grams) / len(a_4grams)) if a_4grams else 0.0
+
+            is_question_echo = (
+                raw_no_footer.count("?") >= 2
+                or (echo_ratio >= 0.35 and len(novel_toks) < 28)
+            )
+            if is_question_echo:
+                needs_repair = True
+                repair_reason = (
+                    "Javobda savol matni yoki vaziyat faktlari takrorlangan, ammo huquqiy tahlil va xulosa yozilmagan! "
+                    "Savolni ASLO ko'chirma — har bir holatga KONSTITUTSIYA KONTEKSTIdagi moddalar asosida aniq norma va huquqiy baho yoz."
+                )
+            else:
+                req_issues = extract_required_issues(question)
+                if len(req_issues) >= 2:
+                    _generic_words = {
+                        "qanday", "qancha", "qaysi", "mumkin", "mumkinmi", "muvofiq", "muvofiqmi",
+                        "qonuniy", "qonuniymi", "huquqiy", "konstitutsiyaviy", "konstitutsiya",
+                        "respublikasi", "ozbekiston", "amaldagi", "tartibda", "baho", "bering",
+                        "baholang", "tushuntir", "aniqla", "yorit", "alohida", "masala", "holat",
+                        "harakat", "modda", "asosida", "nazaridan", "barcha", "uchta", "ikkita",
+                    }
+                    # Strip sentences that merely echo a question sentence before checking issue coverage
+                    q_sents = [set(re.findall(r"[a-z']{4,}", normalize_uz(s).lower())) for s in req_issues]
+                    non_echo_sents: list[str] = []
+                    for sent in re.split(r"(?<=[.!?])\s+|\n+", raw_no_footer):
+                        s_norm = normalize_uz(sent).lower()
+                        s_words = set(re.findall(r"[a-z']{4,}", s_norm))
+                        if not s_words:
+                            continue
+                        if sent.strip().endswith("?"):
+                            continue
+                        max_ov = max((len(s_words & qw) / max(1, len(s_words)) for qw in q_sents), default=0.0)
+                        if max_ov >= 0.85 and "modda" not in s_norm:
+                            continue
+                        non_echo_sents.append(s_norm)
+                    ans_low = " ".join(non_echo_sents)
+                    missing_issues: list[str] = []
+                    for iss in req_issues:
+                        iss_norm = normalize_uz(iss).lower()
+                        stems = [
+                            w[:5]
+                            for w in re.findall(r"[a-z']{5,}", iss_norm)
+                            if w not in _generic_words and not w.startswith("konstitut")
+                        ]
+                        if stems and not any(st in ans_low for st in stems):
+                            missing_issues.append(iss[:90])
+                    if missing_issues:
+                        needs_repair = True
+                        repair_reason = (
+                            f"Savolning quyidagi majburiy qismlari javobda yoritilmagan: {missing_issues}. "
+                            f"Oldingi to'g'ri qismlarni saqlab, aynan shu yetishmayotgan bandlarni ham kontekstdagi moddalar bilan raqamlab to'liq yoz."
+                        )
         elif not valid_cited and not (denying_nonexistent and asked_invalid) and retrieval.articles:
             # Grounding safeguard: ensure verified constitutional foundation is explicitly cited
             if asks_moliya_special:

@@ -90,7 +90,7 @@ def _build_numeric_helper(question: str) -> str:
 def build_user_prompt(
     question: str,
     retrieval: RetrievalResult,
-    max_context_chars: int = 11200,
+    max_context_chars: int = 8800,
     direct_mode: bool = False,
 ) -> str:
     ctx_parts: list[str] = ["KONSTITUTSIYA KONTEKSTI (2026-yil amaldagi rasmiy tahrir):"]
@@ -105,9 +105,11 @@ def build_user_prompt(
     is_section_lookup = "[SO'RALGAN BO'LIM ANIQ MA'LUMOTI]" in retrieval.structural_summary
     max_arts_for_prompt = 2 if is_section_lookup else min(len(retrieval.articles), 7)
     low_q = (retrieval.query_normalized or question).lower()
-    asks_external = any(
-        k in low_q
-        for k in ("kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum", "1158", "moliya markaz")
+    asks_external = bool(
+        re.search(
+            r"\b(?:kodeks\w*|qonun(?:i|ida|iga|idan|ining|lar\w*)?|mjtk|jpk|fpk|ipk|jik|msiyutk|plenum|1158|moliya markaz\w*)\b",
+            low_q,
+        )
     )
     filtered_notes = []
     for n in retrieval.supplementary_notes:
@@ -127,7 +129,7 @@ def build_user_prompt(
         per_art_cap = (
             550
             if is_section_lookup
-            else (3600 if idx == 0 else (2400 if idx == 1 else (1800 if idx == 2 else (1200 if idx < 5 else 1000))))
+            else (3200 if idx == 0 else (2000 if idx == 1 else (1400 if idx == 2 else (900 if idx < 5 else 700))))
         )
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
@@ -150,13 +152,6 @@ def build_user_prompt(
         ctx_parts.append(num_helper)
 
     req_issues = extract_required_issues(question)
-    if not direct_mode and len(req_issues) >= 2:
-        plan_lines = [f"{i}) {iss}" for i, iss in enumerate(req_issues, start=1)]
-        ctx_parts.append(
-            "MAJBURIY JAVOB REJASI (har bir bandga ALOHIDA raqam bilan javob ber, birortasini tashlab ketma!):\n"
-            + "\n".join(plan_lines)
-        )
-
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if direct_mode:
         instruction = (
@@ -167,12 +162,12 @@ def build_user_prompt(
         )
     elif len(req_issues) >= 2 or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical" or len(q_display) >= 220:
         instruction = (
-            "(Ko‘rsatma: Savol matnini ASLO qayta ko‘chirib yozma! "
-            "Avval <tahlil> ichida MAJBURIY JAVOB REJASI dagi har bir band (1..N) uchun KONSTITUTSIYA KONTEKSTIdan aniq modda, qism/band, muddat va istisnoni bog‘la; RAQAMLI HISOB YORDAMI bo‘lsa shundan foydalan. "
-            "So‘ng <javob> ichida HAR BIR bandga raqamlangan tartibda (1), 2), ...) to‘liq IRAC javob yoz: avval aniq konstitutsiyaviy norma (barcha shart va istisnolari bilan), so‘ng faktga tatbiqi va yakuniy huquqiy xulosa. "
-            "KONSTITUTSIYA KONTEKSTIda yo‘q modda raqamini yoki so‘ralmagan kodeksni ASLO qo‘shma! "
-            "Oxirida faqat amalda qo‘llangan kontekst moddalarini 'Huquqiy asos: ...' ko‘rinishida yoz.)"
-        )
+            "(Ko‘rsatma: SAVOL MATNINI TAKRORLAMA va savol gaplarini ko‘chirib yozma — bu javob hisoblanmaydi! "
+            "Avval <tahlil> ichida savoldagi har bir huquqiy masala ({n_iss} ta qism) uchun KONSTITUTSIYA KONTEKSTIdan aniq modda, qism/band, muddat va istisnoni top; RAQAMLI HISOB YORDAMI bo‘lsa shundan foydalan. "
+            "So‘ng <javob> ichida HAR BIR masalaga raqamlangan bandlarda (1), 2), ...) to‘liq huquqiy tahlil yoz: aniq modda qoidasi -> faktlarga tatbiqi (qonuniy/noqonuniy, yetarli/yetarli emas) -> istisno/oqibat. "
+            "Agar savolda 1992-yilgi eski xato fikr bo‘lsa, uni rad etib amaldagi 2023/2026 normalarini to‘liq keltir. "
+            "KONTEKSTda yo‘q modda raqamini yoki so‘ralmagan kodeksni qo‘shma; oxirida 'Huquqiy asos: ...' bilan yakunla.)"
+        ).replace("{n_iss}", str(max(2, len(req_issues))))
     else:
         instruction = (
             "(Ko‘rsatma: Savol matnini qayta yozma va 'konstitutsiyada belgilangan' kabi umumiy gap bilan cheklanma! "

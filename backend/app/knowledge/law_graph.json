@@ -93,8 +93,8 @@
     {
       "id": "constitutional_court_powers_finality",
       "anchors": [133],
-      "triggers": ["konstitutsiyaviy sud", "vakolat", "qat'iy", "yuridik kuch", "shikoyat qilinishi"],
-      "min_trigger_hits": 2,
+      "triggers": ["konstitutsiyaviy sud"],
+      "min_trigger_hits": 1,
       "anchor_boost": 0.78,
       "companions": [132],
       "companion_boost": 0.18,
@@ -113,11 +113,21 @@
     {
       "id": "public_associations_rights",
       "anchors": [39, 70, 72],
-      "triggers": ["jamoat birlashma", "birlashish huquq", "kasaba uyushma", "nodavlat notijorat"],
+      "triggers": ["jamoat birlashma", "jamoat tashkilot", "birlashish huquq", "kasaba uyushma", "nodavlat notijorat"],
       "min_trigger_hits": 1,
       "anchor_boost": 0.58,
       "companions": [21, 69, 71],
       "companion_boost": 0.25,
+      "exclude_if": []
+    },
+    {
+      "id": "media_freedom_and_information",
+      "anchors": [33, 81, 82],
+      "triggers": ["ommaviy axborot", "senzura", "jurnalist", "internet nashr"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [34],
+      "companion_boost": 0.22,
       "exclude_if": []
     },
     {
