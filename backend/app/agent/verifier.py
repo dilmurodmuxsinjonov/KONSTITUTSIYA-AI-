@@ -193,7 +193,23 @@ class ConstitutionalVerifier:
         elif not asked_invalid and not retrieval.structural_summary and not asks_moliya_special:
             from app.agent.prompts import extract_required_issues
 
-            # Anti-Echo Check: strip Huquqiy asos footer on raw javob (preserving newlines) before normalizing
+            # Polarity & Constitutional Scope Validator (catches inverted legal conclusions)
+            polarity_errors: list[str] = []
+            ans_low_p = norm_ans.lower()
+            for m_imm in re.finditer(r"\b(?:butunlay\s+ozod|har\s+qanday\s+javobgarlikdan\s+ozod)\b", ans_low_p):
+                win_p = ans_low_p[max(0, m_imm.start() - 30) : min(len(ans_low_p), m_imm.end() + 45)]
+                if not any(neg in win_p for neg in ("emas", "anglatmaydi", "yo'q", "ozod etmaydi")):
+                    polarity_errors.append("Daxlsizlik mutlaq javobgarlikdan ozodlikni ANGLATMAYDI (protsessual kafolat).")
+                    break
+            for m_cap in re.finditer(r"\b(?:poytaxt\w*|konstitutsiya\w*)\b.{0,45}\boddiy\s+qonun\b", ans_low_p):
+                win_c = ans_low_p[max(0, m_cap.start() - 20) : min(len(ans_low_p), m_cap.end() + 45)]
+                if not any(neg in win_c for neg in ("mumkin emas", "emas", "taqiqlan", "yetarli emas", "bo'lmaydi")):
+                    polarity_errors.append("Konstitutsiya yoki poytaxtni oddiy qonun bilan o'zgartirib BO'LMAYDI (154-modda: 2/3 konstitutsiyaviy qonun yoki referendum).")
+                    break
+
+            if polarity_errors:
+                needs_repair = True
+                repair_reason = "Mantiqiy inkor/tasdiq xatosi aniqlandi: " + " ".join(polarity_errors)
             raw_no_footer = re.sub(r"(?im)^.*huquqiy\s+asos\s*:.*$", "", javob).strip()
             body_no_footer = normalize_uz(raw_no_footer)
             q_toks = re.findall(r"[a-z']{4,}", norm_q.lower())
@@ -208,13 +224,13 @@ class ConstitutionalVerifier:
                 raw_no_footer.count("?") >= 2
                 or (echo_ratio >= 0.35 and len(novel_toks) < 28)
             )
-            if is_question_echo:
+            if not needs_repair and is_question_echo:
                 needs_repair = True
                 repair_reason = (
                     "Javobda savol matni yoki vaziyat faktlari takrorlangan, ammo huquqiy tahlil va xulosa yozilmagan! "
                     "Savolni ASLO ko'chirma — har bir holatga KONSTITUTSIYA KONTEKSTIdagi moddalar asosida aniq norma va huquqiy baho yoz."
                 )
-            else:
+            elif not needs_repair:
                 req_issues = extract_required_issues(question)
                 if len(req_issues) >= 2:
                     _generic_words = {

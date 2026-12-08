@@ -361,3 +361,16 @@ def test_v3_micro_orchestrator_decomposition_and_routing():
     short_q = "Konstitutsiyaning 27-moddasi nima haqida?"
     r_short = _mock_retrieval(27)
     assert should_orchestrate(short_q, r_short) is False
+
+
+def test_verifier_polarity_and_scope_validator():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    bad_imm = "<javob>Deputatning daxlsizligi har qanday huquqiy javobgarlikdan butunlay ozod etilishini anglatadi. 104-modda.</javob>"
+    res1 = v.verify(bad_imm, "Deputat daxlsizligi nimani anglatadi?", _mock_retrieval(104))
+    assert res1.needs_repair is True
+    assert "ANGLATMAYDI" in res1.repair_reason
+
+    bad_cap = "<javob>Poytaxtni ko'chirish oddiy qonun bilan o'zgartirilishi mumkin. 6-modda, 154-modda.</javob>"
+    res2 = v.verify(bad_cap, "Poytaxtni ko'chirish tartibi qanday?", _mock_retrieval(6, 154))
+    assert res2.needs_repair is True
+    assert "BO'LMAYDI" in res2.repair_reason
