@@ -53,3 +53,39 @@ def test_retriever_recall_on_40_etalon_questions():
     jk_q = "16 yoshli qizni bilan 19 yoshli bola birga jinsiy aloqa qilishi mumkinmi ikkalasi ham rozi bo'lsa"
     jk_res = retriever.retrieve(jk_q, top_k=4)
     assert any("128" in n and "jinoyat kodeksi" in n.lower() for n in jk_res.supplementary_notes), jk_res.supplementary_notes
+
+
+def test_law_graph_clusters_and_orq1158_retrieval():
+    retriever = ConstitutionalRetriever(ROOT, device="cpu")
+    cluster_cases = [
+        ("O'zbekistonda davlat hokimiyatining birdan-bir manbai kim va u qanday shakllarda amalga oshiradi?", {7, 10}),
+        ("Konstitutsiya to'g'ridan-to'g'ri amal qilishi va zid qonunlarning huquqiy oqibati nima?", {15, 16}),
+        ("Qonun chiqaruvchi, ijro etuvchi va sud hokimiyatlarining o'zaro tiyib turish tizimi qanday?", {11}),
+        ("Konstitutsiyaning qaysi normalarini qayta ko'rib chiqish va o'zgartirish mumkin emas?", {1, 154, 155}),
+        ("Jinoyat sodir etganlikda ayblanayotgan shaxsning aybsizlik prezumpsiyasi va advokat huquqi", {28, 29}),
+        ("Davlat xususiy mulk daxlsizligi, investitsiya va tadbirkorlik erkinligini qanday kafolatlaydi?", {65, 66, 67}),
+        ("Fuqarolarning mehnat, tibbiy yordam, atrof-muhit va ta'lim huquqlari qanday mustahkamlangan?", {42, 48, 49, 50}),
+        ("Viloyat va tuman hokimlarining Kengashlar bilan munosabatlari va hisobdorligi qanday?", {120, 121, 123}),
+    ]
+    for q, req_set in cluster_cases:
+        arts = {a.article_number for a in retriever.retrieve(q, top_k=5).articles}
+        assert req_set.issubset(arts), f"Missing {req_set - arts} for query: {q!r}; got={arts}"
+
+    res_veto = retriever.retrieve(
+        "Oliy Majlis qabul qilgan qonun Prezident tomonidan qaytarilsa 2/3 ovoz bilan qayta ko'rib chiqiladimi?",
+        top_k=5,
+    )
+    assert res_veto.articles[0].article_number == 99
+
+    res_court = retriever.retrieve(
+        "Konstitutsiyaviy sudning asosiy vakolatlari va qarorlarining qat'iy yuridik kuchi qanday?",
+        top_k=5,
+    )
+    assert res_court.articles[0].article_number == 133
+
+    res_moliya = retriever.retrieve(
+        "O'RQ-1158 Toshkent xalqaro moliya markazi maxsus huquqiy rejimi va nizolarni hal etish mexanizmlari",
+        top_k=5,
+    )
+    assert {15, 151}.issubset({a.article_number for a in res_moliya.articles})
+    assert any("moliya markazi" in n.lower() for n in res_moliya.supplementary_notes)

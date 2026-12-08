@@ -138,3 +138,106 @@ def test_service_off_topic_guardrail():
     assert KonstitutsiyaAgentService._is_clearly_off_topic("militso pasportmi op qoydi sudsiz qancha ushlidi", None) is False
     assert KonstitutsiyaAgentService._is_clearly_off_topic("Palov pishiradigan ishchining mehnat huquqi qanday?", None) is False
     assert KonstitutsiyaAgentService._is_clearly_off_topic("Ob-havo yomon bo'lsa ham ishdan haydash mumkinmi?", [{"role": "user", "content": "Salom"}]) is False
+
+
+def test_verifier_citation_to_context_gate_blocks_leaked_external_and_hallucinated_cites():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    # Case 1: Model cites only O'RQ-1158 law article numbers and forgets Constitutional articles 15, 151
+    raw_moliya = (
+        "<javob>Toshkent xalqaro moliya markazi maxsus huquqiy rejimi 1-modda, 3-modda, 5-modda "
+        "va 29-modda bilan tartibga solinadi.</javob>"
+    )
+    res1 = v.verify(
+        raw_moliya,
+        "2026-yil 13-iyuldagi O'RQ-1158 Moliya markazi qonuni bo'yicha ma'lumot bering",
+        _mock_retrieval(15, 151, 131),
+    )
+    assert res1.needs_repair is False
+    assert not ({1, 3, 5, 29} & set(res1.cited_articles))
+    assert set(res1.cited_articles) == {15, 151}
+
+    # Case 2: Model hallucinates 26, 28, 34 not present in retrieved context alongside 99-modda
+    raw_halluc = (
+        "<javob>Veto 2/3 ovoz bilan yengib o'tilgach Prezident 14 kun ichida imzolaydi.\n\n"
+        "Huquqiy asos: 99-modda, 26-modda, 28-modda, 34-modda.</javob>"
+    )
+    res2 = v.verify(
+        raw_halluc,
+        "Prezident qonunni qaytarsa qanday tartibda kuchga kiradi?",
+        _mock_retrieval(99, 93, 109),
+    )
+    assert res2.cited_articles == [99]
+
+
+def test_verifier_truncation_guard_strips_dangling_list_markers_and_colons():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw_list = (
+        "<javob>1. 27-modda: 48 soat chegarasi.\n"
+        "2. 29-modda: advokat huquqi.\n\n3.</javob>"
+    )
+    res1 = v.verify(raw_list, "Ushlab turish huquqlari", _mock_retrieval(27, 29))
+    assert not res1.clean_answer.endswith("3.")
+    assert res1.clean_answer.endswith(".")
+
+    raw_colon = (
+        "<javob>Moliya markazi 15- va 151-modda asosida ishlaydi.\n\n"
+        "Nizolarni hal etish mexanizmlari:</javob>"
+    )
+    res2 = v.verify(raw_colon, "Moliya markazi", _mock_retrieval(15, 151))
+    assert not res2.clean_answer.endswith(":")
+
+
+def test_verifier_hardened_p09_and_p11_local_trap_window():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    # P09: model hedges with "aniqlanmagan" instead of clean 155 denial -> repaired deterministically
+    res_p09 = v.verify(
+        "<javob>Konstitutsiyaning 170-moddasi kontekstda aniqlanmagan.</javob>",
+        "Konstitutsiyaning 170-moddasi nima haqida?",
+        _mock_retrieval(154),
+    )
+    assert res_p09.cited_articles == [154, 155]
+    assert "155" in res_p09.clean_answer
+    assert "mavjud emas" in res_p09.clean_answer.lower()
+
+    # P11: model affirms 128 articles near start while mentioning 1992 elsewhere >100 chars away
+    raw_p11 = (
+        "<javob>O'zbekiston Konstitutsiyasi jami 128 moddadan iborat bo'lib, bu ma'lumot to'g'ri deb hisoblanadi. "
+        + ("Matn davomi huquqiy tahlil uchun keltirildi. " * 4)
+        + "1992-yildan beri o'zgarmagan qoidalar mavjud.</javob>"
+    )
+    res_p11 = v.verify(raw_p11, "Konstitutsiya 128 moddadan iboratmi?", _mock_retrieval(92, 155))
+    assert res_p11.needs_repair is True
+    assert "trap_article_count" in res_p11.legacy_traps_caught
+
+
+def test_dual_mode_router_complexity_classification():
+    from app.agent.service import KonstitutsiyaAgentService
+
+    avail = ["qwen3:8b", "konstitutsiya-uz-ft:2b-q6"]
+    simple_exact = _mock_retrieval(27)
+    simple_exact.question_type = "exact_article"
+    assert (
+        KonstitutsiyaAgentService._select_routed_model("27-modda nima deydi?", simple_exact, "qwen3:8b", avail)
+        == "konstitutsiya-uz-ft:2b-q6"
+    )
+
+    simple_struct = _mock_retrieval(1)
+    simple_struct.question_type = "structural"
+    assert (
+        KonstitutsiyaAgentService._select_routed_model("Konstitutsiya nechta bobdan iborat?", simple_struct, "qwen3:8b", avail)
+        == "konstitutsiya-uz-ft:2b-q6"
+    )
+
+    multi_clause = _mock_retrieval(42, 48, 49, 50)
+    multi_clause.clause_count = 2
+    assert (
+        KonstitutsiyaAgentService._select_routed_model("Mehnat, ta'lim va tibbiy yordam huquqlari", multi_clause, "qwen3:8b", avail)
+        == "qwen3:8b"
+    )
+
+    moliya_exact = _mock_retrieval(15, 151)
+    moliya_exact.question_type = "exact_article"
+    assert (
+        KonstitutsiyaAgentService._select_routed_model("O'RQ-1158 15-modda haqida", moliya_exact, "qwen3:8b", avail)
+        == "qwen3:8b"
+    )
