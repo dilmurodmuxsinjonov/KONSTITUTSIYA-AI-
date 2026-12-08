@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     preferred_model: str = "auto"  # 'auto' | 'konstitutsiya-uz-ft:2b-q6' | 'konstitutsiya-uz-ft:2b' | 'konstitutsiya-uz-ft:4b' | 'konstitutsiya-uz:8b' | 'konstitutsiya-uz:4b'
     embedding_device: str = "cpu"  # Keep 100% of GPU VRAM free for the LLM
     competition_mode: bool = False
-    max_context_articles: int = 4
+    max_context_articles: int = 5
 
 
 def detect_gpu_vram_mb() -> int:

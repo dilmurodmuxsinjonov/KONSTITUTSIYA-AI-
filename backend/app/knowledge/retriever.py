@@ -605,10 +605,78 @@ class ConstitutionalRetriever:
                 0,
                 "[HUQUQIY IYERARXIYA]: O'zbekiston Konstitutsiyasi 1–155-moddalardan iborat oliy yuridik hujjatdir (15-modda). Soliq, Jinoyat, Fuqarolik, Mehnat kabi tarmoq kodekslarining 155 dan katta moddalari alohida amaldagi qonunlar bo'lib, ular Konstitutsiyada yo'qligi sababli bekor qilingan hisoblanmaydi.",
             )
-            supplementary_notes = supplementary_notes[:3]
+            supplementary_notes = supplementary_notes[:4]
+
+        # Multi-topic & institutional completeness boosts (prevents partial omissions on compound questions)
+        if "birdan-bir manba" in low_q or ("xalq" in low_q and "hokimiyat" in low_q and any(k in low_q for k in ("shakl", "bevosita", "amalga"))):
+            article_scores[7] = article_scores.get(7, 0.0) + 0.45
+            article_scores[9] = article_scores.get(9, 0.0) + 0.25
+            article_scores[10] = article_scores.get(10, 0.0) + 0.25
+            article_scores[120] = article_scores.get(120, 0.0) + 0.15
+            if 121 in article_scores:
+                article_scores[121] *= 0.4
+        if "to'g'ridan-to'g'ri amal" in low_q or ("konstitutsiya" in low_q and "zid" in low_q and not any(k in low_q for k in ("uy-joy", "mahrum"))):
+            article_scores[15] = article_scores.get(15, 0.0) + 0.45
+            article_scores[16] = article_scores.get(16, 0.0) + 0.45
+        if "tiyib turish" in low_q or "manfaatlar muvozanat" in low_q or ("qonun chiqaruvchi" in low_q and "ijro etuvchi" in low_q and "sud" in low_q):
+            article_scores[11] = article_scores.get(11, 0.0) + 0.50
+            article_scores[93] = article_scores.get(93, 0.0) + 0.25
+            article_scores[109] = article_scores.get(109, 0.0) + 0.20
+            article_scores[133] = article_scores.get(133, 0.0) + 0.25
+            if 121 in article_scores:
+                article_scores[121] *= 0.3
+        if any(k in low_q for k in ("ayblan", "aybsizlik", "jinoyat sodir")) and any(k in low_q for k in ("advokat", "himoya", "sudgacha")):
+            article_scores[28] = article_scores.get(28, 0.0) + 0.40
+            article_scores[29] = article_scores.get(29, 0.0) + 0.40
+        if "mulk" in low_q and any(k in low_q for k in ("tadbirkor", "investitsi", "ishbilarmon", "daxlsiz")):
+            article_scores[65] = article_scores.get(65, 0.0) + 0.38
+            article_scores[66] = article_scores.get(66, 0.0) + 0.32
+            article_scores[67] = article_scores.get(67, 0.0) + 0.35
+            article_scores[68] = article_scores.get(68, 0.0) + 0.25
+        social_pairs = (
+            (("mehnat",), 42),
+            (("tibbiy", "sog'liq"), 48),
+            (("atrof-muhit", "ekolog"), 49),
+            (("ta'lim",), 50),
+        )
+        social_matched = [art_n for kws, art_n in social_pairs if any(k in low_q for k in kws)]
+        if len(social_matched) >= 2:
+            for art_n in social_matched:
+                article_scores[art_n] = article_scores.get(art_n, 0.0) + 0.42
+        if "konstitutsiyaviy sud" in low_q and any(k in low_q for k in ("vakolat", "qaror", "yuridik kuch", "qat'iy")):
+            article_scores[133] = article_scores.get(133, 0.0) + 0.55
+            article_scores[132] = article_scores.get(132, 0.0) + 0.28
+        if any(k in low_q for k in ("1158", "moliya markaz", "13-iyul")):
+            article_scores[15] = article_scores.get(15, 0.0) + 0.35
+            article_scores[151] = article_scores.get(151, 0.0) + 0.35
+            article_scores[131] = article_scores.get(131, 0.0) + 0.20
+            moliya_filters: list[str] = ["(1-modda."]
+            if any(k in low_q for k in ("ustuvor", "tartib", "milliy qonunchilik", "xalqaro majburiyat", "maxsus huquqiy", "rejim")):
+                moliya_filters.extend([
+                    "(8-modda. Moliya markazida qoʻllaniladigan huquq (1/",
+                    "(8-modda. Moliya markazida qoʻllaniladigan huquq (2/",
+                ])
+            if any(k in low_q for k in ("faoliyat", "moliyaviy", "investitsiy", "nizo", "sud", "arbitraj")):
+                moliya_filters.extend([
+                    "(3-modda. Moliya markazi, uning maqsadi va vazifalari (5/",
+                    "(5-modda. Moliya markazining ishtirokchilari",
+                    "(29-modda. Toshkent xalqaro tijorat sudi (13/",
+                    "(29-modda. Toshkent xalqaro tijorat sudi (14/",
+                ])
+            pinned_moliya: list[str] = []
+            for mf in moliya_filters[:4]:
+                row_m = self.conn.execute(
+                    "SELECT source_title, raw_text FROM search_units WHERE unit_type = 'law_clause' AND source_title LIKE ? LIMIT 1",
+                    (f"Toshkent xalqaro moliya markazi%{mf}%",),
+                ).fetchone()
+                if row_m:
+                    pinned_moliya.append(f"[{row_m[0]}]: {row_m[1]}")
+            if pinned_moliya:
+                other_notes = [n for n in supplementary_notes if n not in pinned_moliya]
+                supplementary_notes = (pinned_moliya + other_notes)[:4]
 
         fact_hits.sort(key=lambda x: x[0], reverse=True)
-        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:3]
+        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:4]
         if not has_comparative_note:
             for hits, f_item in fact_hits[:1]:
                 if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):
