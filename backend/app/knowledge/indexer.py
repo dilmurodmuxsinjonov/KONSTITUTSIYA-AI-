@@ -241,6 +241,30 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
             if book_added >= 220:
                 break
 
+    # Pool C: Index 10,000+ verified official Q&A bank (dense semantic assist without crowding FTS5 Pools A/B)
+    qa_bank_count = 0
+    qa_bank_path = root_dir / "data" / "enriched" / "qa_bank_10k.jsonl"
+    if qa_bank_path.exists():
+        with qa_bank_path.open("r", encoding="utf-8") as qfh:
+            for line in qfh:
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                c_arts = row.get("constitution_articles") or []
+                primary_art = int(c_arts[0]) if c_arts and 1 <= int(c_arts[0]) <= 155 else 0
+                q_txt = row["question"].strip()
+                a_txt = row["answer"].strip()
+                units.append({
+                    "unit_type": "qa_bank",
+                    "article_number": primary_art,
+                    "source_title": row.get("source_title", "Huquqiy Savol-Javob Banki"),
+                    "display_header": f"[Savol-Javob | {row.get('source_article', '')}]",
+                    "raw_text": f"Savol: {q_txt}\nAniq javob: {a_txt}",
+                    "contextual_text": f"{q_txt} | {a_txt[:320]}",
+                })
+                qa_bank_count += 1
+
     # 3. Batch encode all contextual texts with BGE-M3
     texts_to_embed = [normalize_uz(u["contextual_text"]) for u in units]
     embeddings = embedder.encode(
@@ -265,11 +289,12 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
             ),
         )
         unit_id = cur.lastrowid
-        conn.execute(
-            """INSERT INTO search_units_fts (unit_id, article_number, normalized_text, stemmed_text)
-               VALUES (?, ?, ?, ?)""",
-            (unit_id, u["article_number"], norm_txt, stem_txt),
-        )
+        if u["unit_type"] != "qa_bank":
+            conn.execute(
+                """INSERT INTO search_units_fts (unit_id, article_number, normalized_text, stemmed_text)
+                   VALUES (?, ?, ?, ?)""",
+                (unit_id, u["article_number"], norm_txt, stem_txt),
+            )
 
     # 4. Save manifest & SHA-256
     manifest_meta = {
@@ -277,6 +302,7 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
         "edition_effective_date": const_data["edition_effective_date"],
         "embedding_dim": str(embeddings_f32.shape[1]),
         "total_search_units": str(len(units)),
+        "qa_bank_count": str(qa_bank_count),
     }
     for k, v in manifest_meta.items():
         conn.execute("INSERT OR REPLACE INTO kb_manifest VALUES (?, ?)", (k, v))
