@@ -113,11 +113,24 @@ def discover_hybrid_lora_targets(model: torch.nn.Module) -> list[str]:
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data-prefix", default="sft_v2")
+    parser.add_argument("--base-model", default=str(BASE_MODEL_DIR))
+    parser.add_argument("--out-dir", default=str(LORA_OUT_DIR))
+    parser.add_argument("--max-steps", type=int, default=150)
+    parser.add_argument("--eval-steps", type=int, default=35)
+    parser.add_argument("--grad-accum", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=1.6e-4)
+    args = parser.parse_args()
+
+    out_dir = pathlib.Path(args.out_dir)
     assert torch.cuda.is_available(), "CUDA GPU is required for QLoRA training."
-    LORA_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     print(f"GPU: {torch.cuda.get_device_name(0)} | Free VRAM: {torch.cuda.mem_get_info()[0] / 1e9:.2f} GB")
 
-    tokenizer = AutoTokenizer.from_pretrained(str(BASE_MODEL_DIR), local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(str(args.base_model), local_files_only=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right"
@@ -125,12 +138,12 @@ def main() -> None:
     ds = load_dataset(
         "json",
         data_files={
-            "train": str(DATA_DIR / "sft_v2_train.jsonl"),
-            "val": str(DATA_DIR / "sft_v2_val.jsonl"),
-            "ood": str(DATA_DIR / "sft_v2_ood_test.jsonl"),
+            "train": str(DATA_DIR / f"{args.data_prefix}_train.jsonl"),
+            "val": str(DATA_DIR / f"{args.data_prefix}_val.jsonl"),
+            "ood": str(DATA_DIR / f"{args.data_prefix}_ood_test.jsonl"),
         },
     )
-    print(f"Loaded SFT v2 splits -> train={len(ds['train'])}, val={len(ds['val'])}, ood={len(ds['ood'])}")
+    print(f"Loaded {args.data_prefix} splits -> train={len(ds['train'])}, val={len(ds['val'])}, ood={len(ds['ood'])}")
 
     bnb_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -139,7 +152,7 @@ def main() -> None:
         bnb_4bit_use_double_quant=True,
     )
     model = Qwen3_5ForConditionalGeneration.from_pretrained(
-        str(BASE_MODEL_DIR),
+        str(args.base_model),
         quantization_config=bnb_config,
         device_map={"": 0},
         use_kernels=False,
@@ -170,22 +183,22 @@ def main() -> None:
     ood_eval = ds["ood"].select(range(min(60, len(ds["ood"]))))
 
     training_args = SFTConfig(
-        output_dir=str(LORA_OUT_DIR),
+        output_dir=str(out_dir),
         num_train_epochs=2,
-        max_steps=150,
+        max_steps=args.max_steps,
         per_device_train_batch_size=1,
         per_device_eval_batch_size=1,
-        gradient_accumulation_steps=8,
-        learning_rate=1.6e-4,
+        gradient_accumulation_steps=args.grad_accum,
+        learning_rate=args.lr,
         lr_scheduler_type="cosine",
-        warmup_steps=14,
+        warmup_steps=max(10, args.max_steps // 10),
         weight_decay=0.03,
         max_grad_norm=0.8,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=35,
+        eval_steps=args.eval_steps,
         save_strategy="steps",
-        save_steps=35,
+        save_steps=args.eval_steps,
         save_total_limit=3,
         load_best_model_at_end=True,
         metric_for_best_model="eval_val_loss",
@@ -203,7 +216,7 @@ def main() -> None:
         seed=42,
     )
 
-    monitor_cb = AntiOverfitMonitorCallback(LORA_OUT_DIR)
+    monitor_cb = AntiOverfitMonitorCallback(out_dir)
     early_stop_cb = EarlyStoppingCallback(early_stopping_patience=3, early_stopping_threshold=0.002)
 
     trainer = SFTTrainer(
@@ -239,9 +252,9 @@ def main() -> None:
     metrics["best_val_loss"] = getattr(trainer.state, "best_metric", None)
     metrics["overfit_history"] = monitor_cb.history
 
-    trainer.model.save_pretrained(str(LORA_OUT_DIR))
-    tokenizer.save_pretrained(str(LORA_OUT_DIR))
-    (LORA_OUT_DIR / "training_metrics.json").write_text(
+    trainer.model.save_pretrained(str(out_dir))
+    tokenizer.save_pretrained(str(out_dir))
+    (out_dir / "training_metrics.json").write_text(
         json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print("TRAINING COMPLETE! Final Summary:", json.dumps({

@@ -50,7 +50,8 @@ UZ_STOPWORDS: frozenset[str] = frozenset({
     "haqida", "to'g'risida", "bu", "shu", "u", "ular", "kim", "nima", "qanday",
     "qaysi", "qancha", "nechta", "necha", "mumkin", "mumkinmi", "kerak", "shart",
     "lozim", "emas", "bor", "yo'q", "bo'lsa", "agar", "holatda", "holda",
-    "o'zbekiston", "respublikasi", "respublikasining", "konstitutsiya",
+    "munosabat", "tufayli", "narsa", "barcha", "hamma", "har", "kimdir", "inson",
+    "shaxs", "fuqaro", "o'zbekiston", "respublikasi", "respublikasining", "konstitutsiya",
     "konstitutsiyasi", "konstitutsiyasining", "konstitutsiyasida",
 })
 
@@ -221,9 +222,45 @@ _COLLOQUIAL_WORD_MAP: dict[str, str] = {
     "qamaladimi": "qamaladimi jinoiy javobgarlik va jazo bormi",
     "jinsiy": "jinsiy",
     "rozilik": "rozilik",
+    "hohlagan": "xohlagan",
+    "hoxlagan": "xohlagan",
+    "xoxlagan": "xohlagan",
+    "hohlasa": "xohlasa",
+    "hoxlasa": "xohlasa",
+    "etiqot": "e'tiqod",
+    "etiqod": "e'tiqod",
+    "e'tiqot": "e'tiqod",
+    "hatta": "hatto",
+    "xatto": "hatto",
+    "satanz": "satanizm",
+    "satanzga": "satanizmga",
+    "satanga": "satanizmga",
+    "tuxmat": "tuhmat",
+    "xaqorat": "haqorat",
+    "haqorat": "haqorat",
+    "talim": "ta'lim",
+    "pensiya": "pensiya",
+    "pensia": "pensiya",
+    "soliq": "soliq",
+    "solig": "soliq",
+    "uyjoy": "uy-joy",
+    "ruhsat": "ruxsat",
+    "ruhsa": "ruxsat",
 }
 
 _LEGAL_IDIOM_EXPANSIONS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (
+        re.compile(r"(vijdon|dinga|\bdin\b|e'tiqod|satanizm|ibodat|sekta|oqim|missioner|ekstrem|diniy)", re.I),
+        "vijdon erkinligi xohlagan dinga e'tiqod qilish 35-modda huquq va erkinliklarni cheklash ijtimoiy axloq jamoat tartibi 21-modda maxfiy jamiyat adovat 71-modda diniy tashkilot 75-modda g'ayriqonuniy diniy tashkilot sekta 216-modda 4-modda",
+    ),
+    (
+        re.compile(r"(so'z\s+erkinligi|fikr\s+bildirish|tuhmat|haqorat|yolg'on\s+axborot|senzura|bloger)", re.I),
+        "fikr va so'z erkinligi 33-modda ommaviy axborot vositalari 81-modda 82-modda boshqa shaxslarning sha'ni va qadr-qimmati cheklash 21-modda 26-modda",
+    ),
+    (
+        re.compile(r"(miting|namoyish|yig'ilish|piketing|norozilik)", re.I),
+        "tinch yig'ilishlar miting namoyish 38-modda jamoat xavfsizligi va jamoat tartibi cheklash 21-modda 71-modda",
+    ),
     (
         re.compile(r"(qo'lga\s+ol|ushlab\s+tur|ushlash|olib\s+ket|hibs)", re.I),
         "shaxsiy daxlsizlik ushlab turish 48 soat ushlash sababi advokat gumon qilinuvchi",

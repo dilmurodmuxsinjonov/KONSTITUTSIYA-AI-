@@ -1,5 +1,5 @@
 {
-  "total_laws": 36,
+  "total_laws": 66,
   "laws": [
     {
       "doc_id": "-6449033",
@@ -159,7 +159,7 @@
       "doc_id": "-6523654",
       "slug": "oliy_sud_plenum_16_konstitutsiya_sharh_2023",
       "title": "Odil sudlovni amalga oshirishda Oʻzbekiston Respublikasi Konstitutsiyasi normalarini toʻgʻridan-toʻgʻri qoʻllashning ayrim masalalari toʻgʻrisida",
-      "clause_count": 1,
+      "clause_count": 18,
       "file": "data/legal_library/oliy_sud_plenum_16_konstitutsiya_sharh_2023.json"
     },
     {
@@ -252,6 +252,216 @@
       "title": "Shaxsga doir maʼlumotlar toʻgʻrisida",
       "clause_count": 37,
       "file": "data/legal_library/shaxsga_doir_malumotlar_qonun.json"
+    },
+    {
+      "doc_id": "-4674902",
+      "slug": "soliq_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Soliq kodeksi",
+      "clause_count": 500,
+      "file": "data/legal_library/soliq_kodeksi.json"
+    },
+    {
+      "doc_id": "-3517337",
+      "slug": "fuqarolik_protsessual_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Fuqarolik protsessual kodeksi",
+      "clause_count": 513,
+      "file": "data/legal_library/fuqarolik_protsessual_kodeksi.json"
+    },
+    {
+      "doc_id": "-3523891",
+      "slug": "iqtisodiy_protsessual_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Iqtisodiy protsessual kodeksi",
+      "clause_count": 390,
+      "file": "data/legal_library/iqtisodiy_protsessual_kodeksi.json"
+    },
+    {
+      "doc_id": "-3527353",
+      "slug": "mamuriy_sud_ishlari_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Maʼmuriy sud ishlarini yuritish toʻgʻrisidagi kodeksi",
+      "clause_count": 309,
+      "file": "data/legal_library/mamuriy_sud_ishlari_kodeksi.json"
+    },
+    {
+      "doc_id": "-163629",
+      "slug": "jinoyat_ijroiya_kodeksi",
+      "title": "OʻZBEKISTON RESPUBLIKASINING JINOYAT-IJROIYA KODEKSI",
+      "clause_count": 200,
+      "file": "data/legal_library/jinoyat_ijroiya_kodeksi.json"
+    },
+    {
+      "doc_id": "-106136",
+      "slug": "uy_joy_kodeksi",
+      "title": "Oʻzbekiston Respublikasining UY-JOY KODEKSI",
+      "clause_count": 141,
+      "file": "data/legal_library/uy_joy_kodeksi.json"
+    },
+    {
+      "doc_id": "-152653",
+      "slug": "yer_kodeksi",
+      "title": "OʻZBEKISTON RESPUBLIKASINING YER KODEKSI",
+      "clause_count": 110,
+      "file": "data/legal_library/yer_kodeksi.json"
+    },
+    {
+      "doc_id": "-5307951",
+      "slug": "shaharsozlik_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Shaharsozlik kodeksi",
+      "clause_count": 85,
+      "file": "data/legal_library/shaharsozlik_kodeksi.json"
+    },
+    {
+      "doc_id": "-2304138",
+      "slug": "budjet_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Budjet kodeksi",
+      "clause_count": 179,
+      "file": "data/legal_library/budjet_kodeksi.json"
+    },
+    {
+      "doc_id": "-2876354",
+      "slug": "bojxona_kodeksi",
+      "title": "Oʻzbekiston Respublikasining Bojxona kodeksi",
+      "clause_count": 419,
+      "file": "data/legal_library/bojxona_kodeksi.json"
+    },
+    {
+      "doc_id": "-3841957",
+      "slug": "ekstremizmga_qarshi_qonun",
+      "title": "Ekstremizmga qarshi kurashish toʻgʻrisida",
+      "clause_count": 36,
+      "file": "data/legal_library/ekstremizmga_qarshi_qonun.json"
+    },
+    {
+      "doc_id": "-1297315",
+      "slug": "bola_huquqlari_qonun",
+      "title": "BOLA HUQUQLARINING KAFOLATLARI TOʻGʻRISIDA",
+      "clause_count": 34,
+      "file": "data/legal_library/bola_huquqlari_qonun.json"
+    },
+    {
+      "doc_id": "-4494709",
+      "slug": "xotin_qizlar_himoyasi_qonun",
+      "title": "Xotin-qizlarni tazyiq va zoʻravonlikdan himoya qilish toʻgʻrisida",
+      "clause_count": 37,
+      "file": "data/legal_library/xotin_qizlar_himoyasi_qonun.json"
+    },
+    {
+      "doc_id": "-112314",
+      "slug": "pensiya_taminoti_qonun",
+      "title": "Fuqarolarning davlat pensiya taʼminoti toʻgʻrisida",
+      "clause_count": 69,
+      "file": "data/legal_library/pensiya_taminoti_qonun.json"
+    },
+    {
+      "doc_id": "-5013007",
+      "slug": "talim_togrisida_qonun",
+      "title": "Taʼlim toʻgʻrisida",
+      "clause_count": 72,
+      "file": "data/legal_library/talim_togrisida_qonun.json"
+    },
+    {
+      "doc_id": "-5049511",
+      "slug": "nogironligi_bolgan_shaxslar_qonun",
+      "title": "Nogironligi boʻlgan shaxslarning huquqlari toʻgʻrisida",
+      "clause_count": 51,
+      "file": "data/legal_library/nogironligi_bolgan_shaxslar_qonun.json"
+    },
+    {
+      "doc_id": "-3088008",
+      "slug": "korrupsiyaga_qarshi_qonun",
+      "title": "Korrupsiyaga qarshi kurashish toʻgʻrisida",
+      "clause_count": 41,
+      "file": "data/legal_library/korrupsiyaga_qarshi_qonun.json"
+    },
+    {
+      "doc_id": "-5055690",
+      "slug": "aholi_bandligi_qonun",
+      "title": "Aholi bandligi toʻgʻrisida",
+      "clause_count": 122,
+      "file": "data/legal_library/aholi_bandligi_qonun.json"
+    },
+    {
+      "doc_id": "-2387357",
+      "slug": "huquqbuzarliklar_profilaktikasi_qonun",
+      "title": "Huquqbuzarliklar profilaktikasi toʻgʻrisida",
+      "clause_count": 55,
+      "file": "data/legal_library/huquqbuzarliklar_profilaktikasi_qonun.json"
+    },
+    {
+      "doc_id": "-52268",
+      "slug": "axborot_erkinligi_qonun",
+      "title": "AXBOROT ERKINLIGI PRINSIPLARI VA KAFOLATLARI TOʻGʻRISIDA",
+      "clause_count": 16,
+      "file": "data/legal_library/axborot_erkinligi_qonun.json"
+    },
+    {
+      "doc_id": "-6087433",
+      "slug": "yer_kompensatsiya_qonun",
+      "title": "Yer uchastkalarini kompensatsiya evaziga jamoat ehtiyojlari uchun olib qoʻyish tartib-taomillari toʻgʻrisida",
+      "clause_count": 42,
+      "file": "data/legal_library/yer_kompensatsiya_qonun.json"
+    },
+    {
+      "doc_id": "-26477",
+      "slug": "sud_hujjatlari_ijrosi_qonun",
+      "title": "Sud hujjatlari va boshqa organlar hujjatlarini ijro etish toʻgʻrisida",
+      "clause_count": 118,
+      "file": "data/legal_library/sud_hujjatlari_ijrosi_qonun.json"
+    },
+    {
+      "doc_id": "-2006789",
+      "slug": "tadbirkorlik_kafolatlari_qonun",
+      "title": "“Tadbirkorlik faoliyati erkinligining kafolatlari toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonuniga oʻzgartish va qoʻshimchalar kiritish haqida",
+      "clause_count": 70,
+      "file": "data/legal_library/tadbirkorlik_kafolatlari_qonun.json"
+    },
+    {
+      "doc_id": "-2307826",
+      "slug": "vasiylik_homiylik_qonun",
+      "title": "Vasiylik va homiylik toʻgʻrisida",
+      "clause_count": 50,
+      "file": "data/legal_library/vasiylik_homiylik_qonun.json"
+    },
+    {
+      "doc_id": "-3026246",
+      "slug": "yoshlarga_oid_qonun",
+      "title": "Yoshlarga oid davlat siyosati toʻgʻrisida",
+      "clause_count": 35,
+      "file": "data/legal_library/yoshlarga_oid_qonun.json"
+    },
+    {
+      "doc_id": "-4680944",
+      "slug": "davlat_boji_qonun",
+      "title": "Davlat boji toʻgʻrisida",
+      "clause_count": 33,
+      "file": "data/legal_library/davlat_boji_qonun.json"
+    },
+    {
+      "doc_id": "-1452371",
+      "slug": "oliy_sud_plenum_uy_joy_nizolari",
+      "title": "UY-JOY NIZOLARI BOʻYICHA SUD AMALIYOTI HAQIDA",
+      "clause_count": 27,
+      "file": "data/legal_library/oliy_sud_plenum_uy_joy_nizolari.json"
+    },
+    {
+      "doc_id": "-6684613",
+      "slug": "oliy_sud_plenum_mehnat_shartnomasi_2023",
+      "title": "Sudlar tomonidan mehnat shartnomasini bekor qilishni tartibga soluvchi qonunchilikni qoʻllash amaliyoti toʻgʻrisida",
+      "clause_count": 61,
+      "file": "data/legal_library/oliy_sud_plenum_mehnat_shartnomasi_2023.json"
+    },
+    {
+      "doc_id": "-1449509",
+      "slug": "oliy_sud_plenum_manaviy_zarar",
+      "title": "Maʼnaviy zararni qoplash haqidagi qonunlarni qoʻllashning ayrim masalalari toʻgʻrisida",
+      "clause_count": 17,
+      "file": "data/legal_library/oliy_sud_plenum_manaviy_zarar.json"
+    },
+    {
+      "doc_id": "-1453755",
+      "slug": "oliy_sud_plenum_himoya_huquqi",
+      "title": "GUMON QILINUVCHI VA AYBLANUVCHINI HIMOYA HUQUQI BILAN TAʼMINLASHGA OID QONUNLARNI QOʻLLASH BOʻYICHA SUD AMALIYOTI TOʻGʻRISIDA",
+      "clause_count": 34,
+      "file": "data/legal_library/oliy_sud_plenum_himoya_huquqi.json"
     }
   ]
 }

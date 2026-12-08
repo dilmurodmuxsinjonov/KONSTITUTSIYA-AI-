@@ -15,6 +15,7 @@ models/
 *.onnx
 
 # Databases & Runtime Raw Caches
+data/db/*.db
 data/db/*.db-wal
 data/db/*.db-shm
 data/raw/*.pdf

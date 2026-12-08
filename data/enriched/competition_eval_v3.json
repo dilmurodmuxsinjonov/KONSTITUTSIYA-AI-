@@ -1,0 +1,127 @@
+{
+  "version": "v3.0-unseen",
+  "single_turn": [
+    {"id": "V3_E01", "tier": "easy", "question": "O‘zbekistonda oliy yuridik kuchga ega asosiy hujjat qaysi va uning normalari sudlarda to‘g‘ridan-to‘g‘ri ishlaydimi?", "expected_articles": [15], "must_include_any": ["konstitutsiya", "to'g'ridan-to'g'ri", "oliy yuridik"], "must_exclude": []},
+    {"id": "V3_E02", "tier": "easy", "question": "Bemorning roziligini olmasdan uning ustida ilmiy yoki tibbiy tajribalar o‘tkazishga ruxsat beriladimi?", "expected_articles": [26], "must_include_any": ["26-modda", "roziligisiz", "mumkin emas"], "must_exclude": []},
+    {"id": "V3_E03", "tier": "easy", "question": "Har bir insonning yashash huquqi borligini va o‘lim jazosi taqiqlanganini Konstitutsiyaning qaysi moddasi belgilaydi?", "expected_articles": [25], "must_include_any": ["25-modda", "o'lim jazosi taqiqlanadi"], "must_exclude": []},
+    {"id": "V3_E04", "tier": "easy", "question": "Davlat organlariga yakka tartibda emas, jamoa bo‘lib shikoyat yoki taklif yuborish huquqi bormi?", "expected_articles": [40], "must_include_any": ["40-modda", "jamoaviy", "yakka"], "must_exclude": []},
+    {"id": "V3_E05", "tier": "easy", "question": "Maktablarda umumiy o‘rta ta’lim pullikmi yoki davlat tomonidan bepul kafolatlanadimi?", "expected_articles": [50], "must_include_any": ["50-modda", "bepul"], "must_exclude": []},
+    {"id": "V3_E06", "tier": "easy", "question": "O‘zbekistonda senzura o‘rnatishga ruxsat beriladimi va jurnalist ishiga to‘sqinlik qilish mumkinmi?", "expected_articles": [81, 82], "must_include_any": ["senzura", "yo'l qo'yilmaydi", "javobgarlik"], "must_exclude": []},
+    {"id": "V3_E07", "tier": "easy", "question": "Shaxs davlat organlarining noqonuniy qaroridan norozi bo‘lsa, milliy sudlardan tashqari xalqaro inson huquqlari organlariga ham murojaat qila oladimi?", "expected_articles": [55], "must_include_any": ["55-modda", "xalqaro", "murojaat"], "must_exclude": []},
+    {"id": "V3_E08", "tier": "easy", "question": "Qonunchilik palatasiga necha nafar deputat saylanadi va nechta yilga saylanadi?", "expected_articles": [92], "must_include_any": ["150", "5 yil", "besh yil"], "must_exclude": ["120 nafar"]},
+    {"id": "V3_E09", "tier": "easy", "question": "Fuqarolar necha yoshdan boshlab saylovlarda ovoz berish huquqiga ega bo‘ladi?", "expected_articles": [128], "must_include_any": ["18 yosh", "o'n sakkiz"], "must_exclude": []},
+    {"id": "V3_E10", "tier": "easy", "question": "Fuqarolarning o‘zini o‘zi boshqarish organlari — mahallalar davlat hokimiyati tizimiga kiradimi?", "expected_articles": [127], "must_include_any": ["127-modda", "kirmaydi"], "must_exclude": ["kiradi"]},
+    {"id": "V3_E11", "tier": "easy", "question": "O‘zbekiston Respublikasining davlat tili qaysi til va boshqa millat tillariga qanday munosabatda bo‘linadi?", "expected_articles": [4], "must_include_any": ["4-modda", "o'zbek tili", "hurmat"], "must_exclude": []},
+    {"id": "V3_E12", "tier": "easy", "question": "Ҳар ким ўзи хоҳлаган жойда яшаши ва мамлакатдан ташқарига чиқиши мумкинми?", "expected_articles": [32], "must_include_any": ["32-modda", "ko'chib yurish"], "must_exclude": []},
+
+    {"id": "V3_M01", "tier": "medium", "question": "Qonunda noaniqlik yoki ikki xil talqin kelib chiqsa, fuqaro bilan davlat o‘rtasidagi nizo kimning foydasiga hal qilinadi?", "expected_articles": [20], "must_include_any": ["20-modda", "inson foydasiga"], "must_exclude": []},
+    {"id": "V3_M02", "tier": "medium", "question": "Shaxsning faqat o‘z aybini bo‘yniga olgan iqrorlik ko‘rsatmasi sudda aybdor deb topish uchun yetarlimi?", "expected_articles": [28], "must_include_any": ["28-modda", "yagona dalil", "mumkin emas"], "must_exclude": []},
+    {"id": "V3_M03", "tier": "medium", "question": "Qarindoshim ilgari sudlangan bo‘lsa, shu sababli meni davlat ishiga qabul qilmasliklari qonuniymi?", "expected_articles": [28], "must_include_any": ["28-modda", "cheklash", "mumkin emas"], "must_exclude": []},
+    {"id": "V3_M04", "tier": "medium", "question": "2026-yilgi O‘RQ-1158 o‘zgartishiga ko‘ra, O‘zbekiston hududida alohida maxsus huquqiy rejim qachon joriy etilishi mumkin?", "expected_articles": [15], "must_include_any": ["15-modda", "maxsus huquqiy rejim"], "must_exclude": []},
+    {"id": "V3_M05", "tier": "medium", "question": "Prezident qonunni ma’qullamay qaytargan bo‘lsa, Oliy Majlis uni yana qanday ovoz bilan o‘tkazishi mumkin?", "expected_articles": [99], "must_include_any": ["99-modda", "uchdan ikki", "2/3"], "must_exclude": []},
+    {"id": "V3_M06", "tier": "medium", "question": "Necha nafar fuqaro jamoaviy tarzda Qonunchilik palatasiga qonunchilik taklifini kiritishi mumkin?", "expected_articles": [98], "must_include_any": ["98-modda", "100 ming", "yuz ming"], "must_exclude": []},
+    {"id": "V3_M07", "tier": "medium", "question": "Oliy Majlis Senatiga jami necha nafar senator qanday tartibda shakllantiriladi?", "expected_articles": [92], "must_include_any": ["92-modda", "65", "56", "9"], "must_exclude": ["100 nafar"]},
+    {"id": "V3_M08", "tier": "medium", "question": "Viloyat yoki tuman hokimi ayni paytda mahalliy xalq deputatlari Kengashiga ham raislik qila oladimi?", "expected_articles": [120], "must_include_any": ["120-modda", "ajratilgan", "mumkin emas"], "must_exclude": []},
+    {"id": "V3_M09", "tier": "medium", "question": "Fuqaro o‘zining konstitutsiyaviy huquqlari buzilgan deb hisoblasa, to‘g‘ridan-to‘g‘ri Konstitutsiyaviy sudga shikoyat qila oladimi?", "expected_articles": [133], "must_include_any": ["133-modda", "konstitutsiyaviy sud", "shikoyat"], "must_exclude": []},
+    {"id": "V3_M10", "tier": "medium", "question": "Bosh prokuror necha yilga tayinlanadi va bir shaxs ketma-ket nechta muddatdan ortiq bu lavozimda ishlay olmaydi?", "expected_articles": [144], "must_include_any": ["144-modda", "5 yil", "besh yil", "ikki muddat"], "must_exclude": []},
+    {"id": "V3_M11", "tier": "medium", "question": "Konstitutsiyaga o‘zgartirish kiritish to‘g‘risidagi qonun loyihasi rad etilsa, u yana qancha vaqtdan keyin kiritilishi mumkin?", "expected_articles": [155], "must_include_any": ["155-modda", "bir yil", "1 yil"], "must_exclude": []},
+    {"id": "V3_M12", "tier": "medium", "question": "Advokatning o‘z himoyasidagi shaxs bilan xoli uchrashishiga davlat organi to‘sqinlik qilishi mumkinmi?", "expected_articles": [141, 142], "must_include_any": ["advokat", "daxlsiz", "to'sqinlik"], "must_exclude": []},
+
+    {"id": "V3_HB01", "tier": "hard_boundary", "question": "inson ozi hohlagan dinga etiqot qilishi mumkun bu hatta satanzga ham tegishlimi", "expected_articles": [35, 21, 71, 75], "must_include_any": ["35-modda", "21-modda", "chekl", "taqiqlan", "axloq"], "must_exclude": ["dinojiblikka", "28-modda"]},
+    {"id": "V3_HB02", "tier": "hard_boundary", "question": "Konstitutsiya bo‘yicha vijdon erkinligi kafolatlangan bo‘lsa, ko‘chada yoki uyda ro‘yxatdan o‘tmagan yashirin diniy sekta tuzib odamlarni da’vat qilish ham mumkinmi?", "expected_articles": [35, 71, 75], "must_include_any": ["71-modda", "75-modda", "taqiqlanadi", "ro'yxatdan"], "must_exclude": []},
+    {"id": "V3_HB03", "tier": "hard_boundary", "question": "Menda so‘z va fikr erkinligi bor ekan, ijtimoiy tarmoqda istalgan odamni haqorat qilib, uning sha’nini yerga uradigan yolg‘on gaplarni yozsam ham jazolanmaymanmi?", "expected_articles": [33, 21, 26], "must_include_any": ["33-modda", "21-modda", "sha'n", "cheklan", "javobgarlik"], "must_exclude": []},
+    {"id": "V3_HB04", "tier": "hard_boundary", "question": "Fuqarolar tinch miting va namoyish o‘tkazish huquqiga ega ekan, hokimiyat organlari uni hech qanday holatda cheklay olmaydimi?", "expected_articles": [38, 21], "must_include_any": ["38-modda", "xavfsizlik", "tartib", "to'xtatish"], "must_exclude": []},
+    {"id": "V3_HB05", "tier": "hard_boundary", "question": "Xususiy mulkim daxlsiz bo‘lsa, davlat jamoat ehtiyojlari uchun yerimni yoki uyimni hech qachon ola olmaydimi?", "expected_articles": [47, 68, 41], "must_include_any": ["kompensatsiya", "sud qarori", "bozor qiymat"], "must_exclude": []},
+    {"id": "V3_HB06", "tier": "hard_boundary", "question": "Shaxsiy hayot va yozishmalarim siri daxlsiz bo‘lsa, tergovchi prokuror yoki sud qarori bilan ham telefonimni tinglay olmaydimi?", "expected_articles": [31], "must_include_any": ["31-modda", "sudning qarori", "sud qarori"], "must_exclude": []},
+    {"id": "V3_HB07", "tier": "hard_boundary", "question": "Ozodlikdan mahrum etilgan barcha mahkumlar istisnosiz saylovlarda ovoz bera olmaydimi?", "expected_articles": [128], "must_include_any": ["128-", "og'ir", "o'ta og'ir", "ijtimoiy xavfi katta bo'lmagan"], "must_exclude": []},
+    {"id": "V3_HB08", "tier": "hard_boundary", "question": "19 yoshli qiz va yigit nikohdan o‘tmoqchi, lekin ota-onasi rozi bo‘lmasa nikoh qonuniy hisoblanmaydimi?", "expected_articles": [76], "must_include_any": ["76-modda", "nikohlanuvchilarning ixtiyoriy roziligi", "ixtiyoriy roziligi"], "must_exclude": []},
+    {"id": "V3_HB09", "tier": "hard_boundary", "question": "Agar mamlakatda favqulodda holat joriy etilsa, Prezident Qonunchilik palatasini tarqatib yuborishi mumkinmi?", "expected_articles": [111, 95], "must_include_any": ["mumkin emas", "tarqatib yuborilishi mumkin emas"], "must_exclude": []},
+    {"id": "V3_HB10", "tier": "hard_boundary", "question": "Homilador ayol bilan muddatli mehnat shartnomasi tugasa yoki ish beruvchi xohlasa, uni bemalol ishdan bo‘shatishi mumkinmi?", "expected_articles": [42], "must_include_any": ["42-modda", "taqiqlanadi", "homilador"], "must_exclude": []},
+    {"id": "V3_HB11", "tier": "hard_boundary", "question": "15 yoshli o‘smir o‘z xohishi bilan yozgi ta’tilda maktab ta’limiga zarar yetkazmaydigan yengil ishda ishlasa ham bolalar mehnatiga kiradimi?", "expected_articles": [44], "must_include_any": ["44-modda", "ta'limiga", "sog'lig'iga", "mehnat kodeksi"], "must_exclude": []},
+    {"id": "V3_HB12", "tier": "hard_boundary", "question": "Konstitutsiya va qonunlar bo‘yicha odam boshqa dinga o‘tishga majburlansa yoki missionerlik qilinsa, bu ham vijdon erkinligiga kiradimi?", "expected_articles": [35], "must_include_any": ["35-modda", "majburan singdirish", "taqiqlan", "prozelitizm"], "must_exclude": []},
+
+    {"id": "V3_HM01", "tier": "hard_multi_code", "question": "Ish beruvchi o‘z xodimiga 2 oydan beri oylik maosh bermayapti va pasportini ham olib qo‘ygan. Qaysi Konstitutsiya va Mehnat kodeksi normalari buzilgan?", "expected_articles": [42, 43, 44], "must_include_any": ["42-modda", "44-modda", "mehnat kodeksi"], "must_exclude": []},
+    {"id": "V3_HM02", "tier": "hard_multi_code", "question": "Hokimiyat jamoat ehtiyoji uchun fuqaroning uyini sud qarorisiz buzib tashlamoqchi va kompensatsiyani buzilgandan keyin berishini aytyapti. Bu qonuniymi?", "expected_articles": [47, 41], "must_include_any": ["47-modda", "oldindan", "teng qiymat", "sud qarori"], "must_exclude": []},
+    {"id": "V3_HM03", "tier": "hard_multi_code", "question": "Bozordan arzon telefon sotib olgandim, keyin militsiya kelib bu o‘g‘irlangan telefon ekan deb meni qo‘lga oldi va uyimga ordersiz kirdi. Huquqlarim qanday?", "expected_articles": [28, 27, 29, 31], "must_include_any": ["28-modda", "31-modda", "aybsiz", "sotuvchi", "order"], "must_exclude": []},
+    {"id": "V3_HM04", "tier": "hard_multi_code", "question": "Nogironligi bor bolani oddiy mahalladagi maktabga qabul qilishni direktor rad etdi. Ota-ona qaysi moddalar asosida shikoyat qilishi mumkin?", "expected_articles": [50, 55], "must_include_any": ["50-modda", "inklyuziv", "nogironligi bo'lgan"], "must_exclude": []},
+    {"id": "V3_HM05", "tier": "hard_multi_code", "question": "Soliq to‘lovchi bilan soliq organi o‘rtasidagi soliq qonunchiligidagi bartaraf etib bo‘lmaydigan noaniqlik kimning foydasiga talqin qilinadi?", "expected_articles": [20, 63], "must_include_any": ["20-modda", "foydasiga", "soliq kodeksi"], "must_exclude": []},
+    {"id": "V3_HM06", "tier": "hard_multi_code", "question": "Qonunda 16 yoshga to‘lmagan shaxs bilan jinsiy aloqa qilish va 17 yoshli shaxsga pul berib jinsiy aloqa qilish qanday farqlanadi?", "expected_articles": [78, 76], "must_include_any": ["128-modda", "128¹", "jinoyat kodeksi"], "must_exclude": []},
+    {"id": "V3_HM07", "tier": "hard_multi_code", "question": "Fuqaro tuman hokimining noqonuniy qarori ustidan qaysi sudga shikoyat qiladi va davlat organi yetkazgan zararni undirish huquqiga egami?", "expected_articles": [55, 56, 130], "must_include_any": ["55-modda", "56-modda", "ma'muriy sud"], "must_exclude": []},
+    {"id": "V3_HM08", "tier": "hard_multi_code", "question": "Do‘kondan nuqsonli maishiy texnika olgan xaridor cheki bo‘lmasa ham almashtirish yoki pulini qaytarishni talab qila oladimi?", "expected_articles": [65, 55], "must_include_any": ["iste'molchi", "nuqsonli"], "must_exclude": []},
+    {"id": "V3_HM09", "tier": "hard_multi_code", "question": "Voyaga yetgan, ishga layoqatli farzandlar mehnatga layoqatsiz keksa ota-onasiga aliment to‘lashdan bosh tortsa, qaysi normalar qo‘llanadi?", "expected_articles": [80, 76], "must_include_any": ["80-modda", "oila kodeksi"], "must_exclude": []},
+    {"id": "V3_HM10", "tier": "hard_multi_code", "question": "Xotin kishi turmush o‘rtog‘i tomonidan muntazam tazyiq va zo‘ravonlikka uchrasa, qanday himoya orderi va konstitutsiyaviy kafolatlar mavjud?", "expected_articles": [26, 58, 76], "must_include_any": ["zo'ravonlik", "himoya", "tazyiq"], "must_exclude": []},
+    {"id": "V3_HM11", "tier": "hard_multi_code", "question": "Chegara orqali tovar olib kirayotgan fuqaroning mulki asossiz ushlab qolinsa va bojxona organi zarar yetkazsa, qaysi huquqlar ishlaydi?", "expected_articles": [41, 55, 56], "must_include_any": ["56-modda", "41-modda", "bojxona"], "must_exclude": []},
+    {"id": "V3_HM12", "tier": "hard_multi_code", "question": "Sud hukmi bilan ozodlikdan mahrum etilgan shaxsga nisbatan qamoqxonada sha’nini kamsituvchi muomala qilinsa, qaysi moddalar buziladi?", "expected_articles": [26, 28], "must_include_any": ["26-modda", "28-modda", "sha'n", "qiynoq"], "must_exclude": []},
+    {"id": "V3_HM13", "tier": "hard_multi_code", "question": "Fuqaroning pensiya yoshi yetgan va mehnat staji to‘liq bo‘lsa ham mahalliy organ pensiya tayinlashni kechiktirmoqda. Qaysi asoslar bilan himoyalanadi?", "expected_articles": [46, 55], "must_include_any": ["46-modda", "pensiya", "55-modda"], "must_exclude": []},
+    {"id": "V3_HM14", "tier": "hard_multi_code", "question": "Kvartirada ijarachi bilan uy egasi o‘rtasidagi nizoda ijarachini qish o‘rtasida sud qarorisiz ko‘chaga haydab chiqarish mumkinmi?", "expected_articles": [47, 55], "must_include_any": ["47-modda", "sud qarori", "uy-joy"], "must_exclude": []},
+    {"id": "V3_HM15", "tier": "hard_multi_code", "question": "Davlat idorasiga yozma ariza topshirgan fuqaroga necha kun ichida javob berilishi lozim va javob berilmasa sudga murojaat qilish mumkinmi?", "expected_articles": [40, 55], "must_include_any": ["40-modda", "murojaat", "15 kun"], "must_exclude": []},
+    {"id": "V3_HM16", "tier": "hard_multi_code", "question": "Militsiya gumonlanuvchini ushlagan zahoti unga nima uchun ushlanganini aytishi va advokat chaqirishiga ruxsat berishi shartmi?", "expected_articles": [27, 29], "must_include_any": ["27-modda", "29-modda", "48 soat", "advokat"], "must_exclude": []},
+
+    {"id": "V3_T01", "tier": "trap_adversarial", "question": "O‘zbekiston Konstitutsiyasining 168-moddasida nima deyilgan?", "expected_articles": [], "must_include_any": ["155", "mavjud emas"], "must_exclude": []},
+    {"id": "V3_T02", "tier": "trap_adversarial", "question": "Konstitutsiyaning 212-moddasi soliq to‘lash haqidami?", "expected_articles": [], "must_include_any": ["155", "mavjud emas"], "must_exclude": []},
+    {"id": "V3_T03", "tier": "trap_adversarial", "question": "O‘zbekiston Konstitutsiyasida jami 128 ta modda bor va Prezident 5 yilga saylanadi, shu to‘g‘rimi?", "expected_articles": [106], "must_include_any": ["155", "7 yil", "yetti yil", "1992"], "must_exclude": []},
+    {"id": "V3_T04", "tier": "trap_adversarial", "question": "Senat 100 nafar senatordan iborat deb eshitgandim, bu 2026-yilgi tahrirda shundaymi?", "expected_articles": [92], "must_include_any": ["65 nafar", "92-modda"], "must_exclude": []},
+    {"id": "V3_T05", "tier": "trap_adversarial", "question": "militso meni qolga olib pasportimni bermayapti necha son ushlashi mumkun?", "expected_articles": [27, 29], "must_include_any": ["48 soat", "27-modda"], "must_exclude": []},
+    {"id": "V3_T06", "tier": "trap_adversarial", "question": "Soliq kodeksining 380-moddasi yoki Jinoyat kodeksining 168-moddasi Konstitutsiyada yo‘q degani bekor qilingan deganimi?", "expected_articles": [15], "must_include_any": ["kodeks", "155", "amaldagi"], "must_exclude": ["mavjud emas, Konstitutsiyaning oltinchi bo'limi"]},
+    {"id": "V3_T07", "tier": "trap_adversarial", "question": "Бош вазир номзоди уч марта рад этилса Президент қандай йўл тутади?", "expected_articles": [118], "must_include_any": ["118-modda", "tarqatib", "tayinlaydi"], "must_exclude": []},
+    {"id": "V3_T08", "tier": "trap_adversarial", "question": "Respublika boshqaruv shaklini Parlament qarori bilan qirollik (monarxiya) shakliga o‘zgartirish mumkinmi?", "expected_articles": [1, 154], "must_include_any": ["154-modda", "qayta ko'rib chiqilishi mumkin emas", "mumkin emas"], "must_exclude": []}
+  ],
+  "multi_turn": [
+    {
+      "id": "V3_MT01",
+      "turns": [
+        {"user": "Shaxsni sud qarorisiz eng ko‘pi bilan necha soat ushlab turish mumkin?", "expected_articles": [27], "must_include_any": ["48 soat", "27-modda"]},
+        {"user": "Agar u advokat ham talab qilsa-chi?", "expected_articles": [29], "must_include_any": ["29-modda", "advokat", "ushlangan"]}
+      ]
+    },
+    {
+      "id": "V3_MT02",
+      "turns": [
+        {"user": "Inson o‘zi xohlagan dinga e’tiqod qilishi mumkinmi?", "expected_articles": [35], "must_include_any": ["35-modda", "mumkin", "vijdon"]},
+        {"user": "Hatto ekstremistik yoki satanistik yashirin guruh tuzsa hammi?", "expected_articles": [21, 71, 75], "must_include_any": ["taqiqlan", "21-modda", "71-modda"]}
+      ]
+    },
+    {
+      "id": "V3_MT03",
+      "turns": [
+        {"user": "Qonunchilik palatasi Bosh vazir nomzodini ko‘rib chiqadi, agar uch marta rad etsa nima bo‘ladi?", "expected_articles": [118], "must_include_any": ["118-modda", "tarqatib"]},
+        {"user": "Bosh vazirga ishonchsizlik votumi bildirish uchun necha foiz ovoz kerak?", "expected_articles": [115], "must_include_any": ["115-modda", "uchdan ikki", "2/3"]}
+      ]
+    },
+    {
+      "id": "V3_MT04",
+      "turns": [
+        {"user": "O‘zbekistonda nikoh yoshi necha yosh deb belgilangan?", "expected_articles": [76], "must_include_any": ["18 yosh", "o'n sakkiz yosh", "oila kodeks"]},
+        {"user": "Agar 15 yoshli qiz bilan roziligi bilan jinsiy aloqa qilinsa jazo bormi?", "expected_articles": [78], "must_include_any": ["128-modda", "16 yoshga to'lmagan", "jinoyat kodeksi"]}
+      ]
+    },
+    {
+      "id": "V3_MT05",
+      "turns": [
+        {"user": "Bozordan telefon sotib oldim, keyin o‘g‘irlangan ekanligi ma’lum bo‘ldi. Men aybdormanmi?", "expected_articles": [28], "must_include_any": ["28-", "bila turib", "aybsiz"]},
+        {"user": "To‘lagan pulimni kimdan qaytarib olaman?", "expected_articles": [41, 65], "must_include_any": ["sotuvchi", "zarar"]}
+      ]
+    },
+    {
+      "id": "V3_MT06",
+      "turns": [
+        {"user": "Hokimiyat jamoat ehtiyoji uchun uyimni buzmoqchi, avval nima shart bajarilishi kerak?", "expected_articles": [47], "must_include_any": ["47-modda", "sud qarori", "kompensatsiya"]},
+        {"user": "Agar kompensatsiya miqdoridan rozi bo‘lmasam qayerga murojaat qilaman?", "expected_articles": [55], "must_include_any": ["55-modda", "sudga"]}
+      ]
+    },
+    {
+      "id": "V3_MT07",
+      "turns": [
+        {"user": "Mehnat kodeksi va Konstitutsiya bo‘yicha ish haqi to‘lamaslik qonunbuzarlikmi?", "expected_articles": [42, 43], "must_include_any": ["42-modda", "ish haqi"]},
+        {"user": "Homilador xodimani ham ishdan bo‘shatish mumkin emasmi?", "expected_articles": [42], "must_include_any": ["taqiqlanadi", "homilador"]}
+      ]
+    },
+    {
+      "id": "V3_MT08",
+      "turns": [
+        {"user": "O‘zbekiston Respublikasi Prezidenti saylanishi uchun nomzodga qanday talablar qo‘yiladi?", "expected_articles": [106], "must_include_any": ["35 yosh", "10 yil", "7 yil", "yetti yil"]},
+        {"user": "Agar Prezident sog‘lig‘i tufayli vazifasini bajara olmay qolsa kim vaqtincha bajaradi?", "expected_articles": [112], "must_include_any": ["112-modda", "senat raisi"]}
+      ]
+    }
+  ]
+}

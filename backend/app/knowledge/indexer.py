@@ -20,6 +20,32 @@ from app.core.text_uz import normalize_uz, stem_text_uz
 from app.knowledge.schema import init_db
 
 
+def _split_long_clause(text: str, max_len: int = 920, overlap: int = 120) -> list[str]:
+    """Split long statute clauses on sentence/word boundaries without dropping trailing paragraphs."""
+    if len(text) <= 1050:
+        return [text]
+    chunks: list[str] = []
+    start = 0
+    n = len(text)
+    while start < n:
+        end = min(n, start + max_len)
+        if end < n:
+            cut = max(text.rfind(". ", start + 400, end), text.rfind("; ", start + 400, end))
+            if cut > start + 400:
+                end = cut + 1
+            else:
+                ws = text.rfind(" ", start + 400, end)
+                if ws > start + 400:
+                    end = ws
+        piece = text[start:end].strip()
+        if piece and len(piece) >= 40:
+            chunks.append(piece)
+        if end >= n:
+            break
+        start = max(end - overlap, start + 300)
+    return chunks or [text[:max_len]]
+
+
 def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any]:
     const_path = root_dir / "data" / "processed" / "konstitutsiya_2026.json"
     facts_path = root_dir / "data" / "enriched" / "constitutional_facts_matrix.json"
@@ -155,11 +181,13 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
                 "contextual_text": f"[{art_n}-modda | {c_item['concept']}] Kalit vaziyatlar: {trig_str}",
             })
 
-    # Index ALL active laws & major Codes (all ~5,155 clauses; excluding only 1992 archive)
+    # Index ALL active laws & major Codes lossless (excluding only 1992 archive)
     major_codes = {
         "jinoyat_protsessual_kodeksi", "fuqarolik_kodeksi_1_qism", "fuqarolik_kodeksi_2_qism",
         "jinoyat_kodeksi", "mamuriy_javobgarlik_kodeksi", "mehnat_kodeksi_2022", "oila_kodeksi",
-        "saylov_kodeksi",
+        "saylov_kodeksi", "soliq_kodeksi", "fuqarolik_protsessual_kodeksi", "iqtisodiy_protsessual_kodeksi",
+        "mamuriy_sud_ishlari_kodeksi", "jinoyat_ijroiya_kodeksi", "uy_joy_kodeksi", "yer_kodeksi",
+        "shaharsozlik_kodeksi", "budjet_kodeksi", "bojxona_kodeksi",
     }
 
     for law_meta in law_manifest["laws"]:
@@ -169,18 +197,23 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
         is_code = slug in major_codes
         law_obj = json.loads((root_dir / law_meta["file"]).read_text(encoding="utf-8"))
         for cl in law_obj.get("clauses", []):
-            body = " ".join(cl.get("paragraphs", []))[:1000].strip()
-            if len(body) < 50:
+            full_body = re.sub(r"\s+", " ", " ".join(cl.get("paragraphs", []))).strip()
+            if len(full_body) < 45:
                 continue
             u_type = "code_norm" if is_code else "law_clause"
-            units.append({
-                "unit_type": u_type,
-                "article_number": 0,
-                "source_title": f"{law_obj['title']} ({cl['header']})",
-                "display_header": f"[{law_obj['title']} | {cl['header']}]",
-                "raw_text": body,
-                "contextual_text": f"[{law_obj['title']} | {cl['header']}] {body}",
-            })
+            parts = _split_long_clause(full_body)
+            total_parts = len(parts)
+            for p_idx, body in enumerate(parts, 1):
+                part_tag = f" ({p_idx}/{total_parts})" if total_parts > 1 else ""
+                hdr = f"{cl['header']}{part_tag}"
+                units.append({
+                    "unit_type": u_type,
+                    "article_number": 0,
+                    "source_title": f"{law_obj['title']} ({hdr})",
+                    "display_header": f"[{law_obj['title']} | {hdr}]",
+                    "raw_text": body,
+                    "contextual_text": f"[{law_obj['title']} | {hdr}] {body}",
+                })
 
     # Index curated commentary paragraphs from official Constitutional Book & constitution.uz guides
     book_path = root_dir / "data" / "books" / "constitution_book_edition.txt"

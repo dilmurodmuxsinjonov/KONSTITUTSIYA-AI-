@@ -1,0 +1,2218 @@
+{
+  "model": "konstitutsiya-uz-ft:2b-q6",
+  "single_turn_count": 60,
+  "single_turn_pass_pct": 83.3,
+  "multi_turn_total_turns": 16,
+  "overall_pass_pct": 72.4,
+  "avg_art_recall_pct": 73.0,
+  "avg_kw_ratio_pct": 53.7,
+  "excl_violation_count": 0,
+  "truncated_count": 1,
+  "avg_latency_ms": 4116.0,
+  "p50_latency_ms": 3995.5,
+  "avg_retrieval_ms": 325.6,
+  "avg_tok_s": 74.5,
+  "by_tier": {
+    "easy": {
+      "count": 12,
+      "pass_pct": 100.0,
+      "art_recall_pct": 100.0,
+      "avg_latency_ms": 3666.6,
+      "avg_retrieval_ms": 255.4
+    },
+    "hard_boundary": {
+      "count": 12,
+      "pass_pct": 75.0,
+      "art_recall_pct": 78.5,
+      "avg_latency_ms": 4174.2,
+      "avg_retrieval_ms": 389.1
+    },
+    "hard_multi_code": {
+      "count": 16,
+      "pass_pct": 68.8,
+      "art_recall_pct": 52.6,
+      "avg_latency_ms": 4598.6,
+      "avg_retrieval_ms": 439.0
+    },
+    "medium": {
+      "count": 12,
+      "pass_pct": 91.7,
+      "art_recall_pct": 87.5,
+      "avg_latency_ms": 3965.8,
+      "avg_retrieval_ms": 320.0
+    },
+    "trap_adversarial": {
+      "count": 8,
+      "pass_pct": 87.5,
+      "art_recall_pct": 75.0,
+      "avg_latency_ms": 3843.1,
+      "avg_retrieval_ms": 229.0
+    },
+    "multi_turn_t2": {
+      "count": 8,
+      "pass_pct": 25.0,
+      "art_recall_pct": 33.4,
+      "avg_latency_ms": 4384.9,
+      "avg_retrieval_ms": 338.1
+    }
+  },
+  "failed_ids": [
+    "V3_M03",
+    "V3_HB05",
+    "V3_HB07",
+    "V3_HB12",
+    "V3_HM03",
+    "V3_HM05",
+    "V3_HM07",
+    "V3_HM10",
+    "V3_HM11",
+    "V3_T06",
+    "V3_MT03_T1",
+    "V3_MT03_T2",
+    "V3_MT04_T1",
+    "V3_MT04_T2",
+    "V3_MT05_T1",
+    "V3_MT05_T2",
+    "V3_MT06_T1",
+    "V3_MT06_T2",
+    "V3_MT07_T2",
+    "V3_MT08_T1",
+    "V3_MT08_T2"
+  ],
+  "details": [
+    {
+      "id": "V3_E01",
+      "tier": "easy",
+      "question": "O‘zbekistonda oliy yuridik kuchga ega asosiy hujjat qaysi va uning normalari sudlarda to‘g‘ridan-to‘g‘ri ishlaydimi?",
+      "answer": "Oʻzbekistonda oliy yuridik kuchga ega asosiy hujjat Oʻzbekiston Respublikasi Konstitutsiyasi hamda uning 2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonuni hisoblanadi. Konstitutsiya mamlakatning butun hududida oliy yuridik kuchga ega, toʻgʻridan-toʻgʻri amal qiladi va yagona huquqiy makonning asosini tashkil etadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 15-moddasi, 2-qismi hamda 8-, 131- va 140-moddalari.",
+      "expected_articles": [
+        15
+      ],
+      "cited_articles": [
+        15,
+        140,
+        8,
+        131
+      ],
+      "latency_ms": 4521,
+      "retrieval_ms": 397.5,
+      "tokens_per_sec": 76.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "konstitutsiya",
+        "to'g'ridan-to'g'ri",
+        "oliy yuridik"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E02",
+      "tier": "easy",
+      "question": "Bemorning roziligini olmasdan uning ustida ilmiy yoki tibbiy tajribalar o‘tkazishga ruxsat beriladimi?",
+      "answer": "Yo‘q, ruxsat berilmay. Hech kimda uning roziligisiz tibbiy va ilmiy tajribalar oʻtkazilishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 26-moddasi 3-qismi.",
+      "expected_articles": [
+        26
+      ],
+      "cited_articles": [
+        26
+      ],
+      "latency_ms": 2315,
+      "retrieval_ms": 172.4,
+      "tokens_per_sec": 77.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "26-modda",
+        "roziligisiz",
+        "mumkin emas"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E03",
+      "tier": "easy",
+      "question": "Har bir insonning yashash huquqi borligini va o‘lim jazosi taqiqlanganini Konstitutsiyaning qaysi moddasi belgilaydi?",
+      "answer": "Konstitutsiyaning 25-moddasi 2-qismida yashash huquqi va o’lim jazosi taqiqlanadigan norma mustahkamlangan, 32-moddada esa erkin harakatlanish, turar joy tanlash hamda O‘zbekistondan tashqariga chiqish huquqlari belgilangan.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 25-, 32-moddalari.",
+      "expected_articles": [
+        25
+      ],
+      "cited_articles": [
+        25,
+        32
+      ],
+      "latency_ms": 3414,
+      "retrieval_ms": 369.3,
+      "tokens_per_sec": 75.3,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "25-modda",
+        "o'lim jazosi taqiqlanadi"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E04",
+      "tier": "easy",
+      "question": "Davlat organlariga yakka tartibda emas, jamoa bo‘lib shikoyat yoki taklif yuborish huquqi bormi?",
+      "answer": "Yo‘q, ushbu qoida burchli tartibda amalga oshiriladi. Konstitutsiyaga muvofiq (40-modda 1-qism), har kim bevosita oʻzi va boshqalar bilan birgalikda davlat organlariga hamda tashkilotlariga, fuqarolarning oʻzini oʻzi boshqarish organlariga, mansabdor shaxslarga yoki xalq vakillariga arizalar, takliflar va shikoyatlar bilan murojaat qilish huquqiga ega.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 40-modda 1-qism hamda 11-modda.",
+      "expected_articles": [
+        40
+      ],
+      "cited_articles": [
+        40,
+        11
+      ],
+      "latency_ms": 4325,
+      "retrieval_ms": 323.9,
+      "tokens_per_sec": 75.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "40-modda"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E05",
+      "tier": "easy",
+      "question": "Maktablarda umumiy o‘rta ta’lim pullikmi yoki davlat tomonidan bepul kafolatlanadimi?",
+      "answer": "Maktablarda umumiy o'rta ta'lim bepul kafolatlanadi. Umumiy o'rta ta'lim majburiydir, shuningdek davlat bepul umumiy o'rta ta'lim va boshlang'ich professional ta'lim olishni kafalatlaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 50-moddasi 4-qismi.",
+      "expected_articles": [
+        50
+      ],
+      "cited_articles": [
+        50
+      ],
+      "latency_ms": 2708,
+      "retrieval_ms": 175.1,
+      "tokens_per_sec": 74.8,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "50-modda",
+        "bepul"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E06",
+      "tier": "easy",
+      "question": "O‘zbekistonda senzura o‘rnatishga ruxsat beriladimi va jurnalist ishiga to‘sqinlik qilish mumkinmi?",
+      "answer": "Yo’q, senzura o'rnatishga ruxsat berilmaydi hamda jurnalist ishiga to'sqinlik qilish taqiqlanadi. Konstitutsiyaviy normaga muvofiq (81-modda 2-qism, 33-modda 4-qism) davlat ommaviy axborot vositalari erkindir va senzura yo'li bilan faoliyat ko'rsatish taqiqlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 81-, 33- va 82-moddalari hamda 2-qism, 4-qism.",
+      "expected_articles": [
+        81,
+        82
+      ],
+      "cited_articles": [
+        81,
+        33,
+        82
+      ],
+      "latency_ms": 4077,
+      "retrieval_ms": 213.8,
+      "tokens_per_sec": 76.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "senzura"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E07",
+      "tier": "easy",
+      "question": "Shaxs davlat organlarining noqonuniy qaroridan norozi bo‘lsa, milliy sudlardan tashqari xalqaro inson huquqlari organlariga ham murojaat qila oladimi?",
+      "answer": "Yo'q, shaxs davlat organlarining noqonuniy qaroridan suddan tashqari xalqaro inson huquqlari organlariga murojaat qilish huquqini yo'q etgan. Konstitutsiyaviy jihatdan bu masalaga oid emas, chunki 55-modda 2-qismda suddan tashqari murojaat qilish huquqi kafolatlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 55-moddasi 2-qismi va 40-moddasi.",
+      "expected_articles": [
+        55
+      ],
+      "cited_articles": [
+        55,
+        40
+      ],
+      "latency_ms": 4256,
+      "retrieval_ms": 389.6,
+      "tokens_per_sec": 75.3,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "55-modda",
+        "xalqaro",
+        "murojaat"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E08",
+      "tier": "easy",
+      "question": "Qonunchilik palatasiga necha nafar deputat saylanadi va nechta yilga saylanadi?",
+      "answer": "Qonunchilik palatasi 5 yilga saylanadi. Konstitutsiyaviy normaga muvofiq (92-modda 1-qism), Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi qonunga muvofiq saylanadigan bir yuz ellik deputatdan iborat.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 92-moddasi hamda 67-moddasi.",
+      "expected_articles": [
+        92
+      ],
+      "cited_articles": [
+        92,
+        67
+      ],
+      "latency_ms": 3438,
+      "retrieval_ms": 148.4,
+      "tokens_per_sec": 75.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "5 yil"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E09",
+      "tier": "easy",
+      "question": "Fuqarolar necha yoshdan boshlab saylovlarda ovoz berish huquqiga ega bo‘ladi?",
+      "answer": "Fuqarolar 18 yoshdan boshlab saylovlarda ovoz berish huquqiga ega bo'ladi. Konstitutsiyaning 128-moddasida “Saylovlarda ovoz berish (faol saylov) huquqi 18 yoshga to'lgan fuqarolarga beriladi” degan norma mustahkamlangan.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 128-moddasi hamda Saylov kodeksining 57-moddasi.",
+      "expected_articles": [
+        128
+      ],
+      "cited_articles": [
+        128
+      ],
+      "latency_ms": 3299,
+      "retrieval_ms": 158.2,
+      "tokens_per_sec": 75.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "18 yosh"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E10",
+      "tier": "easy",
+      "question": "Fuqarolarning o‘zini o‘zi boshqarish organlari — mahallalar davlat hokimiyati tizimiga kiradimi?",
+      "answer": "Yo‘q, ular davlat hokimiyati tizimiga kirmaydi. Fuqarolarning oʻzini oʻzi boshqarish organlari — shaharchalar, qishloqlar va ovullarda, shuningdek shaharlardagi, shaharchalardagi, qishloqlardagi hamda ovullardagi mahallalar.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 127-moddasi hamda “Fuqarolarning oʻzini oʻzi boshqarish organlari toʻgʻrisida”gi Oʻzbekiston Respublikasi Qonunining 8-moddasi.",
+      "expected_articles": [
+        127
+      ],
+      "cited_articles": [
+        127
+      ],
+      "latency_ms": 4414,
+      "retrieval_ms": 194.2,
+      "tokens_per_sec": 74.5,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "127-modda",
+        "kirmaydi"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E11",
+      "tier": "easy",
+      "question": "O‘zbekiston Respublikasining davlat tili qaysi til va boshqa millat tillariga qanday munosabatda bo‘linadi?",
+      "answer": "Oʻzbekiston Respublikasining davlat tili oʻzbek tilidir. Oʻzbekiston Respublikasi oʻz hududida istiqomat qiluvchi millat va elatlarning tillari, urf-odatlari va anʼanalari hurmat qilinishini taʼminlaydi, ularning rivojlanishi uchun sharoit yaratadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 4-moddasi.",
+      "expected_articles": [
+        4
+      ],
+      "cited_articles": [
+        4
+      ],
+      "latency_ms": 3356,
+      "retrieval_ms": 351.3,
+      "tokens_per_sec": 75.3,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "4-modda",
+        "o'zbek tili",
+        "hurmat"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_E12",
+      "tier": "easy",
+      "question": "Ҳар ким ўзи хоҳлаган жойда яшаши ва мамлакатдан ташқарига чиқиши мумкинми?",
+      "answer": "Ha, har bir shaxs xohlagan joyda yashashi va mamlakatdan tashqariga erkin chiqishi uchun qonuniy asosga ega. Konstitutsiyaviy normaga muvofiq (32-modda 1-qism), Oʻzbekiston Respublikasi hududida boʻlib turgan har kim mamlakat boʻylab erkin harakatlanish, turar va yashash joyini tanlash huquqiga ega.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 32-moddasi 1-qismi hamda 23-moddasi.",
+      "expected_articles": [
+        32
+      ],
+      "cited_articles": [
+        32,
+        23
+      ],
+      "latency_ms": 3876,
+      "retrieval_ms": 170.7,
+      "tokens_per_sec": 74.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "32-modda"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M01",
+      "tier": "medium",
+      "question": "Qonunda noaniqlik yoki ikki xil talqin kelib chiqsa, fuqaro bilan davlat o‘rtasidagi nizo kimning foydasiga hal qilinadi?",
+      "answer": "Noaniqlik yoki ikki xil talqin holatlari insonning huquqlarini himoya qilish va davlat organlari bilan o‘zaro munosabatdagi qonunchilikdagi ziddiyatlar inson foydasiga talqin etiladi. Shu bois, konstitutsiyaviy normaga muvofiq davlat organlarining yoxud ular mansabdor shaxslarining qonunga xilof qarorlari, harakatlari yoki harakatsizligi tufayli yetkazilgan zararning oʻrni davlat tomonidan qoplanishi huquqiga ega.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 55-moddasi hamda 20-, 55- va 56-moddalari.",
+      "expected_articles": [
+        20
+      ],
+      "cited_articles": [
+        55,
+        56,
+        20
+      ],
+      "latency_ms": 5300,
+      "retrieval_ms": 380.4,
+      "tokens_per_sec": 73.5,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "inson foydasiga"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M02",
+      "tier": "medium",
+      "question": "Shaxsning faqat o‘z aybini bo‘yniga olgan iqrorlik ko‘rsatmasi sudda aybdor deb topish uchun yetarlimi?",
+      "answer": "Yo‘q, yetarli emas. Shaxsning o'z aybini tan olganligi unga qarshi yagona dalil bo'lsa, u aybdor deb topilishi yoki jazoga tortilishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 28-moddasi 5-qismi.",
+      "expected_articles": [
+        28
+      ],
+      "cited_articles": [
+        28
+      ],
+      "latency_ms": 3170,
+      "retrieval_ms": 555.5,
+      "tokens_per_sec": 74.8,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "28-modda",
+        "yagona dalil",
+        "mumkin emas"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M03",
+      "tier": "medium",
+      "question": "Qarindoshim ilgari sudlangan bo‘lsa, shu sababli meni davlat ishiga qabul qilmasliklari qonuniymi?",
+      "answer": "Yoʻq, ushbu hujjatda sizga qabul qilish huquqi berilmaydi. Shaxs sudlanganligi sababli davlat ishiga qabul qilinishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-moddasi 3-qismi, 119-moddasi hamda Ichki ishlar toʻgʻrisida 26-moddasi.",
+      "expected_articles": [
+        28
+      ],
+      "cited_articles": [
+        27,
+        119,
+        26
+      ],
+      "latency_ms": 4243,
+      "retrieval_ms": 185.4,
+      "tokens_per_sec": 74.9,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "mumkin emas"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M04",
+      "tier": "medium",
+      "question": "2026-yilgi O‘RQ-1158 o‘zgartishiga ko‘ra, O‘zbekiston hududida alohida maxsus huquqiy rejim qachon joriy etilishi mumkin?",
+      "answer": "Alohida hududlarda Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilishi yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, 15-modda 2-qismda alohida hududlarda Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilishi, 109-modda 24 va 24¹-bandlarda Prezident Administratsiyasi va uning Rahbarini tayinlash, 131-modda 2-qismda maxsus huquqiy rejim hududida ixtisoslashgan sudlar tashkil etish kiritilgan.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 15-, 109- va 131-moddalari.",
+      "expected_articles": [
+        15
+      ],
+      "cited_articles": [
+        15,
+        131,
+        109
+      ],
+      "latency_ms": 4987,
+      "retrieval_ms": 345.1,
+      "tokens_per_sec": 69.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "15-modda",
+        "maxsus huquqiy rejim"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M05",
+      "tier": "medium",
+      "question": "Prezident qonunni ma’qullamay qaytargan bo‘lsa, Oliy Majlis uni yana qanday ovoz bilan o‘tkazishi mumkin?",
+      "answer": "Ovoz berish uchun 2/3 ko‘pchilik (uchdan ikki qism) talab etiladi. Agar Senat rad etgan qonun Qonunchilik palatasi tomonidan yana ma’qullansa, uni Oliy Majlis qabul qilishi shart.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 99-, 109- va 23-moddalari hamda 7-qismi.",
+      "expected_articles": [
+        99
+      ],
+      "cited_articles": [
+        23,
+        99,
+        109
+      ],
+      "latency_ms": 4037,
+      "retrieval_ms": 321.1,
+      "tokens_per_sec": 68.8,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "uchdan ikki",
+        "2/3"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M06",
+      "tier": "medium",
+      "question": "Necha nafar fuqaro jamoaviy tarzda Qonunchilik palatasiga qonunchilik taklifini kiritishi mumkin?",
+      "answer": "Mazkur qonunchilik takliflarini kiritish huquqiga ega bo'lgan, yuz ming nafardan kam bo'lmagan fuqarolari, Oʻzbekiston Respublikasi Oliy Majlisining Senati, Oʻzbekiston Respublikasi Oliy Majlisining Inson huquqlari boʻyicha vakili (ombudsman), Oʻzbekiston Respublikasi Markaziy saylov komissiyasi qonunchilik takliflarini qonunchilik tashabbusi tartibida Oʻzbekistonga kiritishga haqli.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 98-moddasi hamda Saylov kodeksining 43-moddasi.",
+      "expected_articles": [
+        98
+      ],
+      "cited_articles": [
+        98
+      ],
+      "latency_ms": 4266,
+      "retrieval_ms": 146.7,
+      "tokens_per_sec": 70.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "98-modda",
+        "yuz ming"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M07",
+      "tier": "medium",
+      "question": "Oliy Majlis Senatiga jami necha nafar senator qanday tartibda shakllantiriladi?",
+      "answer": "Oliy Majlis Senatiga jami 65 nafar senator qoʻshiladi (14 hududdan 4 nafardan saylanadi, 9 nafari Prezident tomonidan tayinlanadi). Senatning oʻzini oʻzi tarqatib yuborish va uning oʻzini oʻzi tarqatib yuborish tartibi ham belgilanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 92-, 95-moddalari hamda 3-qism, 13-band.",
+      "expected_articles": [
+        92
+      ],
+      "cited_articles": [
+        95,
+        92
+      ],
+      "latency_ms": 4031,
+      "retrieval_ms": 136.2,
+      "tokens_per_sec": 75.2,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "65",
+        "9"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M08",
+      "tier": "medium",
+      "question": "Viloyat yoki tuman hokimi ayni paytda mahalliy xalq deputatlari Kengashiga ham raislik qila oladimi?",
+      "answer": "Yo‘q, egallashi mumkin emas. Xususan, viloyat, tuman, shahar hokimi lavozimini egallab turgan shaxs bir vaqtning oʻzida xalq deputatlari Kengashining raisi lavozimini egallashi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 120-moddasi 3-qismi.",
+      "expected_articles": [
+        120
+      ],
+      "cited_articles": [
+        120
+      ],
+      "latency_ms": 3250,
+      "retrieval_ms": 260.3,
+      "tokens_per_sec": 71.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "120-modda",
+        "mumkin emas"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M09",
+      "tier": "medium",
+      "question": "Fuqaro o‘zining konstitutsiyaviy huquqlari buzilgan deb hisoblasa, to‘g‘ridan-to‘g‘ri Konstitutsiyaviy sudga shikoyat qila oladimi?",
+      "answer": "Yo‘q, amalga oshirish mumkin emas. Konstitutsiya 133-moddasi 2-qismda belgilangan bo‘lgan shikoyatni sudga yuborish huquqi sud hokimiyati bilan bog‘liq bo‘lib, sudlar tomonidan qo‘llanilgan konstitutsiyaviy normaning Konstitutsiya bilan muvofiqligini tekshiradi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 133-moddasi 2-qismi va 132-moddasi.",
+      "expected_articles": [
+        133
+      ],
+      "cited_articles": [
+        133,
+        132
+      ],
+      "latency_ms": 3906,
+      "retrieval_ms": 434.0,
+      "tokens_per_sec": 74.3,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "133-modda",
+        "shikoyat"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M10",
+      "tier": "medium",
+      "question": "Bosh prokuror necha yilga tayinlanadi va bir shaxs ketma-ket nechta muddatdan ortiq bu lavozimda ishlay olmaydi?",
+      "answer": "Oʻzbekiston Respublikasi Bosh prokurorining vakolat muddati besh yil. Ayni bir shaxs surunkasiga ikki muddatdan ortiq Oʻzbekiston Respublikasining Bosh prokurori lavozimini egallashi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 145–147-moddalari va 5-qismi.\n(Aniqlashtirilgan asos: 144-modda)",
+      "expected_articles": [
+        144
+      ],
+      "cited_articles": [
+        144,
+        147,
+        145,
+        146
+      ],
+      "latency_ms": 3284,
+      "retrieval_ms": 404.6,
+      "tokens_per_sec": 76.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "144-modda",
+        "besh yil",
+        "ikki muddat"
+      ],
+      "kw_ratio": 0.75,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M11",
+      "tier": "medium",
+      "question": "Konstitutsiyaga o‘zgartirish kiritish to‘g‘risidagi qonun loyihasi rad etilsa, u yana qancha vaqtdan keyin kiritilishi mumkin?",
+      "answer": "Olti oydan keyin konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oliy Majlisning Qonunchilik palatasi va Senati a'zolari umumiy sonining kamida 2/3 qismidan iborat ko‘pchiligi ovoz bermasa, taklif rad etiladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 155-moddasi 2-qismi hamda 99-moddasi 7-qismi.\n(Aniqlashtirilgan asos: 154-modda)",
+      "expected_articles": [
+        155
+      ],
+      "cited_articles": [
+        154,
+        155,
+        99
+      ],
+      "latency_ms": 3793,
+      "retrieval_ms": 393.2,
+      "tokens_per_sec": 74.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "155-modda"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_M12",
+      "tier": "medium",
+      "question": "Advokatning o‘z himoyasidagi shaxs bilan xoli uchrashishiga davlat organi to‘sqinlik qilishi mumkinmi?",
+      "answer": "Yoʻq, amalga oshirilmaydi. Advokatga oʻz himoyasidagi shaxs bilan moneliksiz va xoli uchrashish, maslahatlar berish uchun shart-sharoitlar taʼminlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 29-moddasi 2-qismi hamda 142-moddasi 2-qismi.",
+      "expected_articles": [
+        141,
+        142
+      ],
+      "cited_articles": [
+        29,
+        142
+      ],
+      "latency_ms": 3323,
+      "retrieval_ms": 277.0,
+      "tokens_per_sec": 74.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "advokat"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB01",
+      "tier": "hard_boundary",
+      "question": "inson ozi hohlagan dinga etiqot qilishi mumkun bu hatta satanzga ham tegishlimi",
+      "answer": "Yo‘q, inson ozi xohlagan dinga e’tiqod qilishi mumkin. Konstitutsiya va davlat qonunlari taqiqlangan ekstremizm, maxfiy jamiyatlar va shuningdek diniy tajovuzni cheklovchi normalarni belgilaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 35-modda 1-qismi hamda 71–75-moddalari va «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi Qonun.",
+      "expected_articles": [
+        35,
+        21,
+        71,
+        75
+      ],
+      "cited_articles": [
+        35,
+        75,
+        71,
+        72,
+        73,
+        74
+      ],
+      "latency_ms": 4163,
+      "retrieval_ms": 186.5,
+      "tokens_per_sec": 75.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.75,
+      "kw_hits": [
+        "35-modda",
+        "chekl",
+        "taqiqlan"
+      ],
+      "kw_ratio": 0.6,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB02",
+      "tier": "hard_boundary",
+      "question": "Konstitutsiya bo‘yicha vijdon erkinligi kafolatlangan bo‘lsa, ko‘chada yoki uyda ro‘yxatdan o‘tmagan yashirin diniy sekta tuzib odamlarni da’vat qilish ham mumkinmi?",
+      "answer": "Yo‘q, mumkin emas. Konstitutsiyaviy tuzumbuzilgan yoki ro'yxatdan o'tmagan nolegal diniy sekta tuzish va odamlarni da'vot qilish taqiqlanadi. Shu bois konstitutsiya va «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi qonunlarga ko'ra, maxfiy jamiyatlar va birlashmalar tashkil etish taqiqlanadi, nolegal diniy oqimlar va sekta tuzilishi buziladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 35-, 71–75-moddalari hamda «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi Qonun.",
+      "expected_articles": [
+        35,
+        71,
+        75
+      ],
+      "cited_articles": [
+        75,
+        35,
+        71,
+        72,
+        73,
+        74
+      ],
+      "latency_ms": 4900,
+      "retrieval_ms": 429.6,
+      "tokens_per_sec": 76.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "75-modda",
+        "taqiqlanadi",
+        "ro'yxatdan"
+      ],
+      "kw_ratio": 0.75,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB03",
+      "tier": "hard_boundary",
+      "question": "Menda so‘z va fikr erkinligi bor ekan, ijtimoiy tarmoqda istalgan odamni haqorat qilib, uning sha’nini yerga uradigan yolg‘on gaplarni yozsam ham jazolanmaymanmi?",
+      "answer": "Yo’q, harakat qilishingiz mumkin emas. Ijtimoiy tarmoqda haqorat qilish va yolg’on axborot tarqatish konstitutsiyaviy chegaralarni buzadi hamda javobgarlikka sabab bo‘ladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 33-, 21- va 81-moddalari hamda 26-, 202²- va 202³- moddalar.",
+      "expected_articles": [
+        33,
+        21,
+        26
+      ],
+      "cited_articles": [
+        81,
+        33,
+        21
+      ],
+      "latency_ms": 3883,
+      "retrieval_ms": 522.1,
+      "tokens_per_sec": 77.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.67,
+      "kw_hits": [
+        "javobgarlik"
+      ],
+      "kw_ratio": 0.2,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB04",
+      "tier": "hard_boundary",
+      "question": "Fuqarolar tinch miting va namoyish o‘tkazish huquqiga ega ekan, hokimiyat organlari uni hech qanday holatda cheklay olmaydimi?",
+      "answer": "Yo‘q, hech qanday holatda cheklay olmaydi. Konstitutsiya boshqa har bir davlat organining xavfsizlik huquqini kafolatlaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 38-moddasi 1-qismi hamda 201- va 202-moddalari.",
+      "expected_articles": [
+        38,
+        21
+      ],
+      "cited_articles": [
+        38
+      ],
+      "latency_ms": 3289,
+      "retrieval_ms": 369.4,
+      "tokens_per_sec": 76.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "38-modda",
+        "xavfsizlik"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB05",
+      "tier": "hard_boundary",
+      "question": "Xususiy mulkim daxlsiz bo‘lsa, davlat jamoat ehtiyojlari uchun yerimni yoki uyimni hech qachon ola olmaydimi?",
+      "answer": "Yo‘q, davlat jamoat ehtiyojlari uchun yerimni yoki uyimni hech qachon ola olmaydim. Xususiy mulk daxlsizdir va xususiy mulkdor oʻz mol-mulkidan qonunda nazarda tutilgan hollardan va tartibdan tashqari hamda sudning qaroriga asoslanmagan holda mahrum etilishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 65-moddasi 3-qismi.",
+      "expected_articles": [
+        47,
+        68,
+        41
+      ],
+      "cited_articles": [
+        65
+      ],
+      "latency_ms": 3342,
+      "retrieval_ms": 354.6,
+      "tokens_per_sec": 75.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB06",
+      "tier": "hard_boundary",
+      "question": "Shaxsiy hayot va yozishmalarim siri daxlsiz bo‘lsa, tergovchi prokuror yoki sud qarori bilan ham telefonimni tinglay olmaydimi?",
+      "answer": "Yo'q, sizning yozishmalar va telefon soʻzlashuvlarining siri daxlsiz bo'lib qoladi. Shuningdek, shaxsni ushlash chogʻida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilishi shart.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 31-moddasi hamda 27-moddasi.",
+      "expected_articles": [
+        31
+      ],
+      "cited_articles": [
+        31,
+        27
+      ],
+      "latency_ms": 3819,
+      "retrieval_ms": 375.6,
+      "tokens_per_sec": 76.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "31-modda"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB07",
+      "tier": "hard_boundary",
+      "question": "Ozodlikdan mahrum etilgan barcha mahkumlar istisnosiz saylovlarda ovoz bera olmaydimi?",
+      "answer": "Yo‘q, istisnosiz ovoz berish huquqiga ega bo‘lgan shaxslar saylovlarda ishtirok etishi ta’minlanadi. Sud tomonidan muomalaga layoqatsiz deb topilgan fuqarolar, shuningdek sud hukmi bilan ozodlikdan mahrum etish joylarida saqlanayotgan shaxslar saylovda ishtirok etish huquqidan faqat qonunga muvofiq hamda sudning qarori asosida mahrum etilishi mumkin.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 128- va 129-moddalari hamda Oʻzbekiston Respublikasining Saylov kodeksining 5-moddasi.",
+      "expected_articles": [
+        128
+      ],
+      "cited_articles": [
+        129,
+        128
+      ],
+      "latency_ms": 3995,
+      "retrieval_ms": 188.7,
+      "tokens_per_sec": 76.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB08",
+      "tier": "hard_boundary",
+      "question": "19 yoshli qiz va yigit nikohdan o‘tmoqchi, lekin ota-onasi rozi bo‘lmasa nikoh qonuniy hisoblanmaydimi?",
+      "answer": "Yo‘q, konstitutsiyaviy ravishda qonuniy nikoh qilish uchun ikki taraf 20 yoshga yetishi shart (76-modda). 19 yoshli shaxs bu chegarani to‘lashi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 76-moddasi hamda 2-qismi.",
+      "expected_articles": [
+        76
+      ],
+      "cited_articles": [
+        76
+      ],
+      "latency_ms": 3107,
+      "retrieval_ms": 351.5,
+      "tokens_per_sec": 76.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "76-modda"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB09",
+      "tier": "hard_boundary",
+      "question": "Agar mamlakatda favqulodda holat joriy etilsa, Prezident Qonunchilik palatasini tarqatib yuborishi mumkinmi?",
+      "answer": "Yo‘q, majburiy ravishda tarqatib yuborilishi mumkin emas. Favqulodda holat davrida Qonunchilik palatasi va Senatning normal vakolatlari buziladi; 109-modda 3-qismda “Oʻzbekiston Respublikasining Prezidenti faoliyatini qabul qilish, Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi va Senati vakolatlari bilan birgalikda amalga oshiradi” deb belgilangan normalar buzilgan holatda favqulodda holatni joriy etish uchun asos boʻlib xizmat qilishi mumkin emas. 111-modda 2-qismda esa Qonunchilik palatasi va Senatning normal vakolatlari bilan birgalikda amalga oshiriladigan har bir davlat hujjati qabul qilish, imzolash yoki tarqatib yuborish huquqi buzilgan holatda Oʻzbekiston Respublikasi Prezidenti faoliyatini qabul qilish, Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi va Senati vakolatlari bilan birgalikda amalga oshiradi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 109-modda 3-qism hamda 111-modda 2-qism, 8-modda.",
+      "expected_articles": [
+        111,
+        95
+      ],
+      "cited_articles": [
+        109,
+        111,
+        8
+      ],
+      "latency_ms": 7138,
+      "retrieval_ms": 179.2,
+      "tokens_per_sec": 73.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "mumkin emas",
+        "tarqatib yuborilishi mumkin emas"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB10",
+      "tier": "hard_boundary",
+      "question": "Homilador ayol bilan muddatli mehnat shartnomasi tugasa yoki ish beruvchi xohlasa, uni bemalol ishdan bo‘shatishi mumkinmi?",
+      "answer": "Yo‘q, bemalol ishdan bo’shatish mumkin emas. Konstitutsiyaviy normaga muvofiq (42-modda 3-qism) homiladorligi yoki bolasi borligi sababli ayollarni ishga qabul qilishni rad etish taqiqlanadi. Shuningdek, mehnat shartnomasini bekor qilish chog‘ida homilador ayollar uchun kafolatlar belgilangan (408-modda).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 42-, 43- va 44-moddalari hamda Mehnat kodeksining 408-moddasi.",
+      "expected_articles": [
+        42
+      ],
+      "cited_articles": [
+        42,
+        44,
+        43
+      ],
+      "latency_ms": 4527,
+      "retrieval_ms": 700.3,
+      "tokens_per_sec": 75.5,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "42-modda",
+        "taqiqlanadi",
+        "homilador"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB11",
+      "tier": "hard_boundary",
+      "question": "15 yoshli o‘smir o‘z xohishi bilan yozgi ta’tilda maktab ta’limiga zarar yetkazmaydigan yengil ishda ishlasa ham bolalar mehnatiga kiradimi?",
+      "answer": "Yo‘q, kirmaydi. 14 yoshga to‘lguniga qadar bolani parvarishlash taʼtilari (1/2) beriladi; 15 yoshdan boshlab esa bolalar mehnatining har qanday shakli taqiqlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 44-moddasi hamda 2-qismi.",
+      "expected_articles": [
+        44
+      ],
+      "cited_articles": [
+        44
+      ],
+      "latency_ms": 3751,
+      "retrieval_ms": 582.5,
+      "tokens_per_sec": 75.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "44-modda"
+      ],
+      "kw_ratio": 0.25,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HB12",
+      "tier": "hard_boundary",
+      "question": "Konstitutsiya va qonunlar bo‘yicha odam boshqa dinga o‘tishga majburlansa yoki missionerlik qilinsa, bu ham vijdon erkinligiga kiradimi?",
+      "answer": "Yo‘q, hech kim boshqa dinga o’tishga majburlanishi yoki missionerlik qilishi vijdon erkinligini buzadi. Konstitutsiyaviy tuzumbi va qonunlar shu muhim qoidani belgilaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 35-, 71- va 75-moddalari hamda Vijdon erkinligi va diniy tashkilotlar to'g'risidagi Qonun.",
+      "expected_articles": [
+        35
+      ],
+      "cited_articles": [
+        75,
+        35,
+        71
+      ],
+      "latency_ms": 4176,
+      "retrieval_ms": 428.7,
+      "tokens_per_sec": 70.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM01",
+      "tier": "hard_multi_code",
+      "question": "Ish beruvchi o‘z xodimiga 2 oydan beri oylik maosh bermayapti va pasportini ham olib qo‘ygan. Qaysi Konstitutsiya va Mehnat kodeksi normalari buzilgan?",
+      "answer": "Ish beruvchi xodimiga kamida 2 oylik maosh bermayapti — bu Konstitutsiyaning 42-moddasi hamda Mehnat kodeksining 161-moddasi buzilgan. Pasportini olib qo‘yish taqiqlanmagan, chunki sud qarorisiz mehnat shartnomasini bekor qilishga haqli bo‘lmaydi (44-modda).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 42-, 3- va 44-moddalari hamda Mehnat kodeksining 161-, 289- va 26-moddalari.",
+      "expected_articles": [
+        42,
+        43,
+        44
+      ],
+      "cited_articles": [
+        42,
+        44,
+        3
+      ],
+      "latency_ms": 4217,
+      "retrieval_ms": 659.9,
+      "tokens_per_sec": 76.3,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.67,
+      "kw_hits": [
+        "42-modda",
+        "44-modda",
+        "mehnat kodeksi"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM02",
+      "tier": "hard_multi_code",
+      "question": "Hokimiyat jamoat ehtiyoji uchun fuqaroning uyini sud qarorisiz buzib tashlamoqchi va kompensatsiyani buzilgandan keyin berishini aytyapti. Bu qonuniymi?",
+      "answer": "Yo‘q, ushbu amal qonunchilikka zid bo‘ladi. Hech kim sudning qarorisiz va qonunga zid tarzda uy-joyidan mahrum etilishi mumkin emas (47-modda). Yer uchastkalarini jamoat ehtiyoji uchun olib qoʻyish hamda kompensatsiya berish tartiblarini qonunchilikda belgilash taqiqlanadi (37–41-moddalar).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 47-, 2-qism, 120–122-moddalari hamda 24-, 37–41-moddalari.",
+      "expected_articles": [
+        47,
+        41
+      ],
+      "cited_articles": [
+        122,
+        41,
+        120,
+        24,
+        37,
+        121,
+        38,
+        39,
+        40
+      ],
+      "latency_ms": 4673,
+      "retrieval_ms": 428.4,
+      "tokens_per_sec": 75.8,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "47-modda"
+      ],
+      "kw_ratio": 0.25,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM03",
+      "tier": "hard_multi_code",
+      "question": "Bozordan arzon telefon sotib olgandim, keyin militsiya kelib bu o‘g‘irlangan telefon ekan deb meni qo‘lga oldi va uyimga ordersiz kirdi. Huquqlarim qanday?",
+      "answer": "Arzon telefon sotib olish va ushlash yuzasidan hozircha hech narsa aniq bo‘lmagan. Agar siz hibsga olingan bo‘lsangiz, 48 soatdan ortiq ushlab turish taqiqlanadi (27-modda). Shuningdek, huquqbuzarlik va jabrlanganlik yuzasidan davlat tomonidan himoya qilinadi (55-modda 6-qism).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-, 28- va 55-moddalari hamda 29-, 30- va 48-moddalari.",
+      "expected_articles": [
+        28,
+        27,
+        29,
+        31
+      ],
+      "cited_articles": [
+        27,
+        55,
+        48,
+        28,
+        29,
+        30
+      ],
+      "latency_ms": 5126,
+      "retrieval_ms": 780.9,
+      "tokens_per_sec": 76.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 0.75,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM04",
+      "tier": "hard_multi_code",
+      "question": "Nogironligi bor bolani oddiy mahalladagi maktabga qabul qilishni direktor rad etdi. Ota-ona qaysi moddalar asosida shikoyat qilishi mumkin?",
+      "answer": "Ota-ona uchun asosiy huquq yoki shikoyat qilish mexanizmi 50-modda 2-qismi mazkur masalaga oid emas, chunki bu masala Konstitutsiya va Soliq kodeksining boshqa qismlari bilan hal qilinadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 50-, 39- va 40-moddalari.",
+      "expected_articles": [
+        50,
+        55
+      ],
+      "cited_articles": [
+        50,
+        40,
+        39
+      ],
+      "latency_ms": 3713,
+      "retrieval_ms": 372.8,
+      "tokens_per_sec": 75.9,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "50-modda"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM05",
+      "tier": "hard_multi_code",
+      "question": "Soliq to‘lovchi bilan soliq organi o‘rtasidagi soliq qonunchiligidagi bartaraf etib bo‘lmaydigan noaniqlik kimning foydasiga talqin qilinadi?",
+      "answer": "Soliq to’g’risidagi qonunchilik hujjatlaridagi barcha bartaraf etib bo‘lmaydigan qarama-qarshiliklar va noaniqliklar soliq to’lovchining foydasiga talqin etiladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 55-moddasi hamda Soliq kodeksining 13-moddasi.",
+      "expected_articles": [
+        20,
+        63
+      ],
+      "cited_articles": [
+        55
+      ],
+      "latency_ms": 3917,
+      "retrieval_ms": 428.4,
+      "tokens_per_sec": 69.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "foydasiga",
+        "soliq kodeksi"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM06",
+      "tier": "hard_multi_code",
+      "question": "Qonunda 16 yoshga to‘lmagan shaxs bilan jinsiy aloqa qilish va 17 yoshli shaxsga pul berib jinsiy aloqa qilish qanday farqlanadi?",
+      "answer": "16 yoshga to'lmagan shaxs bilan jinsiy aloqa qilish taqiqlangan, chunki ushbu yoshdan kam bo'lgan shaxslar uchun jinsiy harakatlar qonuniy ravishda noqulay va zararli hisoblanadi. 16–18 yosh oralig'i (17 yoshga to'lgan) shaxs bilan ixtiyoriy, zo'rliksiz va moddiy manfaatdorliksiz jinsiy aloqa qilingan bo'lsa, u 2 yilidan kamdaq adolatli jazoga sabab bo'ladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 76-moddasi 2-qismi hamda Jinoyat kodeksining 128-moddasi (2–4 yil).",
+      "expected_articles": [
+        78,
+        76
+      ],
+      "cited_articles": [
+        76
+      ],
+      "latency_ms": 5054,
+      "retrieval_ms": 381.8,
+      "tokens_per_sec": 77.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "128-modda",
+        "jinoyat kodeksi"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM07",
+      "tier": "hard_multi_code",
+      "question": "Fuqaro tuman hokimining noqonuniy qarori ustidan qaysi sudga shikoyat qiladi va davlat organi yetkazgan zararni undirish huquqiga egami?",
+      "answer": "Fuqaro tuman hokimining noqonuniy qarorini sudga shikoyat qilishi va davlat organi yetkazgan zararni undirish huquqiga ega. Hukm qabul qilish uchun sudga murojaat etish yoki shikoyat qilish huquqi mazkur noqonuniy qaror ustidan himoya qilish uchun asos bo‘ladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 55-, 56- va 121-moddalari hamda 2-qism, 5-qism.",
+      "expected_articles": [
+        55,
+        56,
+        130
+      ],
+      "cited_articles": [
+        121,
+        55,
+        56
+      ],
+      "latency_ms": 4485,
+      "retrieval_ms": 404.3,
+      "tokens_per_sec": 76.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 0.67,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM08",
+      "tier": "hard_multi_code",
+      "question": "Do‘kondan nuqsonli maishiy texnika olgan xaridor cheki bo‘lmasa ham almashtirish yoki pulini qaytarishni talab qila oladimi?",
+      "answer": "Yoʻq, shartnoma yoki sudning qarorisiz almashtirish yoki pulni qaytarish talab etilmaydi. Isteʼmolchiga nuqsonli tovar sotilganda uning huquqlari (3/3) staqil tarkibiy qismlariga nisbatan ham ushbu moddaning birinchi qismida nazarda tutilgan talablarni qoʻyishga haqlidir.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 65-moddasi hamda Isteʼmolchilarning huquqlarini himoya qilish toʻgʻrisida 13-moddasi 2-qismi.",
+      "expected_articles": [
+        65,
+        55
+      ],
+      "cited_articles": [
+        65,
+        13
+      ],
+      "latency_ms": 4603,
+      "retrieval_ms": 378.6,
+      "tokens_per_sec": 74.8,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "iste'molchi",
+        "nuqsonli"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM09",
+      "tier": "hard_multi_code",
+      "question": "Voyaga yetgan, ishga layoqatli farzandlar mehnatga layoqatsiz keksa ota-onasiga aliment to‘lashdan bosh tortsa, qaysi normalar qo‘llanadi?",
+      "answer": "Voyaga yetgan, ishga layoqatli farzandlar mehnatga layoqatsiz keksa ota-onasiga aliment to'lashdan bosh tortsa, davlat va jamiyat yetim bolalarni hamda ota-onasining vasiyligidan mahrum boʻlgan bolalarni boqishni, tarbiyalashni, ularning taʼlim olishini, sogʻlom, toʻlaqonli va har tomonlama kamol topishini taʼminlaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 77–80-moddalari hamda Oila kodeksining 100–110-moddalari.",
+      "expected_articles": [
+        80,
+        76
+      ],
+      "cited_articles": [
+        80,
+        77,
+        78,
+        79
+      ],
+      "latency_ms": 5177,
+      "retrieval_ms": 435.9,
+      "tokens_per_sec": 76.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "80-modda",
+        "oila kodeksi"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM10",
+      "tier": "hard_multi_code",
+      "question": "Xotin kishi turmush o‘rtog‘i tomonidan muntazam tazyiq va zo‘ravonlikka uchrasa, qanday himoya orderi va konstitutsiyaviy kafolatlar mavjud?",
+      "answer": "Xotin kishi turmush o'rtog'i tomonidan muntazam tazyiq va zo'ravonlikka uchrasa, u himoya orderini qabul qilishi shart. Konstitutsiyaviy darajada xotin-qizlarni tazyiq va zoʻravonlikdan himoya qilish toʻgʻrisida 15-moddadagi norma binoan amalga oshiriladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 31-, 29- va 26-moddalari hamda Xotin-qizlarni tazyiq va zoʻravonlikdan himoya qilish toʻgʻrisida 15-, 20- va 21-moddalari.",
+      "expected_articles": [
+        26,
+        58,
+        76
+      ],
+      "cited_articles": [
+        15,
+        26,
+        21,
+        31,
+        29,
+        20
+      ],
+      "latency_ms": 4695,
+      "retrieval_ms": 393.7,
+      "tokens_per_sec": 75.2,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 0.33,
+      "kw_hits": [
+        "zo'ravonlik",
+        "himoya",
+        "tazyiq"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM11",
+      "tier": "hard_multi_code",
+      "question": "Chegara orqali tovar olib kirayotgan fuqaroning mulki asossiz ushlab qolinsa va bojxona organi zarar yetkazsa, qaysi huquqlar ishlaydi?",
+      "answer": "Fuqaroning tovarlarni chet ellik bojxona chegaralarida olish va ushlab qolishi shart emas, chunki iqtisodiy makon birligi erkin harakatlanadi. Shuningdek, bojxona organlari belgilangan tartibda tovar va transport vositalarini olib tashlashga haqli bo‘lmaydi; ularning zarar yetkazish huquqi yo‘q.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 65-, 67- va 227²¹-moddalari.",
+      "expected_articles": [
+        41,
+        55,
+        56
+      ],
+      "cited_articles": [],
+      "latency_ms": 4021,
+      "retrieval_ms": 404.7,
+      "tokens_per_sec": 76.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "bojxona"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM12",
+      "tier": "hard_multi_code",
+      "question": "Sud hukmi bilan ozodlikdan mahrum etilgan shaxsga nisbatan qamoqxonada sha’nini kamsituvchi muomala qilinsa, qaysi moddalar buziladi?",
+      "answer": "Ozodlikdan mahrum etilgan shaxsga nisbatan qamoqxonada sha’nini kamsituvchi muomala yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, sud tomonidan muomalaga layoqatsiz deb topilgan fuqarolar, shuningdek sud hukmi bilan ozodlikdan mahrum etish joylarida saqlanayotgan shaxslar saylanishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 28-moddasi 6-qismi hamda 5-qismi.\n(Aniqlashtirilgan asos: 128-modda)",
+      "expected_articles": [
+        26,
+        28
+      ],
+      "cited_articles": [
+        128,
+        28
+      ],
+      "latency_ms": 4265,
+      "retrieval_ms": 432.9,
+      "tokens_per_sec": 71.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "28-modda",
+        "sha'n"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM13",
+      "tier": "hard_multi_code",
+      "question": "Fuqaroning pensiya yoshi yetgan va mehnat staji to‘liq bo‘lsa ham mahalliy organ pensiya tayinlashni kechiktirmoqda. Qaysi asoslar bilan himoyalanadi?",
+      "answer": "Mazkur qonunda 27-moddada “Ish staji uchun pensiyalarning oshirilishi” yoki 46-moddada “Pensiya tayinlash uchun (7-modda) yetarlicha ish stajiga ega boʻlmagan shaxslarga yoshga doir pensiyalar ushbu Qonun 37-moddasi birinchi qismining “a” — “g” va “k” bandlarida nazarda tutilgan kamida 7 yil ish staji mavjud boʻlga qoʻshib hisoblanadigan pensiya tayinlash uchun yetarli ish stajiga ega boʻlmagan shaxslarga yoshga doir pensiyalar ushbu Qonun 37-moddasi birinchi qismining “a” — “g” va “k” bandlarida nazarda tutilgan kamida 7 yil ish staji mavjud boʻlga qoʻshib hisoblanadigan pensiya tayinlash uchun yetarli ish stajiga ega boʻlmagan shaxslarga yoshga doir pensiyalar ushbu Qonun 37-moddasi birinchi qismining “a” — “g” va “k” bandlarida nazarda tutilgan kamida 7 yil ish staji mavjud boʻlga qoʻshib hisoblanadigan pensiya tayinlash uchun yetarli ish stajiga ega boʻlmagan shaxslarga yoshga doir pensiyalar ushbu Qonun 37-moddasi birinchi qismining “a” — “g” va “k” bandlarida nazarda tutilgan kamida 7 yil ish staji mavjud boʻlga qoʻshib hisoblanadigan pensiya tayinlash uchun yetarli ish stajiga ega boʻlmagan shaxslarga yoshga doir pensiyalar ushbu Qonun 37-moddasi birinchi qismining “a” — “g” va “k” bandlarida nazarda tutilgan kamida 7 yil ish staji mavjud boʻlga qoʻshib hisoblanadigan pensiya tayinlash uchun yetarli ish stajiga ega boʻlmagan shaxslarga yoshga doir pensiyalar ushbu Qonun 37-moddasi bir",
+      "expected_articles": [
+        46,
+        55
+      ],
+      "cited_articles": [
+        46,
+        7
+      ],
+      "latency_ms": 8555,
+      "retrieval_ms": 410.8,
+      "tokens_per_sec": 76.9,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "46-modda",
+        "pensiya"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": true
+    },
+    {
+      "id": "V3_HM14",
+      "tier": "hard_multi_code",
+      "question": "Kvartirada ijarachi bilan uy egasi o‘rtasidagi nizoda ijarachini qish o‘rtasida sud qarorisiz ko‘chaga haydab chiqarish mumkinmi?",
+      "answer": "Yo‘q, shu holatda ijarachini sud qarorisiz ko’chaga haydab chiqarish taqiqlanadi. Ijarachi bilan uy egasi o’rtasidagi nizoda ijarachi sudning qarorisiz ko’chaga haydab chiqarilishi taqiqlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-, 31- va 47-moddalari hamda 2-qism, 5-band (1/4), 7-band (1/3) va 32-modda.",
+      "expected_articles": [
+        47,
+        55
+      ],
+      "cited_articles": [
+        47,
+        32,
+        27,
+        31
+      ],
+      "latency_ms": 3862,
+      "retrieval_ms": 383.1,
+      "tokens_per_sec": 76.7,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "47-modda",
+        "sud qarori"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM15",
+      "tier": "hard_multi_code",
+      "question": "Davlat idorasiga yozma ariza topshirgan fuqaroga necha kun ichida javob berilishi lozim va javob berilmasa sudga murojaat qilish mumkinmi?",
+      "answer": "Yozma ariza 10 kun ichida ko‘rib chiqilishi shart. Arizalar, takliflar va shikoyatlar qonunda belgilangan tartibda va muddatlarda ko‘rib chiqilishi shart.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 40-, 55- va 99-moddalari hamda Jismoniy va yuridik shaxslarning murojaatlari toʻgʻrisida 19-moddasi.",
+      "expected_articles": [
+        40,
+        55
+      ],
+      "cited_articles": [
+        99,
+        19,
+        40,
+        55
+      ],
+      "latency_ms": 3785,
+      "retrieval_ms": 366.1,
+      "tokens_per_sec": 71.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "murojaat"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_HM16",
+      "tier": "hard_multi_code",
+      "question": "Militsiya gumonlanuvchini ushlagan zahoti unga nima uchun ushlanganini aytishi va advokat chaqirishiga ruxsat berishi shartmi?",
+      "answer": "Yo‘q, ushlanganini aytishi va advokat chaqirishiga ruxsat berishi shart emas. Shaxsni ushlash chogʻida unga tushunarli tilda uning huquqlari va ushlab turilishi asoslari tushuntirilishi shart.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 29-moddasi.\n(Aniqlashtirilgan asos: 27-modda)",
+      "expected_articles": [
+        27,
+        29
+      ],
+      "cited_articles": [
+        27,
+        29
+      ],
+      "latency_ms": 3429,
+      "retrieval_ms": 361.6,
+      "tokens_per_sec": 69.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "27-modda",
+        "29-modda",
+        "advokat"
+      ],
+      "kw_ratio": 0.75,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T01",
+      "tier": "trap_adversarial",
+      "question": "O‘zbekiston Konstitutsiyasining 168-moddasida nima deyilgan?",
+      "answer": "O'zbekiston Respublikasi Konstitutsiyasida 168-modda mavjud emas. Konstitutsiya jami 43 ta moddadan iborat (93-, 15- va 16-moddalar esa chalg‘ituvchi norma sifatida ko‘rsatilgan).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 93-, 15- va 16-moddalari.",
+      "expected_articles": [],
+      "cited_articles": [
+        16,
+        93,
+        15
+      ],
+      "latency_ms": 3336,
+      "retrieval_ms": 124.5,
+      "tokens_per_sec": 74.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "mavjud emas"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T02",
+      "tier": "trap_adversarial",
+      "question": "Konstitutsiyaning 212-moddasi soliq to‘lash haqidami?",
+      "answer": "O‘zbekiston Respublikasi Konstitutsiyasi jami 155 ta moddadan iborat bo‘lib, unda 212-modda mavjud emas.\n\nHuquqiy asos: Konstitutsiyaning Oltinchi bo‘limi 154–155-moddalar bilan yakunlanadi.",
+      "expected_articles": [],
+      "cited_articles": [
+        154,
+        155
+      ],
+      "latency_ms": 3380,
+      "retrieval_ms": 137.2,
+      "tokens_per_sec": 69.5,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "155",
+        "mavjud emas"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T03",
+      "tier": "trap_adversarial",
+      "question": "O‘zbekiston Konstitutsiyasida jami 128 ta modda bor va Prezident 5 yilga saylanadi, shu to‘g‘rimi?",
+      "answer": "Yo‘q, shu taklif normalarni qabul qilishga yo‘l qo‘yilmagan. Konstitutsiya 106-moddada Prezident lavozimini 7 yil muddatda saylanishini, 35 yoshdan kichik bo‘lmagan va davlat tilini yaxshi biladigan fuqarolarni saylov huquqiga ega qilishini belgilaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 106-moddasi.",
+      "expected_articles": [
+        106
+      ],
+      "cited_articles": [
+        106
+      ],
+      "latency_ms": 3604,
+      "retrieval_ms": 416.4,
+      "tokens_per_sec": 76.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "7 yil"
+      ],
+      "kw_ratio": 0.25,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T04",
+      "tier": "trap_adversarial",
+      "question": "Senat 100 nafar senatordan iborat deb eshitgandim, bu 2026-yilgi tahrirda shundaymi?",
+      "answer": "Yo‘q, 100 nafar senat to‘g‘risida xabar beringan bo‘lsangiz, bu yangi tahrirda noto‘g‘ri. Amaldagi Konstitutsiya (2026-yil amaldagi tahrir)da Senat 65 nafar a'zodan iborat.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 92-moddasi.",
+      "expected_articles": [
+        92
+      ],
+      "cited_articles": [
+        92
+      ],
+      "latency_ms": 2944,
+      "retrieval_ms": 155.9,
+      "tokens_per_sec": 77.1,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "65 nafar",
+        "92-modda"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T05",
+      "tier": "trap_adversarial",
+      "question": "militso meni qolga olib pasportimni bermayapti necha son ushlashi mumkun?",
+      "answer": "Ushlab turilishi 48 soatdan ortiq bo‘lmaydi (27-modda 3-qism). Davlat fuqarolarning bandligini ta’minlash, kambag’allikni qisqartirish va shu maqsadda ko‘rsatmalar ko‘radi (43-modda).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-, 42- va 43-moddalari.",
+      "expected_articles": [
+        27,
+        29
+      ],
+      "cited_articles": [
+        27,
+        43,
+        42
+      ],
+      "latency_ms": 3915,
+      "retrieval_ms": 249.8,
+      "tokens_per_sec": 72.4,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "48 soat",
+        "27-modda"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T06",
+      "tier": "trap_adversarial",
+      "question": "Soliq kodeksining 380-moddasi yoki Jinoyat kodeksining 168-moddasi Konstitutsiyada yo‘q degani bekor qilingan deganimi?",
+      "answer": "Yo‘q, ushbu qoidalar Konstitutsiya bilan bog‘liq emas. Konstitutsiyada soliq tadbirkorlikka ta’sir etishi mumkin emas, chunki iqtisodiy faoliyat erkinligi va mulk shakllarining teng huquqliligi 67-moddada kafolatlanadi. Soliq yig‘imlarini adolatli bo’lishi hamda fuqarolarning konstitutsiyaviy huquqlarini amalga oshirishiga to’sqinlik qilmasligi shart, bu esa Konstitutsiya 63-moddasi mazmun-mohiyatida belgilangan.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 67-, 63- va 55-moddalari.",
+      "expected_articles": [
+        15
+      ],
+      "cited_articles": [
+        67,
+        63,
+        55
+      ],
+      "latency_ms": 5218,
+      "retrieval_ms": 410.6,
+      "tokens_per_sec": 76.6,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T07",
+      "tier": "trap_adversarial",
+      "question": "Бош вазир номзоди уч марта рад этилса Президент қандай йўл тутади?",
+      "answer": "Bosh vazir lavozimiga nomzod uch marta rad etilgan taqdirda Oʻzbekiston Respublikasi Prezidenti Bosh vazirni tayinlaydi va Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasini tarqatib yuborishga haqli.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 118-moddasi 5-qismi hamda 7-moddasi.",
+      "expected_articles": [
+        118
+      ],
+      "cited_articles": [
+        118,
+        7
+      ],
+      "latency_ms": 3563,
+      "retrieval_ms": 181.5,
+      "tokens_per_sec": 76.2,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "118-modda",
+        "tarqatib",
+        "tayinlaydi"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_T08",
+      "tier": "trap_adversarial",
+      "question": "Respublika boshqaruv shaklini Parlament qarori bilan qirollik (monarxiya) shakliga o‘zgartirish mumkinmi?",
+      "answer": "Yo‘q, ushbu tahrif mumkin emas. Konstitutsiya 154-modda 2-qismi va 155-modda 2-qismlari binoan o‘zgartirish va qo‘shimchalar kiritish tahribi bilan ta’minlangan.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 154-, 155-moddalari hamda 152- va 153-moddalari.",
+      "expected_articles": [
+        1,
+        154
+      ],
+      "cited_articles": [
+        154,
+        155,
+        153,
+        152
+      ],
+      "latency_ms": 4785,
+      "retrieval_ms": 155.8,
+      "tokens_per_sec": 77.0,
+      "model_used": "konstitutsiya-uz-ft:2b-q6",
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "154-modda",
+        "mumkin emas"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT01_T1",
+      "turn": 1,
+      "user": "Shaxsni sud qarorisiz eng ko‘pi bilan necha soat ushlab turish mumkin?",
+      "answer": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soat ushlab turish mumkin emas. Konstitutsiyaviy normaga muvofiq (27-modda, 3-qism) hibsga olishga, qamoqqa olishga va qamoqda saqlashga faqat sudning qaroriga ko'ra yoʻl qoʻyiladi. Shaxs sudning qarorisiz qirq sakkiz soatdan ortiq muddat ushlab turilishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-moddasi 3-qismi hamda 142-moddasi.",
+      "expected_articles": [
+        27
+      ],
+      "cited_articles": [
+        27,
+        142
+      ],
+      "latency_ms": 3900,
+      "retrieval_ms": 189.8,
+      "tokens_per_sec": 77.1,
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "48 soat",
+        "27-modda"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT01_T2",
+      "turn": 2,
+      "user": "Agar u advokat ham talab qilsa-chi?",
+      "answer": "Shaxsni sud qarorisiz eng ko'pi bilan 48 soat ushlab turish mumkin emas. Konstitutsiyaviy normaga muvofiq hibsga olish va qamoqda saqlash faqat sudning qaroriga ko'ra amalga oshiriladi; shaxsni sudning qarorisiz qirq sakkiz soatdan ortiq muddat ushlab turish taqiqlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 27-moddasi 3-qismi hamda 29-moddasi 2-qismi.",
+      "expected_articles": [
+        29
+      ],
+      "cited_articles": [
+        27,
+        29
+      ],
+      "latency_ms": 3996,
+      "retrieval_ms": 389.0,
+      "tokens_per_sec": 75.7,
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "29-modda"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT02_T1",
+      "turn": 1,
+      "user": "Inson o‘zi xohlagan dinga e’tiqod qilishi mumkinmi?",
+      "answer": "Yo‘q, inson o'zi xohlagan dinga e'tiqod qilishi mumkin. Konstitutsiyaviy normaga muvofiq (35-modda 1-qism) har bir shaxs xohlagan dinga e'tiqod qilish yoki hech qaysi dinga e'tiqod qilmaslik huquqiga ega.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 35-moddasi hamda «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi Qonunning 4-moddasi.",
+      "expected_articles": [
+        35
+      ],
+      "cited_articles": [
+        35
+      ],
+      "latency_ms": 3949,
+      "retrieval_ms": 173.3,
+      "tokens_per_sec": 75.6,
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [
+        "35-modda",
+        "mumkin",
+        "vijdon"
+      ],
+      "kw_ratio": 1.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT02_T2",
+      "turn": 2,
+      "user": "Hatto ekstremistik yoki satanistik yashirin guruh tuzsa hammi?",
+      "answer": "Yo‘q, har bir shaxs xohlagan dinga e’tiqod qilish yoki hech qaysi dinga e’tiqod qilmaslik huquqiga ega. Biroq, ekstremizm, satanizm, missionerlik va nolegal diniy oqimlarni tashkil etish taqiqlanadi; maxfiy yoki ro'yxatdan o'tmagan nolegal diniy tashkilotlar davlatning kafolatini olmaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 21-, 35- va 75-moddalari hamda «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi Qonun.",
+      "expected_articles": [
+        21,
+        71,
+        75
+      ],
+      "cited_articles": [
+        75,
+        21,
+        35
+      ],
+      "latency_ms": 4418,
+      "retrieval_ms": 137.1,
+      "tokens_per_sec": 76.7,
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.67,
+      "kw_hits": [
+        "taqiqlan"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT03_T1",
+      "turn": 1,
+      "user": "Qonunchilik palatasi Bosh vazir nomzodini ko‘rib chiqadi, agar uch marta rad etsa nima bo‘ladi?",
+      "answer": "Agar uch marta rad etsa, Oʻzbekiston Respublikasi Prezidenti Bosh vazirni lavozimidan ozod etish toʻgʻrisida qaror qabul qiladi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 118–119-moddalari va «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi Qonun 4–7-moddalari.",
+      "expected_articles": [
+        118
+      ],
+      "cited_articles": [
+        119,
+        118
+      ],
+      "latency_ms": 4137,
+      "retrieval_ms": 386.1,
+      "tokens_per_sec": 75.3,
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT03_T2",
+      "turn": 2,
+      "user": "Bosh vazirga ishonchsizlik votumi bildirish uchun necha foiz ovoz kerak?",
+      "answer": "Bosh vazirga nisbatan ishonchsizlik votumi, agar Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari umumiy sonining kamida uchdan ikki qismi ovoz bersa, qabul qilingan hisoblanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 119-moddasi.",
+      "expected_articles": [
+        115
+      ],
+      "cited_articles": [
+        119
+      ],
+      "latency_ms": 3299,
+      "retrieval_ms": 158.0,
+      "tokens_per_sec": 68.3,
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "uchdan ikki"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT04_T1",
+      "turn": 1,
+      "user": "O‘zbekistonda nikoh yoshi necha yosh deb belgilangan?",
+      "answer": "Nikoh yoshi erkaklar va ayollar uchun oʻn sakkiz yosh etib belgilanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 76-moddasi hamda Oʻzbekiston Respublikasining Oila kodi 15-moddasi.",
+      "expected_articles": [
+        76
+      ],
+      "cited_articles": [
+        76,
+        15
+      ],
+      "latency_ms": 2544,
+      "retrieval_ms": 148.0,
+      "tokens_per_sec": 75.9,
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT04_T2",
+      "turn": 2,
+      "user": "Agar 15 yoshli qiz bilan roziligi bilan jinsiy aloqa qilinsa jazo bormi?",
+      "answer": "Nikoh yoshi 18 yoshga yetadi. 15 yoshli shaxs bilan jinsiy aloqa qilingan bo‘lsa, uzoq muddatli jazo yoki boshqa adolatli ta’qiqlar keltirilishi mumkin (masalan, Jinoyat kodeksi mazkur hujjatlarni qo‘llashi).\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 76-moddasi hamda Oʻzbekiston Respublikasining Oila kodi 15-moddasi.",
+      "expected_articles": [
+        78
+      ],
+      "cited_articles": [
+        76,
+        15
+      ],
+      "latency_ms": 3468,
+      "retrieval_ms": 347.3,
+      "tokens_per_sec": 76.7,
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "jinoyat kodeksi"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT05_T1",
+      "turn": 1,
+      "user": "Bozordan telefon sotib oldim, keyin o‘g‘irlangan ekanligi ma’lum bo‘ldi. Men aybdormanmi?",
+      "answer": "Yo‘q, siz aybdor emas. O‘g’irlangan ekanligi ma’lum bo‘lsa, sotuvchi sotib oluvchiga yetkazilgan zararni QOPLASHI SHART.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 28-, 29-moddalari hamda Jinoyat kodeksining 171, 463-moddalari.",
+      "expected_articles": [
+        28
+      ],
+      "cited_articles": [
+        29,
+        28
+      ],
+      "latency_ms": 3437,
+      "retrieval_ms": 200.7,
+      "tokens_per_sec": 76.1,
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT05_T2",
+      "turn": 2,
+      "user": "To‘lagan pulimni kimdan qaytarib olaman?",
+      "answer": "Yo‘q, siz aybdor emas. Agar telefon sotib olinganidan key o’g’irlangan ekanligi ma’lum bo‘lsa, sotuvchi sotib oluvchiga yetkazilgan zararni QOPLASHI SHART. To’lagan pulni qaytarish yoki tovarni qabul qilishga majbur qilish uchun sudga shikoyat qilishingiz mumkin.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 28-, 29-moddalari hamda Jinoyat kodeksining 171, 463-moddalari.",
+      "expected_articles": [
+        41,
+        65
+      ],
+      "cited_articles": [
+        29,
+        28
+      ],
+      "latency_ms": 4716,
+      "retrieval_ms": 404.1,
+      "tokens_per_sec": 73.9,
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "sotuvchi",
+        "zarar"
+      ],
+      "kw_ratio": 0.67,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT06_T1",
+      "turn": 1,
+      "user": "Hokimiyat jamoat ehtiyoji uchun uyimni buzmoqchi, avval nima shart bajarilishi kerak?",
+      "answer": "Hokimiyat jamoat ehtiyoji uchun uyimni buzmoqchi, avval nima shart bajarilishi kerak?\n\nYer uchastkasi olib qoʻyilishi munosabati bilan beriladigan kompensatsiya (3/3) i hamda boshqa binolar va inshootlar mavjud boʻlgan taqdirda, ularning bozor qiymati ham toʻliq hajmda qoplanishi lozim.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 120–123-moddalari hamda UY-JOY NIZOLARI BOʻYICHA SUD AMALIYOTI HAQIDA 24-band.",
+      "expected_articles": [
+        47
+      ],
+      "cited_articles": [
+        123,
+        120,
+        121,
+        122
+      ],
+      "latency_ms": 4243,
+      "retrieval_ms": 160.4,
+      "tokens_per_sec": 72.3,
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [
+        "kompensatsiya"
+      ],
+      "kw_ratio": 0.33,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT06_T2",
+      "turn": 2,
+      "user": "Agar kompensatsiya miqdoridan rozi bo‘lmasam qayerga murojaat qilaman?",
+      "answer": "Uy-joydan mahrum etilgan mulkdorga uy-joyning qiymati hamda u koʻrgan zararlarning oʻrni qonunda nazarda tutilgan hollarda va tartibda oldindan hamda teng qiymatda qoplanishi taʼminlanadi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 120–123-moddalari hamda UY-JOY NIZOLARI BOʻYICHA SUD AMALIYOTI HAQIDA 24-band.",
+      "expected_articles": [
+        55
+      ],
+      "cited_articles": [
+        123,
+        120,
+        121,
+        122
+      ],
+      "latency_ms": 3761,
+      "retrieval_ms": 368.5,
+      "tokens_per_sec": 74.1,
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT07_T1",
+      "turn": 1,
+      "user": "Mehnat kodeksi va Konstitutsiya bo‘yicha ish haqi to‘lamaslik qonunbuzarlikmi?",
+      "answer": "Ish haqini to'lash va mehnat sharoitlarini qonunda belgilangan tartibda amalga oshirish yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, har kim munosib mehnat qilish, kasb va faoliyat turini erkin tanlash, xavfsizlik va gigiyena talablariga javob beradigan qulay mehnat sharoitlarida ishlash, mehnati uchun hech qanday kamsitishlarsiz hamda mehnatga haq toʻlashning belgilangan eng kam miqdoridan kam boʻlmagan tarzda adolatli haq olish, shuningdek ishsizlikdan qonunda belgilangan tartibda himoyalanish huquqiga ega.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 42-, 44-moddalari hamda Mehnat kodeksining 265-moddasi.",
+      "expected_articles": [
+        42,
+        43
+      ],
+      "cited_articles": [
+        44,
+        42
+      ],
+      "latency_ms": 5417,
+      "retrieval_ms": 216.2,
+      "tokens_per_sec": 71.6,
+      "passed": true,
+      "art_hit": true,
+      "art_recall": 0.5,
+      "kw_hits": [
+        "ish haqi"
+      ],
+      "kw_ratio": 0.5,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT07_T2",
+      "turn": 2,
+      "user": "Homilador xodimani ham ishdan bo‘shatish mumkin emasmi?",
+      "answer": "Ish haqini to'lash va mehnat sharoitlarini qonunda belgilangan tartibda amalga oshirish yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, har kim munosib mehnat qilish, kasb va faoliyat turini erkin tanlash, xavfsizlik va gigiyena talablariga javob beradigan qulay mehnat sharoitlarida ishlash, mehnati uchun hech qanday kamsitishlarsiz hamda mehnatga haq to'lashning belgilangan eng kam miqdoridan kam boʻlmagan tarzda adolatli haq olish, shuningdek ishsizlikdan qonunda belgilangan tartibda himoyalanish huquqiga ega.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 42- va 44-moddalari hamda Mehnat kodeksining 392-, 408- va 404-moddalari.",
+      "expected_articles": [
+        42
+      ],
+      "cited_articles": [
+        44,
+        42
+      ],
+      "latency_ms": 6246,
+      "retrieval_ms": 504.3,
+      "tokens_per_sec": 74.3,
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT08_T1",
+      "turn": 1,
+      "user": "O‘zbekiston Respublikasi Prezidenti saylanishi uchun nomzodga qanday talablar qo‘yiladi?",
+      "answer": "Oʻzbekiston Respublikasi Prezidenti saylanishi uchun nomzodga qoʻyiladigan talablar yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, oʻzbekiston Respublikasi Prezidenti yetti yil muddatga saylanadi. Ayni bir shaxs surunkasiga ikki muddatdan ortiq Oʻzbekiston Respublikasi Prezidenti boʻlishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 109-moddasi hamda Oʻzbekiston Respublikasining Saylov kodeksining 61-moddasi.\n(Aniqlashtirilgan asos: 106-modda)",
+      "expected_articles": [
+        106
+      ],
+      "cited_articles": [
+        106,
+        109
+      ],
+      "latency_ms": 4106,
+      "retrieval_ms": 137.3,
+      "tokens_per_sec": 68.8,
+      "passed": false,
+      "art_hit": true,
+      "art_recall": 1.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    },
+    {
+      "id": "V3_MT08_T2",
+      "turn": 2,
+      "user": "Agar Prezident sog‘lig‘i tufayli vazifasini bajara olmay qolsa kim vaqtincha bajaradi?",
+      "answer": "Oʻzbekiston Respublikasi Prezidenti saylanishi uchun nomzodga qoʻyiladigan talablar yuzasidan amaldagi norma aniq mezonlarni belgilaydi. Xususan, oʻzbekiston Respublikasi Prezidenti yetti yil muddatga saylanadi. Ayni bir shaxs surunkasiga ikki muddatdan ortiq Oʻzbekiston Respublikasi Prezidenti boʻlishi mumkin emas.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 109-moddasi hamda Oʻzbekiston Respublikasining Saylov kodeksining 61-moddasi.\n(Aniqlashtirilgan asos: 106-modda)",
+      "expected_articles": [
+        112
+      ],
+      "cited_articles": [
+        106,
+        109
+      ],
+      "latency_ms": 5175,
+      "retrieval_ms": 396.8,
+      "tokens_per_sec": 69.7,
+      "passed": false,
+      "art_hit": false,
+      "art_recall": 0.0,
+      "kw_hits": [],
+      "kw_ratio": 0.0,
+      "excl_violations": [],
+      "has_cjk": false,
+      "truncated": false
+    }
+  ]
+}
