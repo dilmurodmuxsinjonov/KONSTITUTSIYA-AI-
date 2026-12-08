@@ -20,6 +20,16 @@ from app.core.text_uz import normalize_uz, stem_text_uz
 from app.knowledge.schema import init_db
 
 
+def _extract_chapeau(full_body: str, max_len: int = 180) -> str:
+    """Extract concise opening chapeau sentence from a long clause for sub-chunk context."""
+    first_dot = full_body.find(". ", 30, max_len)
+    if first_dot > 0:
+        return full_body[: first_dot + 1].strip()
+    if len(full_body) <= max_len:
+        return full_body.strip()
+    return full_body[:max_len].rsplit(" ", 1)[0].strip()
+
+
 def _split_long_clause(text: str, max_len: int = 920, overlap: int = 120) -> list[str]:
     """Split long statute clauses on sentence/word boundaries without dropping trailing paragraphs."""
     if len(text) <= 1050:
@@ -203,16 +213,18 @@ def build_database(root_dir: pathlib.Path, device: str = "cpu") -> dict[str, Any
             u_type = "code_norm" if is_code else "law_clause"
             parts = _split_long_clause(full_body)
             total_parts = len(parts)
+            chapeau = _extract_chapeau(full_body) if total_parts > 1 else ""
             for p_idx, body in enumerate(parts, 1):
                 part_tag = f" ({p_idx}/{total_parts})" if total_parts > 1 else ""
                 hdr = f"{cl['header']}{part_tag}"
+                chunk_body = f"[{cl['header']} — kontekst: {chapeau}] {body}" if (p_idx > 1 and chapeau) else body
                 units.append({
                     "unit_type": u_type,
                     "article_number": 0,
                     "source_title": f"{law_obj['title']} ({hdr})",
                     "display_header": f"[{law_obj['title']} | {hdr}]",
-                    "raw_text": body,
-                    "contextual_text": f"[{law_obj['title']} | {hdr}] {body}",
+                    "raw_text": chunk_body,
+                    "contextual_text": f"[{law_obj['title']} | {hdr}] {chunk_body}",
                 })
 
     # Index curated commentary paragraphs from official Constitutional Book & constitution.uz guides

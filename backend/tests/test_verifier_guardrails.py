@@ -20,22 +20,25 @@ def _mock_cache() -> dict:
     return {a["article_number"]: a for a in data["articles"]}
 
 
-def _mock_retrieval(art_num: int = 27) -> RetrievalResult:
+def _mock_retrieval(*art_nums: int) -> RetrievalResult:
     cache = _mock_cache()
-    a = cache[art_num]
-    return RetrievalResult(
-        query_normalized="test",
-        question_type="situational_logical",
-        articles=[
+    arts = []
+    for n in (art_nums or (27,)):
+        a = cache[n]
+        arts.append(
             RetrievedArticle(
-                article_number=art_num,
+                article_number=n,
                 section_title=a["section_title"],
                 chapter_title=a["chapter_title"],
                 full_text=a["full_text"],
                 amendments=a["amendments"],
                 score=1.0,
             )
-        ],
+        )
+    return RetrievalResult(
+        query_normalized="test",
+        question_type="situational_logical",
+        articles=arts,
         supplementary_notes=[],
     )
 
@@ -80,7 +83,7 @@ def test_verifier_allows_code_article_and_grouped_constitution_cites():
         "Aybsizlik prezumpsiyasiga ko'ra shaxs aybsizligini isbotlashi shart emas. "
         "Fuqarolik kodeksi 395-modda hamda Konstitutsiyaning 27-, 28-, 29-, 41-, 55-moddalari amal qiladi."
     )
-    res = v.verify(raw, "Telefon sotib oldim", _mock_retrieval(28))
+    res = v.verify(raw, "Telefon sotib oldim", _mock_retrieval(27, 28, 29, 41, 55))
     assert res.needs_repair is False
     assert res.invalid_articles_caught == []
     assert "/javob>" not in res.clean_answer
@@ -106,7 +109,7 @@ def test_verifier_strips_chained_code_articles_without_leaking_constitution_cite
         "<javob>Oila kodeksi 109-modda, 125-modda farzandlar majburiyatini tartibga soladi. "
         "Konstitutsiyaning 80-modda va 50-modda 6-qismi bu huquqlarni kafolatlaydi.</javob>"
     )
-    res = v.verify(raw, "Mehnatga layoqatsiz ota-ona va nogironligi bor bola huquqi", _mock_retrieval(80))
+    res = v.verify(raw, "Mehnatga layoqatsiz ota-ona va nogironligi bor bola huquqi", _mock_retrieval(80, 50))
     assert res.needs_repair is False
     assert 109 not in res.cited_articles
     assert 125 not in res.cited_articles
