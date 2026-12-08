@@ -49,31 +49,47 @@ def find_ollama() -> str:
 
 
 def main() -> None:
-    force = "--force" in sys.argv
-    quant_type = "Q6_K" if "--q6" in sys.argv else "Q5_K_M"
-    gguf_out = GGUF_Q6 if quant_type == "Q6_K" else GGUF_Q5
-    ollama_tag = "konstitutsiya-uz-ft:2b-q6" if quant_type == "Q6_K" else OLLAMA_MODEL_NAME
-    modelfile_target = (ROOT / "Modelfile.2b.q6") if quant_type == "Q6_K" else MODELFILE_2B
+    import argparse
 
-    if not LORA_DIR.exists():
-        raise FileNotFoundError(f"LoRA adapter not found at {LORA_DIR}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--q6", action="store_true")
+    parser.add_argument("--keep-f16", action="store_true")
+    parser.add_argument("--lora-dir", default=str(LORA_DIR))
+    parser.add_argument("--merged-dir", default=str(MERGED_DIR))
+    parser.add_argument("--model-tag", default=None)
+    parser.add_argument("--modelfile", default=None)
+    parser.add_argument("--gguf-stem", default="konstitutsiya-qwen35-2b-ft")
+    args = parser.parse_args()
+
+    force = args.force
+    quant_type = "Q6_K" if args.q6 else "Q5_K_M"
+    suffix = "q6_k" if quant_type == "Q6_K" else "q5_k_m"
+    lora_dir = pathlib.Path(args.lora_dir)
+    merged_dir = pathlib.Path(args.merged_dir)
+    gguf_out = GGUF_DIR / f"{args.gguf_stem}-{suffix}.gguf"
+    ollama_tag = args.model_tag or ("konstitutsiya-uz-ft:2b-q6" if quant_type == "Q6_K" else OLLAMA_MODEL_NAME)
+    modelfile_target = pathlib.Path(args.modelfile) if args.modelfile else ((ROOT / "Modelfile.2b.q6") if quant_type == "Q6_K" else MODELFILE_2B)
+
+    if not lora_dir.exists():
+        raise FileNotFoundError(f"LoRA adapter not found at {lora_dir}")
     if not SCRATCH_CONVERTER.exists():
         raise FileNotFoundError(f"convert_hf_to_gguf.py not found at {SCRATCH_CONVERTER}")
     if not LLAMA_QUANTIZE.exists():
         raise FileNotFoundError(f"llama-quantize.exe not found at {LLAMA_QUANTIZE}")
 
-    if force and MERGED_DIR.exists():
-        shutil.rmtree(MERGED_DIR)
+    if force and merged_dir.exists():
+        shutil.rmtree(merged_dir)
     if force and gguf_out.exists():
         gguf_out.unlink()
 
-    MERGED_DIR.mkdir(parents=True, exist_ok=True)
+    merged_dir.mkdir(parents=True, exist_ok=True)
     GGUF_DIR.mkdir(parents=True, exist_ok=True)
 
     # 1. Merge LoRA into BF16 base on CPU RAM
-    if not list(MERGED_DIR.glob("*.safetensors")):
-        print("1) Loading Qwen3.5-2B on CPU RAM and merging QLoRA adapter...", flush=True)
-        tokenizer = AutoTokenizer.from_pretrained(str(LORA_DIR), local_files_only=True)
+    if not list(merged_dir.glob("*.safetensors")):
+        print(f"1) Loading Qwen3.5-2B on CPU RAM and merging {lora_dir.name}...", flush=True)
+        tokenizer = AutoTokenizer.from_pretrained(str(lora_dir), local_files_only=True)
         base_model = Qwen3_5ForConditionalGeneration.from_pretrained(
             str(BASE_MODEL_DIR),
             dtype=torch.bfloat16,
@@ -81,13 +97,13 @@ def main() -> None:
             use_kernels=False,
             local_files_only=True,
         )
-        peft_model = PeftModel.from_pretrained(base_model, str(LORA_DIR), device_map={"": "cpu"})
+        peft_model = PeftModel.from_pretrained(base_model, str(lora_dir), device_map={"": "cpu"})
         merged = peft_model.merge_and_unload()
-        merged.save_pretrained(str(MERGED_DIR), safe_serialization=True)
-        tokenizer.save_pretrained(str(MERGED_DIR))
-        print(f"   Merged HF model saved to {MERGED_DIR}", flush=True)
+        merged.save_pretrained(str(merged_dir), safe_serialization=True)
+        tokenizer.save_pretrained(str(merged_dir))
+        print(f"   Merged HF model saved to {merged_dir}", flush=True)
     else:
-        print(f"1) Merged HF model already exists at {MERGED_DIR}", flush=True)
+        print(f"1) Merged HF model already exists at {merged_dir}", flush=True)
 
     # 2. Convert merged HF -> F16 GGUF -> Quantize cleanly via llama-quantize
     if not gguf_out.exists():
@@ -97,7 +113,7 @@ def main() -> None:
                 [
                     sys.executable,
                     str(SCRATCH_CONVERTER),
-                    str(MERGED_DIR),
+                    str(merged_dir),
                     "--outfile",
                     str(GGUF_F16),
                     "--outtype",
@@ -111,7 +127,7 @@ def main() -> None:
             check=True,
         )
         # Clean up large temporary F16 GGUF once quantized
-        if GGUF_F16.exists() and gguf_out.exists() and "--keep-f16" not in sys.argv:
+        if GGUF_F16.exists() and gguf_out.exists() and not args.keep_f16:
             GGUF_F16.unlink()
     else:
         print(f"2-3) Quantized GGUF already exists at {gguf_out}", flush=True)

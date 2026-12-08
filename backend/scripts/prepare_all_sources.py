@@ -364,15 +364,24 @@ def parse_constitution_html(html: str, doc_id: str = "-6445145") -> dict[str, An
 
 def parse_generic_lex_law(html: str, doc_id: str, slug: str, description: str) -> dict[str, Any]:
     soup = BeautifulSoup(html, "lxml")
+    import sys as _sys
+
+    if str(ROOT / "backend") not in _sys.path:
+        _sys.path.insert(0, str(ROOT / "backend"))
+    from app.core.text_uz import contains_cyrillic, cyrillic_to_latin
+
+    def _to_lat(s: str) -> str:
+        return cyrillic_to_latin(s) if contains_cyrillic(s) else s
+
     title_el = soup.select_one("div.ACT_TITLE.lx_elem")
-    title = clean_elem_text(title_el) if title_el else description
+    title = _to_lat(clean_elem_text(title_el)) if title_el else description
 
     clauses: list[dict[str, Any]] = []
     cur_clause: dict[str, Any] = {"header": "Muqaddima / Umumiy", "paragraphs": []}
 
     for el in soup.select("div.CLAUSE_DEFAULT.lx_elem, div.ACT_TEXT.lx_elem"):
         classes = set(el.get("class") or [])
-        txt = clean_elem_text(el)
+        txt = _to_lat(clean_elem_text(el))
         if not txt:
             continue
         if "CLAUSE_DEFAULT" in classes:
@@ -385,12 +394,30 @@ def parse_generic_lex_law(html: str, doc_id: str, slug: str, description: str) -
     if cur_clause["paragraphs"]:
         clauses.append(cur_clause)
 
+    # Supreme Court Plenums & resolutions omit CLAUSE_DEFAULT and use numbered points ("1. ...", "2. ...")
+    if len(clauses) <= 2 and sum(len(c["paragraphs"]) for c in clauses) >= 6:
+        all_paras = [p for c in clauses for p in c["paragraphs"]]
+        numbered_clauses: list[dict[str, Any]] = []
+        cur_num: dict[str, Any] = {"header": "Kirish va umumiy qoida", "paragraphs": []}
+        for p in all_paras:
+            m_pt = re.match(r"^(\d{1,2}(?:\.\d{1,2})?)\.\s+(.+)$", p)
+            if m_pt and int(m_pt.group(1).split(".")[0]) <= 60:
+                if cur_num["paragraphs"]:
+                    numbered_clauses.append(cur_num)
+                cur_num = {"header": f"{m_pt.group(1)}-band", "paragraphs": [p]}
+            else:
+                cur_num["paragraphs"].append(p)
+        if cur_num["paragraphs"]:
+            numbered_clauses.append(cur_num)
+        if len(numbered_clauses) >= 4:
+            clauses = numbered_clauses
+
     return {
         "doc_id": doc_id,
         "slug": slug,
         "title": title,
         "description": description,
-        "source_url": f"https://lex.uz/docs/{doc_id}",
+        "source_url": f"https://lex.uz/uz/docs/{doc_id}",
         "clause_count": len(clauses),
         "clauses": clauses,
     }

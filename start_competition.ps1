@@ -58,10 +58,15 @@ if (Test-Path $pythonExe) {
 }
 
 Write-Host "[3/3] Agent serveri http://127.0.0.1:$Port manzilida ishga tushirilmoqda..." -ForegroundColor Cyan
+$env:PYTHONPATH = "$Root\backend"
+$dbPath = Join-Path $Root "data\db\konstitutsiya_2026.db"
+if (-not (Test-Path $dbPath)) {
+    Write-Host "[KB] Vektor baza topilmadi — lokal manbalardan qurilmoqda (build_kb.py)..." -ForegroundColor Yellow
+    & $pythonExe "$Root\backend\scripts\build_kb.py"
+}
 Start-Job -ScriptBlock {
     Start-Sleep -Seconds 5
     Start-Process "http://127.0.0.1:$using:Port"
 } | Out-Null
 
-$env:PYTHONPATH = "$Root\backend"
 & $pythonExe -m uvicorn app.main:app --host 127.0.0.1 --port $Port --app-dir "$Root\backend"

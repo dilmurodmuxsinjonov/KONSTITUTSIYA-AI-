@@ -67,6 +67,9 @@ class _OnnxBgeM3Embedder:
 
         opts = ort.SessionOptions()
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        opts.intra_op_num_threads = 8
+        opts.inter_op_num_threads = 1
+        opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
         self._session = ort.InferenceSession(
             str(onnx_dir / "model_int8.onnx"),
             sess_options=opts,
@@ -115,9 +118,9 @@ class ConstitutionalRetriever:
         self.conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
 
-        # Preload normalized BGE-M3 vectors into RAM (~4 MB total for instant <5ms search)
+        # Preload normalized BGE-M3 vectors + precomputed stems into RAM for fast search
         rows = self.conn.execute(
-            "SELECT id, unit_type, article_number, source_title, display_header, raw_text, embedding FROM search_units ORDER BY id"
+            "SELECT id, unit_type, article_number, source_title, display_header, raw_text, stemmed_text, embedding FROM search_units ORDER BY id"
         ).fetchall()
 
         self.unit_ids: list[int] = []
@@ -125,6 +128,7 @@ class ConstitutionalRetriever:
         self.unit_articles: list[int] = []
         self.unit_headers: list[str] = []
         self.unit_texts: list[str] = []
+        self.unit_stems: list[str] = []
         emb_list: list[np.ndarray] = []
 
         for r in rows:
@@ -133,6 +137,7 @@ class ConstitutionalRetriever:
             self.unit_articles.append(int(r["article_number"]))
             self.unit_headers.append(str(r["display_header"]))
             self.unit_texts.append(str(r["raw_text"]))
+            self.unit_stems.append(str(r["stemmed_text"])[:450])
             emb_list.append(np.frombuffer(r["embedding"], dtype=np.float32))
 
         self.unit_id_to_idx = {uid: idx for idx, uid in enumerate(self.unit_ids)}
@@ -166,6 +171,13 @@ class ConstitutionalRetriever:
         concepts_path = root_dir / "data" / "enriched" / "situational_concepts_uz.json"
         self.concepts_map = json.loads(concepts_path.read_text(encoding="utf-8"))
 
+        # Pre-warm ONNX session + cache static idiom phrase vectors so runtime calls stay <150ms
+        from app.core.text_uz import _LEGAL_IDIOM_EXPANSIONS
+
+        static_phrases = [phrase[:220].strip() for _, phrase in _LEGAL_IDIOM_EXPANSIONS if phrase.strip()]
+        if static_phrases:
+            self._encode_cached(static_phrases)
+
     def classify_query(self, norm_q: str) -> str:
         low = norm_q.lower()
         if any(
@@ -187,6 +199,9 @@ class ConstitutionalRetriever:
                 "qaror", "qonun", "bo'ladimi", "haqlimi", "kerakmi", "mumkin emasmi", "qamaladimi", "qamalamanmi",
                 "qo'lga ol", "o'g'irla", "sotib ol", "nima qilishim", "qanday yo'l",
                 "hibs", "shikoyat", "aldab", "majburlab", "oylik bermay", "buzib", "jinsiy aloqa",
+                "hatto", "tegishlimi", "cheklan", "taqiqlan", "istalgan", "hamma", "satanizm",
+                "sekta", "tuhmat", "haqorat", "soliq", "ijara", "pensiya", "meros", "kompensatsiya",
+                "uy-joy", "yer ", "bojxona", "aliment",
             )
         ):
             return "situational_logical"
@@ -218,8 +233,11 @@ class ConstitutionalRetriever:
                 self.embedder.encode(missing, normalize_embeddings=True, show_progress_bar=False),
                 dtype=np.float32,
             )
-            if len(self._emb_cache) + len(missing) > 256:
-                self._emb_cache.clear()
+            if len(self._emb_cache) + len(missing) > 512:
+                # Keep pre-warmed static idiom vectors pinned and evict oldest user queries
+                keys_to_drop = list(self._emb_cache.keys())[32 : 32 + len(missing) + 64]
+                for k in keys_to_drop:
+                    self._emb_cache.pop(k, None)
             for t, v in zip(missing, vecs):
                 self._emb_cache[t] = v
         return np.vstack([self._emb_cache[t] for t in texts])
@@ -231,7 +249,7 @@ class ConstitutionalRetriever:
             tokens = [t for t in stem_q.split() if len(t) >= 2]
         if not tokens:
             return {}
-        fts_expr = " OR ".join(f'"{t}"*' for t in tokens[:10])
+        fts_expr = " OR ".join(f'"{t}"' if len(t) >= 5 else f'"{t}"*' for t in tokens[:8])
         try:
             rows = self.conn.execute(
                 """SELECT unit_id, bm25(search_units_fts) AS rank_score
@@ -353,10 +371,10 @@ class ConstitutionalRetriever:
                         article_scores[cand_art] = article_scores.get(cand_art, 0.0) + 0.30
                         break
 
-        # 3. FTS5 BM25 search across main query & clauses
-        fts_ranks = self._fts_search(norm_q, limit=30)
-        for cl in clauses[1:]:
-            sub_fts = self._fts_search(cl, limit=15)
+        # 3. FTS5 BM25 search across user clauses (skip static idiom string to avoid slow wildcard scan)
+        fts_ranks = self._fts_search(norm_q, limit=28)
+        for cl in user_clauses[1:]:
+            sub_fts = self._fts_search(cl, limit=14)
             for uid, r in sub_fts.items():
                 if uid not in fts_ranks or r < fts_ranks[uid]:
                     fts_ranks[uid] = r
@@ -376,6 +394,10 @@ class ConstitutionalRetriever:
         asks_const_only_words = any(
             k in low_q for k in ("bo'lim", "bob", "tuzilish", "konstitutsiyaga o'zgartirish", "nechta modda")
         )
+        q_content_stems = [
+            s for s in stem_text_uz(low_q).split()
+            if len(s) >= 4 and s not in UZ_STOPWORDS and s not in {"xohl", "tegish", "hatt", "qil", "qilish", "ber"}
+        ]
 
         for uid in candidate_uids:
             idx = self.unit_id_to_idx.get(uid)
@@ -394,7 +416,7 @@ class ConstitutionalRetriever:
                     continue
                 if is_const_invalid_num or asks_const_only_words:
                     continue
-                if u_type in ("law_clause", "code_norm") and e_rank < 18 and float(max_sims[idx]) >= 0.54:
+                if u_type in ("law_clause", "code_norm") and (e_rank < 18 or f_rank < 15) and float(max_sims[idx]) >= 0.51:
                     hdr_low = self.unit_headers[idx].lower()
                     txt_low = self.unit_texts[idx].lower()
                     if "oila kodeksi" in hdr_low and "aliment" in (hdr_low + " " + txt_low) and "aliment" not in low_q:
@@ -405,19 +427,35 @@ class ConstitutionalRetriever:
                         continue
                     if "jinoyat-protsessual kodeksi" in hdr_low and "daxlsizlikka ega" in hdr_low and not any(k in low_q for k in ("deputat", "senator", "sudya", "prezident")):
                         continue
-                    ext_sc = (1.4 / (50 + e_rank)) + (1.0 / (50 + f_rank) if f_rank < 999 else 0.0)
+                    # Lexical cross-rerank bonus on distinctive query stems + header hits (precomputed stemmed_text)
+                    unit_stem_txt = self.unit_stems[idx]
+                    stem_hits = sum(1 for st in q_content_stems if st in unit_stem_txt)
+                    ext_sc = (
+                        (1.4 / (50 + e_rank) if e_rank < 999 else 0.0)
+                        + (1.1 / (50 + f_rank) if f_rank < 999 else 0.0)
+                        + 0.004 * min(stem_hits, 5)
+                    )
                     short_hdr = re.sub(r"^O['‘’ʻ]?ZBEKISTON RESPUBLIKASINING\s+", "", self.unit_headers[idx], flags=re.I)
-                    if u_type == "code_norm" and (q_type == "situational_logical" or float(max_sims[idx]) >= 0.60 or f_rank < 20):
-                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{short_hdr} {self.unit_texts[idx][:210]}"))
-                    elif u_type == "law_clause" and any(
-                        k in low_q for k in ("plenum", "o'rq-", "kodeks", "qonun", "ichki ishlar", "iste'molchi", "advokat", "murojaat", "shaxsga doir")
-                    ):
-                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{short_hdr} {self.unit_texts[idx][:210]}"))
+                    allow_law = (
+                        q_type == "situational_logical"
+                        or float(max_sims[idx]) >= 0.56
+                        or f_rank < 12
+                        or stem_hits >= 2
+                        or any(k in low_q for k in ("plenum", "o'rq-", "kodeks", "qonun", "ichki ishlar", "iste'molchi", "advokat", "murojaat", "shaxsga doir"))
+                    )
+                    if (u_type == "code_norm" and (q_type == "situational_logical" or float(max_sims[idx]) >= 0.58 or f_rank < 18)) or (u_type == "law_clause" and allow_law):
+                        ext_scored.append((ext_sc, hdr_low.split("|")[0], f"{short_hdr} {self.unit_texts[idx][:230]}"))
                 continue
 
             rrf = (1.35 / (50 + v_rank) if v_rank < 999 else 0.0) + (1.15 / (50 + f_rank) if f_rank < 999 else 0.0)
             if u_type in ("fact", "concept"):
                 rrf *= 1.15
+            # Fast candidate rerank boost when distinctive stems overlap unit text
+            if q_content_stems and u_type in ("part", "band"):
+                cand_stem = self.unit_stems[idx]
+                hit_c = sum(1 for st in q_content_stems[:6] if st in cand_stem)
+                if hit_c:
+                    rrf += 0.008 * min(hit_c, 4)
 
             article_scores[art_n] = article_scores.get(art_n, 0.0) + rrf
             if u_type in ("part", "band", "fact"):
@@ -437,10 +475,39 @@ class ConstitutionalRetriever:
             seen_ext_txt.add(txt)
             per_code_counts[code_key] = per_code_counts.get(code_key, 0) + 1
             supplementary_notes.append(txt)
-            if len(supplementary_notes) >= 3:
+            if len(supplementary_notes) >= 4:
                 break
 
         has_comparative_note = False
+        # Deterministic freedom-of-conscience / speech / assembly vs statutory boundaries ("Ha, lekin...")
+        if (
+            re.search(r"\b(vijdon\w*|din\w*|e'tiqod\w*|satanizm\w*|sekta\w*|oqim\w*|missioner\w*|ekstrem\w*|nolegal\s+din\w*)\b", low_q)
+            and (
+                q_type == "situational_logical"
+                or re.search(r"\b(hatto|tegish\w*|chekl\w*|taqiql\w*|hamma|istalgan|satanizm\w*|sekta\w*|oqim\w*|ekstrem\w*|nolegal)\b", low_q)
+            )
+        ):
+            supplementary_notes.insert(
+                0,
+                "[QONUNIY CHEKLOV ME'YORI]: Konstitutsiya 35-modda va «Vijdon erkinligi va diniy tashkilotlar to'g'risida»gi Qonun 4-moddasiga ko'ra har kim xohlagan dinga e'tiqod qilish yoki hech qaysi dinga e'tiqod qilmaslik huquqiga ega. "
+                "BIROQ Konstitutsiya 21-modda (2–3-qismlar), 71-modda va 75-modda hamda Vijdon erkinligi Qonuni 4–7-moddalariga ko'ra fuqarolarning sog'lig'i, ijtimoiy axloqiga va boshqalarning huquqlariga tajovuz qilish, "
+                "adovat, ekstremizm, missionerlik/prozelitizm targ'iboti va maxfiy yoki ro'yxatdan o'tmagan nolegal diniy oqim/sekta tuzish (Jinoyat kodeksi 156, 216, 216¹, 216², 244¹-moddalar; Ekstremizmga qarshi kurashish Qonuni) QAT'IY TAQIQLANADI.",
+            )
+            supplementary_notes = supplementary_notes[:3]
+            for lim_art, boost in ((35, 0.35), (21, 0.28), (71, 0.22), (75, 0.20)):
+                article_scores[lim_art] = article_scores.get(lim_art, 0.0) + boost
+            has_comparative_note = True
+        elif any(k in low_q for k in ("so'z erkinligi", "fikr bildirish", "tuhmat", "haqorat")) and any(
+            k in low_q for k in ("hatto", "tegish", "chekl", "hamma", "istalgan", "tuhmat", "haqorat", "adovat", "yolg'on")
+        ):
+            supplementary_notes.insert(
+                0,
+                "[QONUNIY CHEKLOV ME'YORI]: Konstitutsiya 33-modda fikr, so'z va e'tiqod erkinligini kafolatlaydi (81-modda senzura taqiqi), biroq 21-modda (boshqalarning sha'ni, qadr-qimmati, jamoat xavfsizligi va axloqni himoya qilish), 26-modda hamda Jinoyat/MJtK kodekslariga ko'ra tuhmat, haqorat, yolg'on axborot tarqatish va adovat qo'zg'atish qonun bilan cheklanadi va javobgarlikka sabab bo'ladi.",
+            )
+            supplementary_notes = supplementary_notes[:3]
+            for lim_art, boost in ((33, 0.32), (21, 0.26), (26, 0.16)):
+                article_scores[lim_art] = article_scores.get(lim_art, 0.0) + boost
+            has_comparative_note = True
         # Deterministic legal age/consent boundary note when underage sexual offense / marriage age queried
         if any(k in low_q for k in ("jinsiy aloqa", "nomusga tegish")) and re.search(r"\b(1[4-8])\s*yosh", low_q):
             supplementary_notes.insert(
@@ -461,7 +528,7 @@ class ConstitutionalRetriever:
                 0,
                 "[KODEKS QIYOSIY ME'YORI]: Jinoyat kodeksi 171-moddaga ko'ra faqat mulkning jinoiy yo'l bilan topilganini BILA TURIB olish javobgarlik keltiradi "
                 "(o'g'irlanganligini bilmasdan sotib olgan halol xaridor jinoyatchi emas). "
-                "Fuqarolik kodeksi 395-moddaga ko'ra sotilgan tovar uchinchi shaxs foydasiga olib qo'yilganda, sotuvchi sotib oluvchiga yetkazilgan zararni QOPLASHI SHART. "
+                "Fuqarolik kodeksi 395-moddaga ko'ra sotilgan tovar uchinchi shaxs foydasiga olib qo'yilganda, sotuvchi sotib oluvchiga yetkazilgan zararni QOPLASHI SHART (Konstitutsiya 41-, 65-moddalar mulk va iste'molchi huquqlarini himoya qiladi). "
                 "JPK 23-modda va Konstitutsiya 28-modda bo'yicha gumon qilinuvchi o'z aybsizligini isbotlashga majbur emas; "
                 "Konstitutsiya 27-, 29-moddalar ushlashda advokat va 48 soat chegarasini kafolatlaydi."
             )
@@ -497,13 +564,49 @@ class ConstitutionalRetriever:
             if 31 in article_scores:
                 article_scores[31] *= 0.25
 
-        # Prevent criminal-liability age questions without arrest/interrogation from falsely pulling Art. 28 interrogation rule
-        if any(k in low_q for k in ("jinsiy aloqa", "nomusga tegish")) and not any(k in low_q for k in ("ushlab", "qo'lga", "so'roq", "aybsizlik", "guvohlik", "sud")):
-            if 28 in article_scores:
+        # Prevent unrelated procedural / local-gov / trial articles from hijacking domain queries
+        trial_cues = ("ushlab", "qo'lga", "so'roq", "aybsizlik", "guvohlik", "hibs", "qamoq", "gumon", "ayblan", "sudlan")
+        if not any(k in low_q for k in trial_cues):
+            if 28 in article_scores and re.search(r"\b(jinsiy aloqa|nomusga tegish|vijdon\w*|din\w*|e'tiqod\w*|satanizm\w*|so'z erkinligi|tuhmat\w*)\b", low_q):
                 article_scores[28] *= 0.25
+        if 132 in article_scores and not any(k in low_q for k in ("konstitutsiyaviy sud", "132-modda", "133-modda", "konstitutsiyaga zid qonun")):
+            if not any(k in low_q for k in ("sud hokimiyati", "ixtisoslashgan")):
+                article_scores[132] *= 0.40
+        if any(k in low_q for k in ("uy-joy", "uyim", "uyini", "ijara", "ijarachi", "ko'cha", "snos", "buzib", "buzmoqchi", "yerim", "yerini")) and not any(k in low_q for k in ("hibs", "qamoq", "ushla", "48 soat")):
+            if 27 in article_scores:
+                article_scores[27] *= 0.35
+            for h_art in (120, 121, 122, 123):
+                if h_art in article_scores and not any(k in low_q for k in ("kengash raisi", "hokim vakolat")):
+                    article_scores[h_art] *= 0.25
+            article_scores[47] = article_scores.get(47, 0.0) + 0.32
+            article_scores[41] = article_scores.get(41, 0.0) + 0.16
+            if "yer" in low_q:
+                article_scores[68] = article_scores.get(68, 0.0) + 0.22
+        if re.search(r"\b(ishonchsizlik\s+votumi\w*)\b", low_q):
+            article_scores[115] = article_scores.get(115, 0.0) + 0.45
+        if any(k in low_q for k in ("noaniqlik", "ziddiyat", "ikki xil talqin", "kimning foydasiga")):
+            article_scores[20] = article_scores.get(20, 0.0) + 0.35
+        if "qarindosh" in low_q and "sudlan" in low_q:
+            article_scores[28] = article_scores.get(28, 0.0) + 0.40
+        if "tazyiq" in low_q or "himoya order" in low_q:
+            article_scores[58] = article_scores.get(58, 0.0) + 0.30
+            article_scores[26] = article_scores.get(26, 0.0) + 0.25
+        if "bojxona" in low_q and any(k in low_q for k in ("zarar", "mulk", "ushlab qol")):
+            article_scores[41] = article_scores.get(41, 0.0) + 0.25
+            article_scores[55] = article_scores.get(55, 0.0) + 0.25
+            article_scores[56] = article_scores.get(56, 0.0) + 0.25
+        if any(k in low_q for k in ("qayerga murojaat", "rozi bo'lmasam", "sudga shikoyat")):
+            article_scores[55] = article_scores.get(55, 0.0) + 0.38
+        if "kodeks" in low_q and any(k in low_q for k in ("konstitutsiyada yo'q", "bekor qilingan")):
+            article_scores[15] = article_scores.get(15, 0.0) + 0.45
+            supplementary_notes.insert(
+                0,
+                "[HUQUQIY IYERARXIYA]: O'zbekiston Konstitutsiyasi 1–155-moddalardan iborat oliy yuridik hujjatdir (15-modda). Soliq, Jinoyat, Fuqarolik, Mehnat kabi tarmoq kodekslarining 155 dan katta moddalari alohida amaldagi qonunlar bo'lib, ular Konstitutsiyada yo'qligi sababli bekor qilingan hisoblanmaydi.",
+            )
+            supplementary_notes = supplementary_notes[:3]
 
         fact_hits.sort(key=lambda x: x[0], reverse=True)
-        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:2]
+        supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:3]
         if not has_comparative_note:
             for hits, f_item in fact_hits[:1]:
                 if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):

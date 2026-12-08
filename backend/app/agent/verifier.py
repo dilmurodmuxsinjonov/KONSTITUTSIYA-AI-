@@ -77,7 +77,7 @@ class ConstitutionalVerifier:
         # 1. Extract Constitution article citations (supports "27-modda", grouped "27-, 28-, 29-, 41-, 55-moddalari", ranges "59–64-moddalar")
         # Strip external Code/Law article mentions (including chained articles like "Oila kodeksi 109-modda, 125-modda") before validating Constitution 1..155 articles
         ans_const_only = re.sub(
-            r"(?:[a-z'ʻʼ‘’\-]+\s+kodeksi?(?:ning|ga|da|dan|ni)?|\bjk\b|\bjpk\b|\bmjtk\b|\bfk\b|o'rq-\d+|qaror\w*|qonun\w*)(?:(?!konstitutsi)[^.\n;]){0,80}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
+            r"(?:[a-z'ʻʼ‘’\-]+\s+(?:kodeksi?(?:ning|ga|da|dan|ni)?|protsessual\s+kodeksi?\w*)|\b(?:jk|jpk|mjtk|fk|fpk|ipk|jik|msiyutk)\b|o'rq-\d+|qaror\w*|qonun\w*|plenum\w*)(?:(?!konstitutsi)[^.\n;]){0,90}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
             " ",
             norm_ans,
             flags=re.I,
@@ -150,7 +150,9 @@ class ConstitutionalVerifier:
         # If question asked about >155 Constitutional article explicitly and answer failed to deny it, enforce clean denial
         asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
         asks_external_code = any(
-            k in norm_q for k in ("jinoyat kodeks", "fuqarolik kodeks", "mjtk", "ma'muriy javobgarlik", "mehnat kodeks", "oila kodeks", "jpk")
+            k in norm_q for k in (
+                "kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum",
+            )
         )
         if asked_invalid and not asks_external_code and (not denying_nonexistent or str(asked_invalid[0]) not in norm_ans):
             javob = (

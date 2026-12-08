@@ -34,7 +34,7 @@ class KonstitutsiyaAgentService:
 
     @staticmethod
     def _build_retrieval_query(question: str, history: list[dict[str, str]] | None) -> str:
-        """Enrich follow-up questions with recent user topic so multi-turn RAG stays on-context."""
+        """Enrich truly short/anaphoric follow-ups with prior topic without hijacking self-contained questions."""
         if not history:
             return question
         last_user = next(
@@ -44,16 +44,18 @@ class KonstitutsiyaAgentService:
         if not last_user:
             return question
         q_low = question.strip().lower()
+        words = q_low.split()
         has_explicit_art = bool(re.search(r"\b\d{1,3}\s*-\s*modda", q_low))
-        is_short = len(q_low.split()) <= 7 and not has_explicit_art
-        has_followup_cue = bool(
+        is_short = len(words) <= 6 and not has_explicit_art
+        has_anaphora = bool(
             re.search(
-                r"(?:\b(?:bu|bunda|bunday|shu|shunday|o['‘’]?sha|uning|unga|uni|ular|agar|demak|yuqoridagi|keyin|nega|qaysi|yana)\b|-chi\b|чи\b)",
+                r"(?:\b(?:bu|bunda|bunday|shu|shunday|o['‘’]?sha|uning|unga|uni|ular|bundan|shunda|qayerda|qayerga|kimdan)\b|-chi\b|чи\b)",
                 q_low,
             )
         )
-        if is_short or has_followup_cue:
-            return f"{last_user[:220]} {question}"
+        # Only prepend Turn 1 when the follow-up is genuinely short/anaphoric (e.g. <11 words AND anaphora, or <=6 words)
+        if is_short or (has_anaphora and len(words) <= 11 and not has_explicit_art):
+            return f"{last_user[:160]} {question}"
         return question
 
     async def ask(
