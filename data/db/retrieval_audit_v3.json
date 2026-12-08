@@ -6,13 +6,13 @@
     "V3_T02"
   ],
   "hit_at_4_pct": 100.0,
-  "full_recall_pct": 84.8,
-  "avg_recall_pct": 92.9,
+  "full_recall_pct": 86.4,
+  "avg_recall_pct": 93.9,
   "latency_warm_ms": {
-    "mean": 29.77,
-    "p50": 25.25,
-    "p95": 55.49,
-    "max": 98.6
+    "mean": 29.85,
+    "p50": 26.85,
+    "p95": 55.83,
+    "max": 100.0
   },
   "by_tier": {
     "easy": {
@@ -21,9 +21,9 @@
       "hit_at_4_pct": 100.0,
       "full_recall_pct": 100.0,
       "avg_recall_pct": 100.0,
-      "p50_ms": 21.8,
-      "p95_ms": 39.41,
-      "max_ms": 42.6
+      "p50_ms": 23.0,
+      "p95_ms": 39.38,
+      "max_ms": 41.8
     },
     "medium": {
       "total_queries": 12,
@@ -31,19 +31,19 @@
       "hit_at_4_pct": 100.0,
       "full_recall_pct": 100.0,
       "avg_recall_pct": 100.0,
-      "p50_ms": 26.4,
-      "p95_ms": 69.86,
-      "max_ms": 87.9
+      "p50_ms": 26.2,
+      "p95_ms": 69.56,
+      "max_ms": 86.5
     },
     "hard_boundary": {
       "total_queries": 12,
       "scored_queries": 12,
       "hit_at_4_pct": 100.0,
-      "full_recall_pct": 83.3,
-      "avg_recall_pct": 90.3,
-      "p50_ms": 22.55,
-      "p95_ms": 61.63,
-      "max_ms": 80.0
+      "full_recall_pct": 91.7,
+      "avg_recall_pct": 95.8,
+      "p50_ms": 23.5,
+      "p95_ms": 61.87,
+      "max_ms": 75.4
     },
     "hard_multi_code": {
       "total_queries": 16,
@@ -51,9 +51,9 @@
       "hit_at_4_pct": 100.0,
       "full_recall_pct": 62.5,
       "avg_recall_pct": 84.4,
-      "p50_ms": 32.4,
-      "p95_ms": 54.35,
-      "max_ms": 98.6
+      "p50_ms": 31.55,
+      "p95_ms": 56.65,
+      "max_ms": 100.0
     },
     "trap_adversarial": {
       "total_queries": 8,
@@ -61,9 +61,9 @@
       "hit_at_4_pct": 100.0,
       "full_recall_pct": 83.3,
       "avg_recall_pct": 91.7,
-      "p50_ms": 22.35,
-      "p95_ms": 50.55,
-      "max_ms": 55.7
+      "p50_ms": 22.45,
+      "p95_ms": 50.4,
+      "max_ms": 55.9
     },
     "multi_turn_t2": {
       "total_queries": 8,
@@ -71,14 +71,13 @@
       "hit_at_4_pct": 100.0,
       "full_recall_pct": 87.5,
       "avg_recall_pct": 93.8,
-      "p50_ms": 16.8,
-      "p95_ms": 35.62,
-      "max_ms": 40.7
+      "p50_ms": 18.2,
+      "p95_ms": 32.25,
+      "max_ms": 35.3
     }
   },
   "missed_full_recall_ids": [
     "V3_HB04",
-    "V3_HB05",
     "V3_HM03",
     "V3_HM04",
     "V3_HM07",
@@ -109,32 +108,8 @@
       "missing_articles": [
         21
       ],
-      "latency_ms": 30.6,
+      "latency_ms": 28.3,
       "question_type": "situational_logical"
-    },
-    {
-      "id": "V3_HB05",
-      "tier": "hard_boundary",
-      "expected_articles": [
-        41,
-        47,
-        68
-      ],
-      "retrieved_articles_top4": [
-        65,
-        68,
-        67,
-        66
-      ],
-      "any_hit": true,
-      "full_recall": false,
-      "recall": 0.3333,
-      "missing_articles": [
-        41,
-        47
-      ],
-      "latency_ms": 20.6,
-      "question_type": "factual"
     },
     {
       "id": "V3_HM03",
@@ -158,7 +133,7 @@
         27,
         31
       ],
-      "latency_ms": 18.2,
+      "latency_ms": 17.8,
       "question_type": "situational_logical"
     },
     {
@@ -180,7 +155,7 @@
       "missing_articles": [
         55
       ],
-      "latency_ms": 33.2,
+      "latency_ms": 30.3,
       "question_type": "situational_logical"
     },
     {
@@ -203,7 +178,7 @@
       "missing_articles": [
         130
       ],
-      "latency_ms": 37.1,
+      "latency_ms": 37.7,
       "question_type": "situational_logical"
     },
     {
@@ -226,7 +201,7 @@
       "missing_articles": [
         76
       ],
-      "latency_ms": 26.0,
+      "latency_ms": 27.7,
       "question_type": "factual"
     },
     {
@@ -249,7 +224,7 @@
       "missing_articles": [
         56
       ],
-      "latency_ms": 32.6,
+      "latency_ms": 32.8,
       "question_type": "situational_logical"
     },
     {
@@ -271,7 +246,7 @@
       "missing_articles": [
         55
       ],
-      "latency_ms": 28.0,
+      "latency_ms": 27.2,
       "question_type": "situational_logical"
     },
     {
@@ -293,7 +268,7 @@
       "missing_articles": [
         29
       ],
-      "latency_ms": 41.0,
+      "latency_ms": 40.2,
       "question_type": "situational_logical"
     },
     {
@@ -315,7 +290,7 @@
       "missing_articles": [
         41
       ],
-      "latency_ms": 17.2,
+      "latency_ms": 19.0,
       "question_type": "situational_logical"
     }
   ],
@@ -336,7 +311,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 32.5,
+      "latency_ms": 37.4,
       "question_type": "factual"
     },
     {
@@ -355,7 +330,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 15.3,
+      "latency_ms": 15.6,
       "question_type": "factual"
     },
     {
@@ -374,7 +349,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 36.8,
+      "latency_ms": 37.0,
       "question_type": "situational_logical"
     },
     {
@@ -393,7 +368,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 35.9,
+      "latency_ms": 34.1,
       "question_type": "situational_logical"
     },
     {
@@ -412,7 +387,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 18.9,
+      "latency_ms": 19.0,
       "question_type": "factual"
     },
     {
@@ -432,7 +407,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 20.1,
+      "latency_ms": 22.9,
       "question_type": "situational_logical"
     },
     {
@@ -451,7 +426,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 34.1,
+      "latency_ms": 32.7,
       "question_type": "situational_logical"
     },
     {
@@ -470,7 +445,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 16.8,
+      "latency_ms": 17.4,
       "question_type": "situational_logical"
     },
     {
@@ -489,7 +464,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 19.8,
+      "latency_ms": 19.4,
       "question_type": "situational_logical"
     },
     {
@@ -527,7 +502,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 42.6,
+      "latency_ms": 41.8,
       "question_type": "factual"
     },
     {
@@ -565,7 +540,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 28.3,
+      "latency_ms": 28.1,
       "question_type": "situational_logical"
     },
     {
@@ -584,7 +559,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 87.9,
+      "latency_ms": 86.5,
       "question_type": "factual"
     },
     {
@@ -603,7 +578,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 18.5,
+      "latency_ms": 17.6,
       "question_type": "situational_logical"
     },
     {
@@ -622,7 +597,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 18.2,
+      "latency_ms": 18.0,
       "question_type": "factual"
     },
     {
@@ -641,7 +616,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 24.5,
+      "latency_ms": 24.3,
       "question_type": "situational_logical"
     },
     {
@@ -660,7 +635,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 15.2,
+      "latency_ms": 15.1,
       "question_type": "situational_logical"
     },
     {
@@ -698,7 +673,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 21.2,
+      "latency_ms": 21.3,
       "question_type": "factual"
     },
     {
@@ -717,7 +692,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 34.1,
+      "latency_ms": 33.6,
       "question_type": "situational_logical"
     },
     {
@@ -736,7 +711,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 55.1,
+      "latency_ms": 55.7,
       "question_type": "factual"
     },
     {
@@ -748,14 +723,14 @@
       "retrieved_articles_top4": [
         155,
         154,
-        99,
-        1
+        1,
+        99
       ],
       "any_hit": true,
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 44.7,
+      "latency_ms": 45.9,
       "question_type": "situational_logical"
     },
     {
@@ -767,15 +742,15 @@
       ],
       "retrieved_articles_top4": [
         29,
+        28,
         142,
-        141,
-        82
+        141
       ],
       "any_hit": true,
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 47.1,
+      "latency_ms": 46.5,
       "question_type": "situational_logical"
     },
     {
@@ -797,7 +772,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 16.3,
+      "latency_ms": 13.6,
       "question_type": "situational_logical"
     },
     {
@@ -818,7 +793,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 19.5,
+      "latency_ms": 16.5,
       "question_type": "situational_logical"
     },
     {
@@ -839,7 +814,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 38.7,
+      "latency_ms": 39.4,
       "question_type": "situational_logical"
     },
     {
@@ -861,7 +836,7 @@
       "missing_articles": [
         21
       ],
-      "latency_ms": 30.6,
+      "latency_ms": 28.3,
       "question_type": "situational_logical"
     },
     {
@@ -875,17 +850,14 @@
       "retrieved_articles_top4": [
         65,
         68,
-        67,
-        66
+        47,
+        41
       ],
       "any_hit": true,
-      "full_recall": false,
-      "recall": 0.3333,
-      "missing_articles": [
-        41,
-        47
-      ],
-      "latency_ms": 20.6,
+      "full_recall": true,
+      "recall": 1.0,
+      "missing_articles": [],
+      "latency_ms": 19.9,
       "question_type": "factual"
     },
     {
@@ -904,7 +876,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 24.5,
+      "latency_ms": 27.1,
       "question_type": "situational_logical"
     },
     {
@@ -923,7 +895,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 17.1,
+      "latency_ms": 17.5,
       "question_type": "factual"
     },
     {
@@ -942,7 +914,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 15.9,
+      "latency_ms": 16.0,
       "question_type": "situational_logical"
     },
     {
@@ -962,7 +934,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 14.9,
+      "latency_ms": 15.1,
       "question_type": "situational_logical"
     },
     {
@@ -981,7 +953,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 46.6,
+      "latency_ms": 46.7,
       "question_type": "situational_logical"
     },
     {
@@ -992,15 +964,15 @@
       ],
       "retrieved_articles_top4": [
         78,
-        50,
-        42,
-        44
+        44,
+        77,
+        50
       ],
       "any_hit": true,
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 80.0,
+      "latency_ms": 75.4,
       "question_type": "factual"
     },
     {
@@ -1019,7 +991,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 40.9,
+      "latency_ms": 50.8,
       "question_type": "situational_logical"
     },
     {
@@ -1040,7 +1012,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 98.6,
+      "latency_ms": 100.0,
       "question_type": "situational_logical"
     },
     {
@@ -1060,7 +1032,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 39.6,
+      "latency_ms": 36.2,
       "question_type": "situational_logical"
     },
     {
@@ -1085,7 +1057,7 @@
         27,
         31
       ],
-      "latency_ms": 18.2,
+      "latency_ms": 17.8,
       "question_type": "situational_logical"
     },
     {
@@ -1107,7 +1079,7 @@
       "missing_articles": [
         55
       ],
-      "latency_ms": 33.2,
+      "latency_ms": 30.3,
       "question_type": "situational_logical"
     },
     {
@@ -1127,7 +1099,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 39.6,
+      "latency_ms": 39.7,
       "question_type": "situational_logical"
     },
     {
@@ -1147,7 +1119,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 36.8,
+      "latency_ms": 42.2,
       "question_type": "situational_logical"
     },
     {
@@ -1170,7 +1142,7 @@
       "missing_articles": [
         130
       ],
-      "latency_ms": 37.1,
+      "latency_ms": 37.7,
       "question_type": "situational_logical"
     },
     {
@@ -1190,7 +1162,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 19.3,
+      "latency_ms": 20.0,
       "question_type": "factual"
     },
     {
@@ -1210,7 +1182,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 32.1,
+      "latency_ms": 29.7,
       "question_type": "situational_logical"
     },
     {
@@ -1233,7 +1205,7 @@
       "missing_articles": [
         76
       ],
-      "latency_ms": 26.0,
+      "latency_ms": 27.7,
       "question_type": "factual"
     },
     {
@@ -1256,7 +1228,7 @@
       "missing_articles": [
         56
       ],
-      "latency_ms": 32.6,
+      "latency_ms": 32.8,
       "question_type": "situational_logical"
     },
     {
@@ -1298,7 +1270,7 @@
       "missing_articles": [
         55
       ],
-      "latency_ms": 28.0,
+      "latency_ms": 27.2,
       "question_type": "situational_logical"
     },
     {
@@ -1318,7 +1290,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 22.5,
+      "latency_ms": 22.3,
       "question_type": "situational_logical"
     },
     {
@@ -1338,7 +1310,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 32.2,
+      "latency_ms": 35.2,
       "question_type": "situational_logical"
     },
     {
@@ -1358,7 +1330,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 16.0,
+      "latency_ms": 16.8,
       "question_type": "factual"
     },
     {
@@ -1392,7 +1364,7 @@
       "full_recall": true,
       "recall": null,
       "missing_articles": [],
-      "latency_ms": 15.7,
+      "latency_ms": 16.0,
       "question_type": "exact_article"
     },
     {
@@ -1403,15 +1375,15 @@
       ],
       "retrieved_articles_top4": [
         106,
-        15,
-        16,
-        109
+        109,
+        92,
+        110
       ],
       "any_hit": true,
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 55.7,
+      "latency_ms": 55.9,
       "question_type": "factual"
     },
     {
@@ -1430,7 +1402,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 13.0,
+      "latency_ms": 13.6,
       "question_type": "factual"
     },
     {
@@ -1452,7 +1424,7 @@
       "missing_articles": [
         29
       ],
-      "latency_ms": 41.0,
+      "latency_ms": 40.2,
       "question_type": "situational_logical"
     },
     {
@@ -1471,7 +1443,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 39.0,
+      "latency_ms": 39.9,
       "question_type": "exact_article"
     },
     {
@@ -1490,7 +1462,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 29.0,
+      "latency_ms": 28.9,
       "question_type": "situational_logical"
     },
     {
@@ -1510,7 +1482,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 12.9,
+      "latency_ms": 12.8,
       "question_type": "situational_logical"
     },
     {
@@ -1529,7 +1501,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 40.7,
+      "latency_ms": 35.3,
       "question_type": "situational_logical"
     },
     {
@@ -1550,7 +1522,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 12.8,
+      "latency_ms": 13.1,
       "question_type": "situational_logical"
     },
     {
@@ -1569,7 +1541,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 21.8,
+      "latency_ms": 21.6,
       "question_type": "factual"
     },
     {
@@ -1588,7 +1560,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 16.2,
+      "latency_ms": 17.4,
       "question_type": "situational_logical"
     },
     {
@@ -1610,7 +1582,7 @@
       "missing_articles": [
         41
       ],
-      "latency_ms": 17.2,
+      "latency_ms": 19.0,
       "question_type": "situational_logical"
     },
     {
@@ -1629,7 +1601,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 16.4,
+      "latency_ms": 16.9,
       "question_type": "situational_logical"
     },
     {
@@ -1648,7 +1620,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 26.2,
+      "latency_ms": 26.6,
       "question_type": "situational_logical"
     },
     {
@@ -1667,7 +1639,7 @@
       "full_recall": true,
       "recall": 1.0,
       "missing_articles": [],
-      "latency_ms": 12.4,
+      "latency_ms": 11.9,
       "question_type": "situational_logical"
     }
   ]

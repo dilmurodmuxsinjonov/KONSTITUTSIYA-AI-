@@ -1,0 +1,114 @@
+{
+  "version": "2026.1",
+  "description": "Deterministic 1-hop cross-article constitutional knowledge graph (Legal-RAG pattern).",
+  "clusters": [
+    {
+      "id": "sovereignty_people_power",
+      "anchors": [7],
+      "triggers": ["birdan-bir manba", "xalq hokimiyat", "hokimiyatni amalga oshir", "bevosita", "vakillik organ"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [9, 10],
+      "companion_boost": 0.28,
+      "require_all_triggers": false,
+      "exclude_if": [],
+      "dampen": {"121": 0.4}
+    },
+    {
+      "id": "constitutional_supremacy_direct_effect",
+      "anchors": [15, 16],
+      "triggers": ["to'g'ridan-to'g'ri amal", "oliy yuridik kuch", "konstitutsiyaga zid", "huquqiy oqibat"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.45,
+      "companions": [15, 16],
+      "companion_boost": 0.45,
+      "exclude_if": ["uy-joy", "mahrum"]
+    },
+    {
+      "id": "separation_of_powers_checks",
+      "anchors": [11],
+      "triggers": ["tiyib turish", "manfaatlar muvozanat", "hokimiyatlar bo'linish", "qonun chiqaruvchi", "ijro etuvchi"],
+      "min_trigger_hits": 2,
+      "anchor_boost": 0.56,
+      "companions": [93, 99, 109, 133],
+      "companion_boost": 0.32,
+      "exclude_if": [],
+      "dampen": {"121": 0.3}
+    },
+    {
+      "id": "presumption_and_defense_counsel",
+      "anchors": [28, 29],
+      "triggers": ["aybsiz", "ayblan", "jinoyat sodir", "advokat", "himoya", "sudgacha"],
+      "min_trigger_hits": 2,
+      "anchor_boost": 0.42,
+      "companions": [28, 29],
+      "companion_boost": 0.42,
+      "exclude_if": []
+    },
+    {
+      "id": "social_and_ecological_rights_bundle",
+      "anchors": [42, 48, 49, 50],
+      "trigger_groups": [
+        ["mehnat", "ish haqi"],
+        ["tibbiy", "sog'liq"],
+        ["atrof-muhit", "ekolog"],
+        ["ta'lim"]
+      ],
+      "min_group_hits": 3,
+      "anchor_boost": 0.46,
+      "companions": [42, 48, 49, 50],
+      "companion_boost": 0.46,
+      "exclude_if": ["bolalar mehnat", "majburiy mehnat", "o'smir"]
+    },
+    {
+      "id": "property_and_investment_guarantees",
+      "anchors": [65, 66],
+      "triggers": ["mulk", "xususiy mulk", "tadbirkor", "investitsi", "ishbilarmon", "daxlsiz", "kompensatsiya"],
+      "min_trigger_hits": 2,
+      "anchor_boost": 0.40,
+      "companions": [65, 66, 67, 68],
+      "companion_boost": 0.36,
+      "exclude_if": ["uyim", "yerim", "jamoat ehtiyojlari"]
+    },
+    {
+      "id": "legislative_process_veto_override",
+      "anchors": [99],
+      "triggers": ["veto", "qaytarilsa", "qaytarib", "14 kun", "uchdan ikki", "2/3", "kelishuv komissiyasi", "senat tomonidan rad"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.52,
+      "companions": [98, 109],
+      "companion_boost": 0.18,
+      "exclude_if": ["154-modda", "konstitutsiyaning qaysi normalarini", "1-modda"]
+    },
+    {
+      "id": "local_governors_and_kengash_separation",
+      "anchors": [120],
+      "triggers": ["hokim", "kengash", "viloyat", "tuman", "shahar", "hisobdor", "kengash raisi"],
+      "min_trigger_hits": 2,
+      "anchor_boost": 0.48,
+      "companions": [121, 122, 123],
+      "companion_boost": 0.36,
+      "exclude_if": ["uy-joy", "buzish", "kompensatsiya"]
+    },
+    {
+      "id": "constitutional_court_powers_finality",
+      "anchors": [133],
+      "triggers": ["konstitutsiyaviy sud", "vakolat", "qat'iy", "yuridik kuch", "shikoyat qilinishi"],
+      "min_trigger_hits": 2,
+      "anchor_boost": 0.78,
+      "companions": [132],
+      "companion_boost": 0.18,
+      "exclude_if": []
+    },
+    {
+      "id": "unamendable_provisions_procedure",
+      "anchors": [154],
+      "triggers": ["qayta ko'rib chiq", "o'zgartir", "mumkin emas", "2/3", "uchdan ikki", "referendum orqali o'zgartir"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.50,
+      "companions": [1, 155],
+      "companion_boost": 0.38,
+      "exclude_if": ["prezident tomonidan qaytar", "veto", "qonun ijodkor"]
+    }
+  ]
+}

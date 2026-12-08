@@ -21,9 +21,15 @@ DIRECT_SYSTEM_PROMPT = (
     "lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha oliy toifali huquqiy ekspert lokal AI agentsan.\n"
     "QAT’IY QOIDALAR:\n"
     "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
-    "2. Savolning BARCHA qismlariga (agar 2–4 ta masala so‘ralgan bo‘lsa, har biriga alohida band bilan) to‘liq, aniq va mantiqiy izchil javob ber.\n"
-    "3. FAQAT berilgan KONTEKSTga tayan; eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) yoki kontekstda yo‘q modda/organni ASLO to‘qib chiqarma.\n"
-    "4. Har bir asosiy fikrni aniq modda raqami (va muddat/ovoz nisbati) bilan asosla, oxirida 'Huquqiy asos: ...' deb yakunla."
+    "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa (masalan: mehnat, tibbiy yordam, "
+    "atrof-muhit va ta’lim; yoki aybsizlik prezumpsiyasi va advokat; yoki mulk shakllari va kompensatsiya), "
+    "HAR BIRINI alohida raqamlangan bandda aniq modda raqami bilan to‘liq yorit — birortasini tashlab ketma.\n"
+    "3. FAQAT berilgan KONTEKSTga tayan; mantiqiy shartlarni (tasdiq va inkorni, masalan 'qayta ma'qullansa' vs 'rad etilsa', "
+    "Senatning 60 kunlik ko‘rib chiqishi vs Prezident e’tirozini 2/3 ovoz bilan yengib 14 kun ichida imzolashni) ASLO teskari talqin qilma.\n"
+    "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) yoki kontekstda yo‘q modda/organni "
+    "(masalan 'Konstitutsiyaviy komissiya') ASLO to‘qib chiqarma.\n"
+    "5. Agar O‘RQ-1158 Qonuni yoki tarmoq kodeksidan modda keltirsang, doimo hujjat nomi bilan yoz "
+    "(masalan: 'O‘RQ-1158 Qonunining 5-moddasi'), Konstitutsiya moddalarini esa oxirida 'Huquqiy asos: <faqat Konstitutsiya moddalari>' ko‘rinishida yakunla."
 )
 
 
@@ -48,7 +54,7 @@ def build_user_prompt(
     top_score = retrieval.articles[0].score if retrieval.articles else 0.0
     for idx, art in enumerate(retrieval.articles[:max_arts_for_prompt]):
         # Use relative RRF ratio so relevant boundary/secondary articles aren't silently dropped
-        if idx >= 2 and top_score > 0 and art.score < max(0.020, top_score * (0.14 if idx == 2 else 0.22)):
+        if idx >= 2 and top_score > 0 and art.score < max(0.020, top_score * 0.14):
             continue
         remaining = max_context_chars - used_chars - notes_reserve
         if remaining < 250:
@@ -75,9 +81,9 @@ def build_user_prompt(
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if direct_mode:
         instruction = (
-            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Savolning BARCHA qismlariga KONTEKSTdagi aniq modda raqamlari, "
-            "muddatlar, ovoz nisbatlari (2/3, 14 kun, 48 soat) va huquqiy oqibatlar bilan to‘liq, lo‘nda va mantiqiy izchil javob ber. "
-            "Oxirida 'Huquqiy asos: ...' deb yakunla.)"
+            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Savoldagi HAR BIR sub-savol va huquqni alohida bandda aniq modda raqami, "
+            "muddat (48 soat, 14 kun, 60 kun), ovoz nisbati (2/3) va huquqiy oqibat bilan to‘liq ochib ber; shart/inkorni teskari talqin qilma. "
+            "O‘RQ-1158/kodeks moddalarini hujjat nomi bilan yoz ('O‘RQ-1158 Qonunining 8-moddasi'), oxirida esa faqat Konstitutsiya moddalari bilan 'Huquqiy asos: ...' deb yakunla.)"
         )
     elif retrieval.clause_count >= 2 and retrieval.question_type == "situational_logical":
         instruction = (
