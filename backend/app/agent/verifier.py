@@ -189,6 +189,35 @@ class ConstitutionalVerifier:
         elif traps_caught:
             needs_repair = True
             repair_reason = f"1992-yilgi eski Konstitutsiya ma'lumoti aralashgan: {traps_caught}."
+        elif not asked_invalid and not retrieval.structural_summary and not asks_moliya_special:
+            from app.agent.prompts import extract_required_issues
+
+            req_issues = extract_required_issues(question)
+            if len(req_issues) >= 2:
+                _generic_words = {
+                    "qanday", "qancha", "qaysi", "mumkin", "mumkinmi", "muvofiq", "muvofiqmi",
+                    "qonuniy", "qonuniymi", "huquqiy", "konstitutsiyaviy", "konstitutsiya",
+                    "respublikasi", "ozbekiston", "amaldagi", "tartibda", "baho", "bering",
+                    "baholang", "tushuntir", "aniqla", "yorit", "alohida", "masala", "holat",
+                    "harakat", "modda", "asosida", "nazaridan", "barcha", "uchta", "ikkita",
+                }
+                ans_low = norm_ans.lower()
+                missing_issues: list[str] = []
+                for iss in req_issues:
+                    iss_norm = normalize_uz(iss).lower()
+                    stems = [
+                        w[:5]
+                        for w in re.findall(r"[a-z']{5,}", iss_norm)
+                        if w not in _generic_words and not w.startswith("konstitut")
+                    ]
+                    if stems and not any(st in ans_low for st in stems):
+                        missing_issues.append(iss[:90])
+                if missing_issues:
+                    needs_repair = True
+                    repair_reason = (
+                        f"Savolning quyidagi majburiy qismlari javobda yoritilmagan: {missing_issues}. "
+                        f"Oldingi to'g'ri qismlarni saqlab, aynan shu yetishmayotgan bandlarni ham kontekstdagi moddalar bilan raqamlab to'liq yoz."
+                    )
         elif not valid_cited and not (denying_nonexistent and asked_invalid) and retrieval.articles:
             # Grounding safeguard: ensure verified constitutional foundation is explicitly cited
             if asks_moliya_special:

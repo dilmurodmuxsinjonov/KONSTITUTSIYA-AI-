@@ -296,3 +296,24 @@ def test_prompts_numeric_helper_and_external_note_filtering():
     prompt = build_user_prompt("Siyosiy tashkilot xalq nomidan ish olib bora oladimi?", r, direct_mode=False)
     assert "Mehnat kodeksi" not in prompt
     assert "[KONSTITUTSIYAVIY ASOS]" in prompt
+
+
+def test_extract_required_issues_and_verifier_missing_issue_repair():
+    from app.agent.prompts import extract_required_issues
+
+    q = (
+        "Qoraqalpog‘iston Respublikasining konstitutsiyaviy-huquqiy maqomi qanday? "
+        "Uning hududi va chegaralarini o‘z roziligisiz o‘zgartirish mumkinmi? "
+        "Qoraqalpog‘iston Respublikasi O‘zbekiston Respublikasi tarkibidan chiqish huquqini qanday tartibda amalga oshirishi mumkin?"
+    )
+    issues = extract_required_issues(q)
+    assert len(issues) == 3
+
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    incomplete_ans = (
+        "<javob>Qoraqalpog'iston Respublikasi o'z Konstitutsiyasiga ega. "
+        "Huquqiy asos: 86-modda.</javob>"
+    )
+    res = v.verify(incomplete_ans, q, _mock_retrieval(85, 86, 88, 89, 90))
+    assert res.needs_repair is True
+    assert "yoritilmagan" in res.repair_reason

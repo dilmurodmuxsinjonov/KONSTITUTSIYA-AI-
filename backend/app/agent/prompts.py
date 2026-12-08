@@ -34,6 +34,32 @@ DIRECT_SYSTEM_PROMPT = (
 )
 
 
+def extract_required_issues(question: str) -> list[str]:
+    """Decompose an Uzbek legal query into distinct mandatory sub-questions/issues (up to 6)."""
+    q_clean = re.sub(r"\s+", " ", question.strip())
+    if not q_clean:
+        return []
+    # Split on sentence boundaries (? or .) while avoiding abbreviations/numbers
+    parts = [p.strip() for p in re.split(r"(?<=[?;])\s+|(?<=[a-zA-Zа-яА-Яo‘g‘ʻʼ'\)])\.\s+", q_clean) if len(p.strip()) >= 16]
+    if len(parts) == 1:
+        # Check if a single long sentence lists 3+ topics before "baho bering" / "aniqlang" / "tushuntiring"
+        m_tail = re.search(
+            r"^(.+?)\s+(?:masalalariga|kafolatlarni|holatlarga|harakatlarga)?\s*(?:alohida\s+)?(?:konstitutsiyaviy\s+|huquqiy\s+)?(?:baho bering|baholang|tushuntiring|aniqlang)\.?$",
+            parts[0],
+            flags=re.I,
+        )
+        if m_tail:
+            items = [x.strip() for x in re.split(r",\s+|\s+(?:hamda|va)\s+", m_tail.group(1)) if len(x.strip()) >= 12]
+            if len(items) >= 3:
+                return items[:6]
+        return parts
+    # Filter pure meta-prompt instructions if concrete fact/question sentences exist
+    # Keep up to 6 distinct clauses, skipping redundant summary-only tail if >6
+    if len(parts) > 6:
+        parts = parts[:6]
+    return parts
+
+
 def _build_numeric_helper(question: str) -> str:
     """Compute exact constitutional fraction thresholds when a question gives member & vote counts."""
     lines: list[str] = []
@@ -64,7 +90,7 @@ def _build_numeric_helper(question: str) -> str:
 def build_user_prompt(
     question: str,
     retrieval: RetrievalResult,
-    max_context_chars: int = 9600,
+    max_context_chars: int = 11200,
     direct_mode: bool = False,
 ) -> str:
     ctx_parts: list[str] = ["KONSTITUTSIYA KONTEKSTI (2026-yil amaldagi rasmiy tahrir):"]
@@ -101,7 +127,7 @@ def build_user_prompt(
         per_art_cap = (
             550
             if is_section_lookup
-            else (3200 if idx == 0 else (1800 if idx == 1 else (1200 if idx == 2 else (900 if idx < 5 else 750))))
+            else (3600 if idx == 0 else (2400 if idx == 1 else (1800 if idx == 2 else (1200 if idx < 5 else 1000))))
         )
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
@@ -123,6 +149,14 @@ def build_user_prompt(
     if num_helper:
         ctx_parts.append(num_helper)
 
+    req_issues = extract_required_issues(question)
+    if not direct_mode and len(req_issues) >= 2:
+        plan_lines = [f"{i}) {iss}" for i, iss in enumerate(req_issues, start=1)]
+        ctx_parts.append(
+            "MAJBURIY JAVOB REJASI (har bir bandga ALOHIDA raqam bilan javob ber, birortasini tashlab ketma!):\n"
+            + "\n".join(plan_lines)
+        )
+
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if direct_mode:
         instruction = (
@@ -131,12 +165,12 @@ def build_user_prompt(
             "yozma va kontekstda yo‘q raqam, muddat yoki qonunni qo‘shma! Mantiqiy shartlarni (tasdiq/inkor) teskari talqin qilma. "
             "Agar alohida qonun yoki kodeksdan modda keltirsang, hujjat nomi bilan yoz; oxirida faqat 'Huquqiy asos: <Konstitutsiya moddalari>' deb yakunla.)"
         )
-    elif retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical" or len(q_display) >= 220:
+    elif len(req_issues) >= 2 or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical" or len(q_display) >= 220:
         instruction = (
-            "(Ko‘rsatma: Savol matnini ASLO qayta ko‘chirib yozma va bir jumla bilan cheklanma! "
-            "Avval <tahlil> ichida savoldagi HAR BIR huquqiy masala/sub-savolni ajratib, unga KONSTITUTSIYA KONTEKSTIdan aniq modda (qism/band), muddat va ovoz nisbatini bog‘la; RAQAMLI HISOB YORDAMI bo‘lsa shundan foydalan. "
-            "So‘ng <javob> ichida HAR BIR masalaga raqamlangan bandlarda (1), 2), ...) IRAC tartibida (Norma -> Tatbiq -> Istisno/Huquqiy oqibat) batafsil javob yoz. "
-            "KONSTITUTSIYA KONTEKSTIda yo‘q modda raqamini (masalan aloqasiz 154-moddani) yoki so‘ralmagan kodeksni ASLO qo‘shma! "
+            "(Ko‘rsatma: Savol matnini ASLO qayta ko‘chirib yozma! "
+            "Avval <tahlil> ichida MAJBURIY JAVOB REJASI dagi har bir band (1..N) uchun KONSTITUTSIYA KONTEKSTIdan aniq modda, qism/band, muddat va istisnoni bog‘la; RAQAMLI HISOB YORDAMI bo‘lsa shundan foydalan. "
+            "So‘ng <javob> ichida HAR BIR bandga raqamlangan tartibda (1), 2), ...) to‘liq IRAC javob yoz: avval aniq konstitutsiyaviy norma (barcha shart va istisnolari bilan), so‘ng faktga tatbiqi va yakuniy huquqiy xulosa. "
+            "KONSTITUTSIYA KONTEKSTIda yo‘q modda raqamini yoki so‘ralmagan kodeksni ASLO qo‘shma! "
             "Oxirida faqat amalda qo‘llangan kontekst moddalarini 'Huquqiy asos: ...' ko‘rinishida yoz.)"
         )
     else:

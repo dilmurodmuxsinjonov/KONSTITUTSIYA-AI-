@@ -384,15 +384,19 @@ class ConstitutionalRetriever:
         # Per-clause top Constitution bonus (prevents multi-topic Topic 1 from crowding out Topic 2 without truncating strong #1-#4 hits)
         if len(user_clauses) > 1:
             seen_div: set[int] = set()
-            for cl_idx in range(1, len(user_clauses)):
+            per_cl_limit = 2 if top_k > 5 else 1
+            for cl_idx in range(1 if top_k <= 5 else 0, len(user_clauses)):
                 cl_scores = sim_matrix[cl_idx]
                 top_for_cl = np.argsort(-cl_scores)[:15]
+                added = 0
                 for unit_i in top_for_cl:
                     cand_art = self.unit_articles[unit_i]
-                    if 1 <= cand_art <= 155 and cand_art not in seen_div:
+                    if 1 <= cand_art <= 155 and cand_art not in seen_div and float(cl_scores[unit_i]) >= 0.42:
                         seen_div.add(cand_art)
                         article_scores[cand_art] = article_scores.get(cand_art, 0.0) + 0.30
-                        break
+                        added += 1
+                        if added >= per_cl_limit:
+                            break
 
         # 3. FTS5 BM25 search across user clauses (skip static idiom string to avoid slow wildcard scan)
         fts_ranks = self._fts_search(norm_q, limit=28)
