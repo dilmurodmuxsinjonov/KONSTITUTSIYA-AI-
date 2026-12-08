@@ -246,6 +246,19 @@ _COLLOQUIAL_WORD_MAP: dict[str, str] = {
     "uyjoy": "uy-joy",
     "ruhsat": "ruxsat",
     "ruhsa": "ruxsat",
+    "rabotodatel": "ish beruvchi",
+    "rabotodatelga": "ish beruvchiga",
+    "shtraf": "jarima",
+    "zaderjanniy": "ushlab turilgan",
+    "zaderjannogo": "ushlab turilgan",
+    "areste": "hibsga olish",
+    "arest": "hibsga olish",
+    "grajdanin": "fuqaro",
+    "prava": "huquqlar",
+    "konstitutsii": "konstitutsiya",
+    "uzbekistana": "o'zbekiston",
+    "zarplata": "ish haqi",
+    "politsiya": "militsiya",
 }
 
 _LEGAL_IDIOM_EXPANSIONS: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -282,7 +295,7 @@ _LEGAL_IDIOM_EXPANSIONS: tuple[tuple[re.Pattern[str], str], ...] = (
         "mehnat huquqi majburiy mehnat taqiqi ish haqi homiladorlik sababli ishdan bo'shatish taqiqi",
     ),
     (
-        re.compile(r"(telefon|sms|yozishma|telegram|chat|akkaunt|parol|eshit|tingla).*(tekshir|och|tintuv|ko'r|sir|parol|buz)", re.I),
+        re.compile(r"(telefon|sms|yozishma|telegram|chat|akkaunt|parol|so'zlashuv).*(tekshir|och|tintuv|ko'r|sir|parol|buz|tingla|eshit)", re.I),
         "shaxsiy hayot yozishmalar telefon orqali so'zlashuv siri sud qarori tintuv",
     ),
     (

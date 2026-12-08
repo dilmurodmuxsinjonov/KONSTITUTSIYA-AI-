@@ -111,3 +111,27 @@ def test_verifier_strips_chained_code_articles_without_leaking_constitution_cite
     assert 109 not in res.cited_articles
     assert 125 not in res.cited_articles
     assert set(res.cited_articles) == {80, 50}
+
+
+def test_verifier_fixes_wrong_154_total_count_on_nonexistent_article():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = (
+        "<tahlil>154-modda.</tahlil>"
+        "<javob>O‘zbekiston Respublikasi Konstitutsiyasida 170-modda mavjud emas. "
+        "Konstitutsiya jami 154 ta moddadan iborat.\n\nHuquqiy asos: 154-modda.</javob>"
+    )
+    res = v.verify(raw, "Konstitutsiyaning 170-moddasi nima haqida?", _mock_retrieval(154))
+    assert res.cited_articles == [154, 155]
+    assert "155 ta moddadan iborat" in res.clean_answer
+    assert "154 ta moddadan iborat" not in res.clean_answer
+
+
+def test_service_off_topic_guardrail():
+    from app.agent.service import KonstitutsiyaAgentService
+
+    assert KonstitutsiyaAgentService._is_clearly_off_topic("Bugun Toshkentda ob-havo qanday va yomg'ir yog'adimi?", None) is True
+    assert KonstitutsiyaAgentService._is_clearly_off_topic("Palov pishirish uchun 1 kilo guruchga necha gram sabzi kerak?", None) is True
+    assert KonstitutsiyaAgentService._is_clearly_off_topic("O'zbekiston Konstitutsiyasining 15-moddasi nima haqida?", None) is False
+    assert KonstitutsiyaAgentService._is_clearly_off_topic("militso pasportmi op qoydi sudsiz qancha ushlidi", None) is False
+    assert KonstitutsiyaAgentService._is_clearly_off_topic("Palov pishiradigan ishchining mehnat huquqi qanday?", None) is False
+    assert KonstitutsiyaAgentService._is_clearly_off_topic("Ob-havo yomon bo'lsa ham ishdan haydash mumkinmi?", [{"role": "user", "content": "Salom"}]) is False

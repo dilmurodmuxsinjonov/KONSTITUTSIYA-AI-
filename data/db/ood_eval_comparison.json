@@ -1,14 +1,14 @@
 [
   {
-    "model": "konstitutsiya-uz-ft:2b-q6",
+    "model": "konstitutsiya-uz-ft:2b-v3-q6",
     "samples": 30,
     "any_citation_hit_pct": 80.0,
-    "full_citation_match_pct": 60.0,
+    "full_citation_match_pct": 56.7,
     "xml_valid_pct": 100.0,
     "placeholder_count": 0,
     "truncated_count": 0,
-    "avg_latency_ms": 2596.6,
-    "avg_tok_s": 101.7,
+    "avg_latency_ms": 2525.1,
+    "avg_tok_s": 102.1,
     "details": [
       {
         "id": "logic_37_a",
@@ -24,8 +24,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2879.8,
-        "tok_s": 100.3
+        "latency_ms": 1970.0,
+        "tok_s": 99.3
       },
       {
         "id": "law_shaxsga_doir_malumotlar_qonun_2",
@@ -42,8 +42,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2518.7,
-        "tok_s": 101.9
+        "latency_ms": 2964.5,
+        "tok_s": 98.4
       },
       {
         "id": "const_comm_121",
@@ -59,8 +59,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2140.9,
-        "tok_s": 102.8
+        "latency_ms": 2371.7,
+        "tok_s": 93.0
       },
       {
         "id": "const_comm_63",
@@ -76,8 +76,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 1888.2,
-        "tok_s": 102.6
+        "latency_ms": 2013.5,
+        "tok_s": 96.4
       },
       {
         "id": "logic_39_a",
@@ -93,8 +93,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2332.2,
-        "tok_s": 103.3
+        "latency_ms": 1790.0,
+        "tok_s": 97.3
       },
       {
         "id": "logic_14_a",
@@ -104,7 +104,6 @@
           78
         ],
         "predicted_arts": [
-          72,
           76,
           78
         ],
@@ -113,8 +112,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2548.3,
-        "tok_s": 105.1
+        "latency_ms": 2763.2,
+        "tok_s": 99.3
       },
       {
         "id": "law_vijdon_erkinligi_qonun_2",
@@ -131,8 +130,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2879.1,
-        "tok_s": 105.2
+        "latency_ms": 3425.4,
+        "tok_s": 99.2
       },
       {
         "id": "law_jamoatchilik_nazorati_qonun_0",
@@ -149,8 +148,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2773.9,
-        "tok_s": 104.7
+        "latency_ms": 2874.5,
+        "tok_s": 101.3
       },
       {
         "id": "law_fuqarolik_kodeksi_2_qism_1",
@@ -166,8 +165,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2672.9,
-        "tok_s": 104.0
+        "latency_ms": 2951.7,
+        "tok_s": 101.0
       },
       {
         "id": "law_mamuriy_javobgarlik_kodeksi_12",
@@ -183,8 +182,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 3262.9,
-        "tok_s": 99.1
+        "latency_ms": 3176.6,
+        "tok_s": 102.7
       },
       {
         "id": "book_qa_42",
@@ -200,8 +199,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 3895.8,
-        "tok_s": 100.8
+        "latency_ms": 2706.0,
+        "tok_s": 101.2
       },
       {
         "id": "law_ombudsman_togrisida_qonun_6",
@@ -218,8 +217,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 3822.7,
-        "tok_s": 101.7
+        "latency_ms": 3440.9,
+        "tok_s": 102.6
       },
       {
         "id": "logic_28_b",
@@ -236,8 +235,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2456.0,
-        "tok_s": 101.4
+        "latency_ms": 3396.0,
+        "tok_s": 96.3
       },
       {
         "id": "law_mamuriy_javobgarlik_kodeksi_7",
@@ -253,8 +252,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2920.3,
-        "tok_s": 101.9
+        "latency_ms": 3232.7,
+        "tok_s": 97.3
       },
       {
         "id": "law_fuqarolik_kodeksi_1_qism_7",
@@ -270,8 +269,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2184.2,
-        "tok_s": 102.6
+        "latency_ms": 2364.2,
+        "tok_s": 104.2
       },
       {
         "id": "logic_33_a",
@@ -281,7 +280,6 @@
         ],
         "predicted_arts": [
           38,
-          40,
           49
         ],
         "art_any_hit": true,
@@ -289,8 +287,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2441.6,
-        "tok_s": 102.2
+        "latency_ms": 3342.4,
+        "tok_s": 105.2
       },
       {
         "id": "comp_pair_20_col",
@@ -301,18 +299,15 @@
         ],
         "predicted_arts": [
           28,
-          112,
-          116,
-          120,
-          138
+          120
         ],
         "art_any_hit": true,
         "art_full_hit": true,
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2478.9,
-        "tok_s": 101.9
+        "latency_ms": 2316.4,
+        "tok_s": 105.4
       },
       {
         "id": "book_qa_61",
@@ -328,8 +323,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2561.7,
-        "tok_s": 102.2
+        "latency_ms": 2361.5,
+        "tok_s": 107.0
       },
       {
         "id": "logic_4_b",
@@ -346,8 +341,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2826.1,
-        "tok_s": 101.3
+        "latency_ms": 2641.7,
+        "tok_s": 105.1
       },
       {
         "id": "partband_6",
@@ -356,16 +351,15 @@
           151
         ],
         "predicted_arts": [
-          15,
-          109
+          15
         ],
         "art_any_hit": false,
         "art_full_hit": false,
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 3008.6,
-        "tok_s": 100.4
+        "latency_ms": 1627.7,
+        "tok_s": 107.1
       },
       {
         "id": "logic_18_b",
@@ -374,6 +368,7 @@
           151
         ],
         "predicted_arts": [
+          15,
           134
         ],
         "art_any_hit": false,
@@ -381,8 +376,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 3925.3,
-        "tok_s": 97.9
+        "latency_ms": 2406.7,
+        "tok_s": 105.8
       },
       {
         "id": "logic_4_a",
@@ -392,6 +387,7 @@
         ],
         "predicted_arts": [
           28,
+          29,
           65
         ],
         "art_any_hit": true,
@@ -399,8 +395,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2618.3,
-        "tok_s": 99.2
+        "latency_ms": 2590.7,
+        "tok_s": 105.4
       },
       {
         "id": "missing_215",
@@ -409,6 +405,7 @@
           155
         ],
         "predicted_arts": [
+          139,
           154,
           155
         ],
@@ -417,8 +414,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 1663.5,
-        "tok_s": 100.8
+        "latency_ms": 1763.0,
+        "tok_s": 105.6
       },
       {
         "id": "law_advokatura_togrisida_qonun_8",
@@ -435,8 +432,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2596.9,
-        "tok_s": 98.9
+        "latency_ms": 2600.6,
+        "tok_s": 105.4
       },
       {
         "id": "law_fuqarolik_kodeksi_2_qism_9",
@@ -452,8 +449,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2262.7,
-        "tok_s": 101.8
+        "latency_ms": 2217.1,
+        "tok_s": 105.0
       },
       {
         "id": "comp_pair_20",
@@ -472,8 +469,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2315.2,
-        "tok_s": 101.2
+        "latency_ms": 2380.5,
+        "tok_s": 102.8
       },
       {
         "id": "comp_pair_27",
@@ -484,16 +481,15 @@
         ],
         "predicted_arts": [
           29,
-          81,
-          82
+          81
         ],
         "art_any_hit": true,
-        "art_full_hit": true,
+        "art_full_hit": false,
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2354.9,
-        "tok_s": 99.4
+        "latency_ms": 2291.8,
+        "tok_s": 103.5
       },
       {
         "id": "const_comm_25",
@@ -509,8 +505,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 1863.7,
-        "tok_s": 102.3
+        "latency_ms": 1830.3,
+        "tok_s": 104.6
       },
       {
         "id": "partband_6_cyr",
@@ -527,8 +523,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 2129.6,
-        "tok_s": 102.0
+        "latency_ms": 1912.8,
+        "tok_s": 103.6
       },
       {
         "id": "partband_5",
@@ -544,8 +540,8 @@
         "has_xml": true,
         "has_placeholder": false,
         "truncated": false,
-        "latency_ms": 1675.7,
-        "tok_s": 103.2
+        "latency_ms": 2028.2,
+        "tok_s": 101.4
       }
     ]
   }
