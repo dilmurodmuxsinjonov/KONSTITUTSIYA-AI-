@@ -146,8 +146,8 @@
       "triggers": ["qoraqalpog'iston", "tarkibidan chiqish", "suveren respublika"],
       "min_trigger_hits": 1,
       "anchor_boost": 0.48,
-      "companions": [90],
-      "companion_boost": 0.28,
+      "companions": [87, 90],
+      "companion_boost": 0.34,
       "exclude_if": []
     },
     {
@@ -160,6 +160,16 @@
       "companion_boost": 0.22,
       "exclude_if": [],
       "dampen": {"151": 0.30}
+    },
+    {
+      "id": "judicial_independence_and_openness",
+      "anchors": [136, 137, 139],
+      "triggers": ["sudya", "oshkoralik", "yopiq shakl", "tarjimon", "ona tili"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [138],
+      "companion_boost": 0.25,
+      "exclude_if": []
     }
   ]
 }

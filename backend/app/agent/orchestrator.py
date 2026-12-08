@@ -37,7 +37,7 @@ def decompose_for_micro_orchestrator(question: str) -> list[str]:
     q_or_cmd_sents: list[str] = []
     summary_lens = ""
     for i, s in enumerate(raw_sents):
-        if i == len(raw_sents) - 1 and summary_re.search(normalize_uz(s)):
+        if not summary_lens and summary_re.search(normalize_uz(s)):
             summary_lens = s
             continue
         if "?" in s or re.search(
@@ -70,13 +70,14 @@ def decompose_for_micro_orchestrator(question: str) -> list[str]:
         for extra_q in q_or_cmd_sents[:2]:
             sub_tasks.append(extra_q)
     elif len(q_or_cmd_sents) >= 2:
-        # Pattern A / C: multiple explicit questions or commands; attach short premise if first sentence is setup
+        # Pattern A / C: multiple explicit questions or commands; attach short premise or Q1 topic if pronouns appear
         premise = fact_sents[0] if len(fact_sents) == 1 else (" ".join(fact_sents[:2]) if fact_sents else "")
+        anchor_topic = premise if premise else q_or_cmd_sents[0][:140]
         for idx, qs in enumerate(q_or_cmd_sents[:5]):
             if idx == 0 and premise:
                 sub_tasks.append(f"{premise} {qs}")
-            elif premise and re.search(r"\b(?:ular|uning|bunday|ushbu|mazkur)\b", normalize_uz(qs), flags=re.I):
-                sub_tasks.append(f"{premise[:160]} — {qs}")
+            elif idx > 0 and anchor_topic and re.search(r"\b(?:ular|uning|bunday|ushbu|mazkur|bu)\b", normalize_uz(qs), flags=re.I):
+                sub_tasks.append(f"{anchor_topic} — {qs}")
             else:
                 sub_tasks.append(qs)
     elif len(raw_sents) >= 3:
@@ -120,10 +121,10 @@ def should_orchestrate(question: str, retrieval: RetrievalResult) -> bool:
 
 
 def _build_micro_prompt(sub_task: str, full_question: str, sub_ret: RetrievalResult, idx: int, total: int) -> str:
-    """Build a compact, distraction-free prompt with only 2-3 local articles for one sub-task."""
+    """Build a compact, distraction-free prompt with only 2-4 local articles for one sub-task."""
     parts = ["KONSTITUTSIYA KONTEKSTI (2026-yil amaldagi rasmiy tahrir):"]
-    for art in sub_ret.articles[:3]:
-        cap = 2200
+    for art in sub_ret.articles[:4]:
+        cap = 2000
         snip = ""
         if art.matched_snippets and len(art.full_text) > cap:
             snip = "[ENG MOS QISM]:\n" + "\n".join(art.matched_snippets[:2]) + "\n\n[MODDA BOSHI]:\n"
@@ -177,11 +178,11 @@ class LegalMicroOrchestrator:
         total_ret_ms = base_retrieval.latency_ms
 
         for idx, sub_task in enumerate(sub_tasks, start=1):
-            sub_ret = self.retriever.retrieve(sub_task, top_k=3)
+            sub_ret = self.retriever.retrieve(sub_task, top_k=4)
             total_ret_ms += sub_ret.latency_ms
             micro_prompt = _build_micro_prompt(sub_task, question, sub_ret, idx, total)
 
-            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, micro_prompt, num_predict=280, history=None)
+            llm_res = await self.llm.chat(model, SYSTEM_PROMPT, micro_prompt, num_predict=400, history=None)
             if llm_res.get("tokens_per_sec"):
                 tps_samples.append(float(llm_res["tokens_per_sec"]))
 
@@ -194,7 +195,7 @@ class LegalMicroOrchestrator:
                     f"{micro_prompt}\n\nDIQQAT, TUZATISH: {reason}\n"
                     f"Faqat KONTEKSTdagi moddalar asosida aniq norma va huquqiy xulosa yoz."
                 )
-                llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt, num_predict=280, history=None)
+                llm_res = await self.llm.chat(model, SYSTEM_PROMPT, repair_prompt, num_predict=400, history=None)
                 if llm_res.get("tokens_per_sec"):
                     tps_samples.append(float(llm_res["tokens_per_sec"]))
                 ver = self.verifier.verify(llm_res["content"], sub_task, sub_ret)
