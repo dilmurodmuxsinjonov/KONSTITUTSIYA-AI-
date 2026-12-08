@@ -144,7 +144,7 @@ class KonstitutsiyaAgentService:
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
-        if not is_direct and not history and should_orchestrate(question, retrieval):
+        if not is_direct and "2b" in model.lower() and not history and should_orchestrate(question, retrieval):
             orch_res = await self.orchestrator.run(question, model, retrieval)
             return {
                 **orch_res,
@@ -155,7 +155,11 @@ class KonstitutsiyaAgentService:
             }
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
-        num_predict = 760 if is_direct else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
+        num_predict = (
+            (1050 if is_multi_issue_q else 760)
+            if is_direct
+            else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
+        )
 
         llm_res = await self.llm.chat(model, sys_prompt, user_prompt, num_predict=num_predict, history=history)
         verification = self.verifier.verify(llm_res["content"], question, retrieval)
@@ -223,7 +227,7 @@ class KonstitutsiyaAgentService:
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
-        if not is_direct and not history and should_orchestrate(question, retrieval):
+        if not is_direct and "2b" in model.lower() and not history and should_orchestrate(question, retrieval):
             yield {
                 "event": "context",
                 "question_type": retrieval.question_type,
@@ -243,7 +247,11 @@ class KonstitutsiyaAgentService:
             return
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
-        num_predict = 760 if is_direct else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
+        num_predict = (
+            (1050 if is_multi_issue_q else 760)
+            if is_direct
+            else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
+        )
 
         yield {
             "event": "context",
