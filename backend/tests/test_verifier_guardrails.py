@@ -241,3 +241,15 @@ def test_dual_mode_router_complexity_classification():
         KonstitutsiyaAgentService._select_routed_model("O'RQ-1158 15-modda haqida", moliya_exact, "qwen3:8b", avail)
         == "qwen3:8b"
     )
+
+
+def test_verifier_preserves_constitution_cites_after_prose_qonunga_and_qarorisiz():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw = (
+        "<javob>Hech kim sudning qarorisiz va qonunga zid tarzda uy-joyidan mahrum etilishi mumkin emas "
+        "(Konstitutsiya, 2-bob, IX bob, 47-modda). "
+        "Tibbiy yordam qonunda belgilangan tartibda davlat hisobidan olinadi. 48-modda.</javob>"
+    )
+    res = v.verify(raw, "Uy-joy buzish va tibbiy yordam", _mock_retrieval(47, 48))
+    assert res.needs_repair is False
+    assert set(res.cited_articles) == {47, 48}

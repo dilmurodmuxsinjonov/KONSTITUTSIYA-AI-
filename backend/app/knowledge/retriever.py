@@ -639,10 +639,14 @@ class ConstitutionalRetriever:
                 for noisy_art in (1, 16, 154):
                     if noisy_art in article_scores:
                         article_scores[noisy_art] *= 0.20
+            if not any(k in low_q for k in ("prezident", "administratsiya")):
+                if 109 in article_scores:
+                    article_scores[109] *= 0.30
             moliya_const_note = (
-                "[KONSTITUTSIYAVIY ASOS]: Toshkent xalqaro moliya markazining maxsus huquqiy rejimi "
-                "O‘zbekiston Konstitutsiyasining 15-moddasi (2-qism) va 151-moddasi (3-qism) hamda "
-                "2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonunga asoslanadi."
+                "[KONSTITUTSIYAVIY ASOS]: 2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonun "
+                "O‘zbekiston Konstitutsiyasining 15-moddasi (2-qism) va 151-moddasi (3-qism) asosida "
+                "Toshkent xalqaro moliya markazi alohida hududining huquqiy maqomi, maxsus huquqiy rejimi "
+                "va faoliyatini belgilaydi."
             )
             moliya_filters: list[str] = ["(1-modda."]
             if any(k in low_q for k in ("ustuvor", "tartib", "milliy qonunchilik", "xalqaro majburiyat", "maxsus huquqiy", "rejim")):

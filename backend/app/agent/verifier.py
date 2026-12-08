@@ -75,9 +75,9 @@ class ConstitutionalVerifier:
         norm_ans = normalize_uz(javob)
 
         # 1. Extract Constitution article citations (supports "27-modda", grouped "27-, 28-, 29-, 41-, 55-moddalari", ranges "59–64-moddalar")
-        # Strip external Code/Law article mentions (Codes, O'RQ-1158, Moliya markazi, Constitutional Court Law) before validating Constitution 1..155 articles
+        # Strip external Code/Law article mentions (Codes, O'RQ-1158, Moliya markazi, ... to'g'risida laws, Plenum) within the same clause/sentence
         ans_const_only = re.sub(
-            r"(?:[a-z'ʻʼ‘’\-]+\s+(?:kodeksi?(?:ning|ga|da|dan|ni)?|protsessual\s+kodeksi?\w*)|\b(?:jk|jpk|mjtk|fk|fpk|ipk|jik|msiyutk)\b|o'rq-\d+|toshkent\s+xalqaro\s+moliya\s+markazi\w*|moliya\s+markaz\w*|konstitutsiyaviy\s+sud\s+to'g'risida\w*|qaror\w*|qonun\w*|plenum\w*)(?:(?!konstitutsiyaning|konstitutsiya\s+\d)[^;]){0,160}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
+            r"(?:[a-z'ʻʼ‘’\-]+\s+(?:kodeksi?(?:ning|ga|da|dan|ni)?|protsessual\s+kodeksi?\w*)|\b(?:jk|jpk|mjtk|fk|fpk|ipk|jik|msiyutk)\b|o'rq-\d+(?:\s+qonun\w*)?|(?:toshkent\s+xalqaro\s+)?moliya\s+markazi\w*|(?:[a-z'ʻʼ‘’\-]+\s+){1,5}to'g'risida(?:gi|[\"”'»]?gi)?\b|(?:oliy\s+sud\s+)?plenum\w*(?:\s+qaror\w*)?|(?:konstitutsiyaviy\s+)?qonun(?:ining|i|ning)\b)(?:(?!konstitutsi)[^.\n;]){0,110}?\b\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?(?:\s*(?:,|[-–]|va|hamda|yoki|modda\w*|(?:\d{1,2}\s*[-–]?\s*qism\w*))+\s*\d{1,3}(?:[¹²³⁴⁵⁶⁷⁸⁹]+)?)*\s*[-–,]?\s*modda\w*",
             " ",
             norm_ans,
             flags=re.I,

@@ -63,8 +63,6 @@ def build_user_prompt(
         snip_block = ""
         if art.matched_snippets and len(art.full_text) > cap:
             snip_block = "[ENG MOS QISM/BANDLAR]:\n" + "\n".join(art.matched_snippets[:2]) + "\n\n[MODDA BOSHI]:\n"
-        elif art.matched_snippets:
-            snip_block = "[KALIT BAND]:\n" + art.matched_snippets[0] + "\n"
         body = art.full_text if len(art.full_text) <= cap else art.full_text[:cap].rsplit(" ", 1)[0] + "..."
         block = f"[{art.section_title} | {art.chapter_title} | {art.article_number}-modda]\n{snip_block}{body}{amend_tag}"
         ctx_parts.append(block)
