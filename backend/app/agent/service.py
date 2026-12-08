@@ -40,10 +40,12 @@ class KonstitutsiyaAgentService:
         self.retriever = ConstitutionalRetriever(settings.root_dir, device=settings.embedding_device)
         self.verifier = ConstitutionalVerifier(settings.root_dir, self.retriever.articles_cache)
         self.llm = OllamaClient(settings.ollama_base_url)
+        self.available_models: list[str] = []
         self.active_model: str = str(self.hw_profile["recommended_fallback"])
         self.integrity_seal: str = compute_integrity_seal(settings.root_dir, self.active_model)
 
     async def startup(self) -> None:
+        self.available_models = await self.llm.list_models()
         self.active_model = await self.llm.select_best_model(self.settings.preferred_model, self.hw_profile)
         self.integrity_seal = compute_integrity_seal(self.settings.root_dir, self.active_model)
         await self.llm.warmup(self.active_model)
@@ -87,6 +89,30 @@ class KonstitutsiyaAgentService:
         has_legal = bool(_LEGAL_DOMAIN_RE.search(low))
         return has_trivia and not has_legal
 
+    @staticmethod
+    def _select_routed_model(
+        question: str,
+        retrieval: Any,
+        default_model: str,
+        available_models: list[str],
+    ) -> str:
+        """Deterministic <1ms complexity router between fast 2B-Q6 and full qwen3:8b."""
+        fast_model = "konstitutsiya-uz-ft:2b-q6"
+        if fast_model not in available_models or default_model == fast_model:
+            return default_model
+        low_q = normalize_uz(question).lower()
+        if "1158" in low_q or "moliya markaz" in low_q:
+            return default_model
+        q_type = getattr(retrieval, "question_type", "factual")
+        clause_count = int(getattr(retrieval, "clause_count", 1))
+        if (
+            q_type in ("exact_article", "direct_article", "structural")
+            and clause_count <= 1
+            and len(question.split()) <= 12
+        ):
+            return fast_model
+        return default_model
+
     async def ask(
         self,
         question: str,
@@ -111,6 +137,8 @@ class KonstitutsiyaAgentService:
             }
         retrieval_query = self._build_retrieval_query(question, history)
         retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
+        if not model_override and self.settings.enable_dual_router:
+            model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
@@ -176,6 +204,8 @@ class KonstitutsiyaAgentService:
             return
         retrieval_query = self._build_retrieval_query(question, history)
         retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
+        if not model_override and self.settings.enable_dual_router:
+            model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
