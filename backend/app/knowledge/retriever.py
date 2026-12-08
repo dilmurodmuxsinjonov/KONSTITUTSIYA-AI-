@@ -632,9 +632,18 @@ class ConstitutionalRetriever:
             supplementary_notes = supplementary_notes[:4]
 
         if any(k in low_q for k in ("1158", "moliya markaz", "13-iyul")):
-            article_scores[15] = article_scores.get(15, 0.0) + 0.35
-            article_scores[151] = article_scores.get(151, 0.0) + 0.35
-            article_scores[131] = article_scores.get(131, 0.0) + 0.20
+            article_scores[15] = article_scores.get(15, 0.0) + 0.55
+            article_scores[151] = article_scores.get(151, 0.0) + 0.55
+            article_scores[131] = article_scores.get(131, 0.0) + 0.25
+            if not any(k in low_q for k in ("suverenitet", "154-modda")):
+                for noisy_art in (1, 16, 154):
+                    if noisy_art in article_scores:
+                        article_scores[noisy_art] *= 0.20
+            moliya_const_note = (
+                "[KONSTITUTSIYAVIY ASOS]: Toshkent xalqaro moliya markazining maxsus huquqiy rejimi "
+                "O‘zbekiston Konstitutsiyasining 15-moddasi (2-qism) va 151-moddasi (3-qism) hamda "
+                "2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonunga asoslanadi."
+            )
             moliya_filters: list[str] = ["(1-modda."]
             if any(k in low_q for k in ("ustuvor", "tartib", "milliy qonunchilik", "xalqaro majburiyat", "maxsus huquqiy", "rejim")):
                 moliya_filters.extend([
@@ -649,16 +658,15 @@ class ConstitutionalRetriever:
                     "(29-modda. Toshkent xalqaro tijorat sudi (14/",
                 ])
             pinned_moliya: list[str] = []
-            for mf in moliya_filters[:4]:
+            for mf in moliya_filters[:3]:
                 row_m = self.conn.execute(
                     "SELECT source_title, raw_text FROM search_units WHERE unit_type = 'law_clause' AND source_title LIKE ? LIMIT 1",
                     (f"Toshkent xalqaro moliya markazi%{mf}%",),
                 ).fetchone()
                 if row_m:
                     pinned_moliya.append(f"[{row_m[0]}]: {row_m[1]}")
-            if pinned_moliya:
-                other_notes = [n for n in supplementary_notes if n not in pinned_moliya]
-                supplementary_notes = (pinned_moliya + other_notes)[:4]
+            other_notes = [n for n in supplementary_notes if n not in pinned_moliya and n != moliya_const_note]
+            supplementary_notes = ([moliya_const_note] + pinned_moliya + other_notes)[:4]
 
         fact_hits.sort(key=lambda x: x[0], reverse=True)
         supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:4]

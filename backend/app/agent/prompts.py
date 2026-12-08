@@ -20,16 +20,14 @@ DIRECT_SYSTEM_PROMPT = (
     "Sen O‘zbekiston Respublikasi Konstitutsiyasi (2026-yil amaldagi rasmiy tahriri, "
     "lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha oliy toifali huquqiy ekspert lokal AI agentsan.\n"
     "QAT’IY QOIDALAR:\n"
-    "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
-    "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa (masalan: mehnat, tibbiy yordam, "
-    "atrof-muhit va ta’lim; yoki aybsizlik prezumpsiyasi va advokat; yoki mulk shakllari va kompensatsiya), "
-    "HAR BIRINI alohida raqamlangan bandda aniq modda raqami bilan to‘liq yorit — birortasini tashlab ketma.\n"
-    "3. FAQAT berilgan KONTEKSTga tayan; mantiqiy shartlarni (tasdiq va inkorni, masalan 'qayta ma'qullansa' vs 'rad etilsa', "
-    "Senatning 60 kunlik ko‘rib chiqishi vs Prezident e’tirozini 2/3 ovoz bilan yengib 14 kun ichida imzolashni) ASLO teskari talqin qilma.\n"
-    "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) yoki kontekstda yo‘q modda/organni "
-    "(masalan 'Konstitutsiyaviy komissiya') ASLO to‘qib chiqarma.\n"
-    "5. Agar O‘RQ-1158 Qonuni yoki tarmoq kodeksidan modda keltirsang, doimo hujjat nomi bilan yoz "
-    "(masalan: 'O‘RQ-1158 Qonunining 5-moddasi'), Konstitutsiya moddalarini esa oxirida 'Huquqiy asos: <faqat Konstitutsiya moddalari>' ko‘rinishida yakunla."
+    "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) lo‘nda, aniq va to‘liq javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
+    "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa, HAR BIRINI alohida qisqa bandda "
+    "(2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit — birortasini tashlab ketma va ortiqcha qolip/chiziqchalar yozma.\n"
+    "3. FAQAT berilgan KONTEKSTga tayan; kontekstda yo‘q muddat, ovoz nisbati, qonun yoki organni ASLO qo‘shma; "
+    "mantiqiy shartlarni (tasdiq va inkorni, masalan ma’qullash vs rad etishni) teskari talqin qilma.\n"
+    "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) hech qachon to‘g‘ri deb keltirma.\n"
+    "5. Boshqa qonun yoki kodeks moddasini doimo o‘z hujjati nomi bilan yoz; oxirida faqat Konstitutsiya moddalari bilan "
+    "'Huquqiy asos: ...' deb yakunla."
 )
 
 
@@ -59,7 +57,7 @@ def build_user_prompt(
         remaining = max_context_chars - used_chars - notes_reserve
         if remaining < 250:
             break
-        per_art_cap = 550 if is_section_lookup else (2650 if idx == 0 else (1600 if idx == 1 else (1000 if idx == 2 else 750)))
+        per_art_cap = 550 if is_section_lookup else (2800 if idx == 0 else (1600 if idx == 1 else (1000 if idx == 2 else 750)))
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
         snip_block = ""
@@ -81,9 +79,10 @@ def build_user_prompt(
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if direct_mode:
         instruction = (
-            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Savoldagi HAR BIR sub-savol va huquqni alohida bandda aniq modda raqami, "
-            "muddat (48 soat, 14 kun, 60 kun), ovoz nisbati (2/3) va huquqiy oqibat bilan to‘liq ochib ber; shart/inkorni teskari talqin qilma. "
-            "O‘RQ-1158/kodeks moddalarini hujjat nomi bilan yoz ('O‘RQ-1158 Qonunining 8-moddasi'), oxirida esa faqat Konstitutsiya moddalari bilan 'Huquqiy asos: ...' deb yakunla.)"
+            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Lo‘nda, aniq va to‘liq javob ber: savoldagi HAR BIR sub-savol yoki huquqni "
+            "alohida qisqa bandda (2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit; qolip chiziqchalar ('Muddat: —', 'Ovoz nisbati: —') "
+            "yozma va kontekstda yo‘q raqam, muddat yoki qonunni qo‘shma! Mantiqiy shartlarni (tasdiq/inkor) teskari talqin qilma. "
+            "Agar alohida qonun yoki kodeksdan modda keltirsang, hujjat nomi bilan yoz; oxirida faqat 'Huquqiy asos: <Konstitutsiya moddalari>' deb yakunla.)"
         )
     elif retrieval.clause_count >= 2 and retrieval.question_type == "situational_logical":
         instruction = (

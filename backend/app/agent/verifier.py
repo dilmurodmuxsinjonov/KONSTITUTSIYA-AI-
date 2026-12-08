@@ -166,6 +166,13 @@ class ConstitutionalVerifier:
                 art_str = ", ".join(f"{a}-modda" for a in fallback_arts)
                 javob = f"{javob}\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {art_str}."
                 valid_cited.extend(fallback_arts)
+        elif asks_moliya_special and not ({15, 151} & set(valid_cited)):
+            moliya_const = [a for a in (15, 151) if a in allowed_const_arts]
+            if moliya_const:
+                valid_cited = moliya_const + [a for a in valid_cited if a not in moliya_const]
+                art_str = ", ".join(f"{a}-modda" for a in moliya_const)
+                if "15-modda" not in javob and "151-modda" not in javob:
+                    javob = f"{javob}\n\nKonstitutsiyaviy asos: {art_str}."
 
         # If question asked about >155 Constitutional article explicitly and answer failed to deny it cleanly with 155 total, enforce clean denial
         asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
@@ -200,13 +207,14 @@ class ConstitutionalVerifier:
                     }
                 )
 
-        # Strip dangling numbered/bullet stubs (e.g. "\n\n3.") or trailing incomplete clauses before punctuation trim
-        javob = re.sub(r"(?:\n+\s*(?:\d{1,2}[.)]|[-•*])\s*)+$", "", javob).strip()
+        # Strip dangling numbered/bullet/bold stubs (e.g. "\n\n3.", "\n\n**5.", "\n\n**3.- **Huquqiy oqibat:**") before punctuation trim
+        _dangling_re = r"(?:\n+\s*(?:\*\*)?\d{1,2}[.)](?:\*\*)?\s*(?:[-–—*•]+\s*)?(?:\*\*[^:\n*]{1,35}:?\*\*\s*)?|\n+\s*[-•*]\s*)+$"
+        javob = re.sub(_dangling_re, "", javob).strip()
         if javob and javob[-1] in ":—,;":
             last_nl = javob.rfind("\n")
             if last_nl > max(40, int(len(javob) * 0.55)):
                 javob = javob[:last_nl].strip()
-                javob = re.sub(r"(?:\n+\s*(?:\d{1,2}[.)]|[-•*])\s*)+$", "", javob).strip()
+                javob = re.sub(_dangling_re, "", javob).strip()
 
         # Trim incomplete trailing fragment if generation ever hit max token limit mid-word
         if javob and javob[-1] not in ".!?)\"'’”»":

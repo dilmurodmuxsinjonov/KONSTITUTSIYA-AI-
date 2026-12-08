@@ -79,7 +79,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        num_predict: int = 900,
+        num_predict: int = 760,
         history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         payload = {
@@ -115,7 +115,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        num_predict: int = 900,
+        num_predict: int = 760,
         history: list[dict[str, str]] | None = None,
     ) -> AsyncIterator[str]:
         payload = {
