@@ -27,7 +27,7 @@ DIRECT_SYSTEM_PROMPT = (
     "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa, HAR BIRINI alohida qisqa bandda "
     "(2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit — birortasini tashlab ketma va ortiqcha qolip/chiziqchalar yozma.\n"
     "3. FAQAT berilgan KONTEKSTga tayan; kontekstda yo‘q muddat, ovoz nisbati, qonun yoki organni ASLO qo‘shma; "
-    "mantiqiy shartlarni (tasdiq va inkorni, masalan ma’qullash vs rad etishni) teskari talqin qilma.\n"
+    "har bir bandga faqat o‘z mazmuniga mos aniq moddani bog‘la; shartli yoki kafolatlangan hajm normasini mutlaq/cheksiz deb talqin qilma; raqamli talabni faqat o‘z institutiga qo‘lla.\n"
     "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) hech qachon to‘g‘ri deb keltirma.\n"
     "5. Boshqa qonun yoki kodeks moddasini doimo o‘z hujjati nomi bilan yoz; oxirida faqat Konstitutsiya moddalari bilan "
     "'Huquqiy asos: ...' deb yakunla."

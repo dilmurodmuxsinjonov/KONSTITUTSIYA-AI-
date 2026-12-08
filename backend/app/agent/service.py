@@ -111,6 +111,7 @@ class KonstitutsiyaAgentService:
             q_type in ("exact_article", "direct_article", "structural")
             and clause_count <= 1
             and len(question.split()) <= 12
+            and not any(k in low_q for k in ("1992", "eski", "mumkinmi", "emas", "taqiq", "cheklov"))
         ):
             return fast_model
         return default_model
