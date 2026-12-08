@@ -146,6 +146,7 @@ class ConstitutionalVerifier:
                     traps_caught.append(trap["id"])
                     break
 
+        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
         needs_repair = False
         repair_reason = ""
         if invalid_cited:
@@ -154,7 +155,7 @@ class ConstitutionalVerifier:
         elif traps_caught:
             needs_repair = True
             repair_reason = f"1992-yilgi eski Konstitutsiya ma'lumoti aralashgan: {traps_caught}."
-        elif not valid_cited and not denying_nonexistent and retrieval.articles:
+        elif not valid_cited and not (denying_nonexistent and asked_invalid) and retrieval.articles:
             # Grounding safeguard: ensure verified constitutional foundation is explicitly cited
             if asks_moliya_special:
                 moliya_const = [ra.article_number for ra in retrieval.articles[:4] if ra.article_number in (15, 151)]
@@ -175,7 +176,6 @@ class ConstitutionalVerifier:
                     javob = f"{javob}\n\nKonstitutsiyaviy asos: {art_str}."
 
         # If question asked about >155 Constitutional article explicitly and answer failed to deny it cleanly with 155 total, enforce clean denial
-        asked_invalid = [int(m) for m in re.findall(r"\b(\d{3,4})\s*-\s*modda", norm_q) if int(m) > 155]
         wrong_154 = bool(re.search(r"154\s*(?:ta)?\s*modda(?:dan)?\s*iborat", norm_ans.lower()))
         clean_155_denial = (
             "155" in norm_ans

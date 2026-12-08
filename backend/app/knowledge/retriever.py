@@ -623,6 +623,8 @@ class ConstitutionalRetriever:
             article_scores[56] = article_scores.get(56, 0.0) + 0.25
         if any(k in low_q for k in ("qayerga murojaat", "rozi bo'lmasam", "sudga shikoyat")):
             article_scores[55] = article_scores.get(55, 0.0) + 0.38
+        if any(k in low_q for k in ("oylik", "maosh", "ish haqi", "zarplata")) and any(k in low_q for k in ("kechiktir", "bermay", "ish beruvchi", "rabotodatel", "jarima", "shtraf")):
+            article_scores[42] = article_scores.get(42, 0.0) + 0.55
         if "kodeks" in low_q and any(k in low_q for k in ("konstitutsiyada yo'q", "bekor qilingan")):
             article_scores[15] = article_scores.get(15, 0.0) + 0.45
             supplementary_notes.insert(
