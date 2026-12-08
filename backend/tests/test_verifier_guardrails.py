@@ -337,3 +337,27 @@ def test_extract_required_issues_and_verifier_missing_issue_repair():
         _mock_retrieval(152, 153),
     )
     assert res_q2.needs_repair is False
+
+
+def test_v3_micro_orchestrator_decomposition_and_routing():
+    from app.agent.orchestrator import decompose_for_micro_orchestrator, should_orchestrate
+
+    case_q = (
+        "Sudda fuqarolik ishi ko‘rib chiqilayotgan vaqtda mahalliy davlat organi rahbari sudyaga o‘zi manfaatdor bo‘lgan tomon foydasiga qaror chiqarish haqida ko‘rsatma berdi. "
+        "Sud qonunda nazarda tutilgan asoslar mavjud bo‘lmasa-da, sud majlisini yopiq shaklda o‘tkazdi. "
+        "Sud yuritilayotgan tilni bilmaydigan tarafga tarjimon xizmatidan foydalanish va o‘z ona tilida so‘zlash imkoniyati berilmadi. "
+        "Ushbu uchta holatga sudyalarning mustaqilligi, sud muhokamasining oshkoraligi va sud ishlarini yuritish tiliga oid konstitutsiyaviy kafolatlar asosida alohida huquqiy baho bering."
+    )
+    tasks = decompose_for_micro_orchestrator(case_q)
+    assert len(tasks) == 3
+    assert "ko‘rsatma berdi" in tasks[0] and "sudyalarning mustaqilligi" in tasks[0]
+    assert "yopiq shaklda" in tasks[1]
+    assert "tarjimon" in tasks[2]
+
+    r_case = _mock_retrieval(136, 137, 139)
+    r_case.question_type = "situational_logical"
+    assert should_orchestrate(case_q, r_case) is True
+
+    short_q = "Konstitutsiyaning 27-moddasi nima haqida?"
+    r_short = _mock_retrieval(27)
+    assert should_orchestrate(short_q, r_short) is False

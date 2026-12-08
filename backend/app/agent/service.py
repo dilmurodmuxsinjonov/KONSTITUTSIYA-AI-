@@ -7,6 +7,7 @@ import time
 from typing import Any, AsyncIterator
 
 from app.agent.llm_client import OllamaClient
+from app.agent.orchestrator import LegalMicroOrchestrator, should_orchestrate
 from app.agent.prompts import DIRECT_SYSTEM_PROMPT, SYSTEM_PROMPT, build_user_prompt
 from app.agent.verifier import ConstitutionalVerifier
 from app.config import Settings, detect_hardware_profile
@@ -40,6 +41,7 @@ class KonstitutsiyaAgentService:
         self.retriever = ConstitutionalRetriever(settings.root_dir, device=settings.embedding_device)
         self.verifier = ConstitutionalVerifier(settings.root_dir, self.retriever.articles_cache)
         self.llm = OllamaClient(settings.ollama_base_url)
+        self.orchestrator = LegalMicroOrchestrator(self.retriever, self.llm, self.verifier)
         self.available_models: list[str] = []
         self.active_model: str = str(self.hw_profile["recommended_fallback"])
         self.integrity_seal: str = compute_integrity_seal(settings.root_dir, self.active_model)
@@ -142,6 +144,15 @@ class KonstitutsiyaAgentService:
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
+        if not is_direct and not history and should_orchestrate(question, retrieval):
+            orch_res = await self.orchestrator.run(question, model, retrieval)
+            return {
+                **orch_res,
+                "latency_ms": round((time.perf_counter() - t0) * 1000),
+                "model_used": model,
+                "offline_locked": AirGapEnforcer.is_enabled(),
+                "integrity_seal": self.integrity_seal,
+            }
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
         num_predict = 760 if is_direct else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
@@ -212,6 +223,24 @@ class KonstitutsiyaAgentService:
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
+        if not is_direct and not history and should_orchestrate(question, retrieval):
+            yield {
+                "event": "context",
+                "question_type": retrieval.question_type,
+                "retrieval_ms": retrieval.latency_ms,
+                "candidate_articles": [a.article_number for a in retrieval.articles],
+            }
+            orch_res = await self.orchestrator.run(question, model, retrieval)
+            yield {"event": "token", "token": orch_res["answer"]}
+            yield {
+                "event": "done",
+                **orch_res,
+                "latency_ms": round((time.perf_counter() - t0) * 1000),
+                "model_used": model,
+                "offline_locked": AirGapEnforcer.is_enabled(),
+                "integrity_seal": self.integrity_seal,
+            }
+            return
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
         num_predict = 760 if is_direct else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
