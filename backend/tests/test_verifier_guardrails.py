@@ -253,3 +253,46 @@ def test_verifier_preserves_constitution_cites_after_prose_qonunga_and_qarorisiz
     res = v.verify(raw, "Uy-joy buzish va tibbiy yordam", _mock_retrieval(47, 48))
     assert res.needs_repair is False
     assert set(res.cited_articles) == {47, 48}
+
+
+def test_verifier_flags_ungrounded_const_and_unrequested_external_codes():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw_ungrounded = (
+        "<javob>Ishonchsizlik votumi 119-modda bilan tartibga solinadi.\n\n"
+        "Huquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 119-, 154–155-moddalari.</javob>"
+    )
+    res1 = v.verify(raw_ungrounded, "Bosh vazirga ishonchsizlik votumi qanday bildiriladi?", _mock_retrieval(119))
+    assert res1.needs_repair is True
+    assert 154 not in res1.cited_articles
+    assert "154" not in res1.clean_answer
+    assert res1.cited_articles == [119]
+
+    r_ext = _mock_retrieval(32)
+    r_ext.supplementary_notes = ["[KONSTITUTSIYAVIY ASOS]: 32-modda..."]
+    raw_ext = (
+        "<javob>Fuqarolarning qaytish huquqi Mehnat kodeksining 320-moddasi bilan belgilanadi.\n\n"
+        "Huquqiy asos: 32-modda.</javob>"
+    )
+    res2 = v.verify(raw_ext, "Xorijdagi fuqarolarning qaytish huquqi qanday?", r_ext)
+    assert res2.needs_repair is True
+
+
+def test_prompts_numeric_helper_and_external_note_filtering():
+    from app.agent.prompts import _build_numeric_helper, build_user_prompt
+
+    helper = _build_numeric_helper(
+        "Qonunchilik palatasidagi 150 deputatdan 110 nafari, Senatdagi 65 senatordan 40 nafari qo‘llab-quvvatladi."
+    )
+    assert "150 nafardan 110 ta" in helper
+    assert "2/3 = 100 (110 >= 100)" in helper
+    assert "65 nafardan 40 ta" in helper
+    assert "2/3 = 44 (40 < 44)" in helper
+
+    r = _mock_retrieval(10, 12)
+    r.supplementary_notes = [
+        "[Oʻzbekiston Respublikasining Mehnat kodeksi | 320-modda]: Xodim...",
+        "[KONSTITUTSIYAVIY ASOS]: 2026-yil...",
+    ]
+    prompt = build_user_prompt("Siyosiy tashkilot xalq nomidan ish olib bora oladimi?", r, direct_mode=False)
+    assert "Mehnat kodeksi" not in prompt
+    assert "[KONSTITUTSIYAVIY ASOS]" in prompt

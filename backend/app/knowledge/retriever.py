@@ -338,13 +338,14 @@ class ConstitutionalRetriever:
                         structural_summary = f"{ch['full_header']}: {ch['start_article']}–{ch['end_article']}-moddalar ({ch['article_count']} ta modda)."
 
         # 2. Multi-clause + legal idiom query expansion & cached batch dense encoding
-        user_clauses = split_clauses_uz(norm_q, max_clauses=2) if len(norm_q.split()) > 12 else [norm_q]
+        max_cl = 4 if top_k > 5 else 2
+        user_clauses = split_clauses_uz(norm_q, max_clauses=max_cl) if len(norm_q.split()) > 12 else [norm_q]
         sub_clause_count = len(user_clauses) - 1 if len(user_clauses) > 1 else 1
         clauses = list(user_clauses)
         idiom_phrases = expand_legal_idioms_uz(low_q)
         if idiom_phrases:
             combined_idiom = " ".join(idiom_phrases)[:220].strip()
-            if combined_idiom and combined_idiom not in clauses and len(clauses) < 3:
+            if combined_idiom and combined_idiom not in clauses and len(clauses) < max_cl + 1:
                 clauses.append(combined_idiom)
         q_vecs = self._encode_cached(clauses)
         # Max cosine similarity across clauses for each indexed unit
@@ -677,29 +678,17 @@ class ConstitutionalRetriever:
         fact_hits.sort(key=lambda x: x[0], reverse=True)
         supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:4]
 
-        # Apply Pool C (10k+ Q&A Bank) semantic assist unless invalid >155 Constitution number was asked
+        # Apply Pool C (10k+ Q&A Bank) as signal-only semantic assist (never inject raw QA text into prompt)
         asks_external_hint = any(k in low_q for k in ("kodeks", "qonun", "plenum", "mjtk", "jpk", "fpk", "ipk", "jik"))
         if qa_top_hits and not (is_const_invalid_num and not asks_external_hint):
             for sc_qa, ui_qa in qa_top_hits:
                 qa_art = self.unit_articles[ui_qa]
                 if 1 <= qa_art <= 155:
                     article_scores[qa_art] = article_scores.get(qa_art, 0.0) + 0.22 * sc_qa
-            best_qa_sc, best_qa_ui = qa_top_hits[0]
-            qa_stems_hit = sum(1 for st in q_content_stems if st in self.unit_stems[best_qa_ui]) if q_content_stems else 0
-            has_slot0_rule = any(
-                n.startswith(("[QONUNIY CHEKLOV", "[KODEKS QIYOSIY", "[HUQUQIY IYERARXIYA]"))
-                for n in supplementary_notes[:1]
-            )
-            if not has_slot0_rule and (best_qa_sc >= 0.76 or (best_qa_sc >= 0.72 and qa_stems_hit >= 2)):
-                qa_note = f"[NAMUNAVIY HUQUQIY JAVOB]: {self.unit_texts[best_qa_ui][:520]}"
-                if len(supplementary_notes) >= 4:
-                    supplementary_notes = supplementary_notes[:3] + [qa_note]
-                else:
-                    supplementary_notes.append(qa_note)
 
         if not has_comparative_note:
             for hits, f_item in fact_hits[:1]:
-                if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):
+                if hits >= 2:
                     supplementary_notes.append(f"[Aniq Norma] {f_item['fact']}")
 
         # Bounded 1-hop Law-Graph cross-article expansion right before final ranking
@@ -712,7 +701,8 @@ class ConstitutionalRetriever:
             art_row = self.articles_cache.get(art_n)
             if not art_row:
                 continue
-            top_snips = [s[1] for s in sorted(article_snippets.get(art_n, []), key=lambda x: x[0], reverse=True)[:2]]
+            snip_limit = 3 if len(art_row["full_text"]) > 2500 else 2
+            top_snips = [s[1] for s in sorted(article_snippets.get(art_n, []), key=lambda x: x[0], reverse=True)[:snip_limit]]
             retrieved.append(
                 RetrievedArticle(
                     article_number=art_n,

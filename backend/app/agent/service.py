@@ -136,14 +136,17 @@ class KonstitutsiyaAgentService:
                 "integrity_seal": self.integrity_seal,
             }
         retrieval_query = self._build_retrieval_query(question, history)
-        retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
+        is_multi_issue_q = len(retrieval_query) >= 200 or retrieval_query.count("?") >= 2 or retrieval_query.count(".") >= 2
+        top_k = max(self.settings.max_context_articles, 7) if is_multi_issue_q else self.settings.max_context_articles
+        retrieval = self.retriever.retrieve(retrieval_query, top_k=top_k)
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
+        num_predict = 760 if is_direct else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
 
-        llm_res = await self.llm.chat(model, sys_prompt, user_prompt, history=history)
+        llm_res = await self.llm.chat(model, sys_prompt, user_prompt, num_predict=num_predict, history=history)
         verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         # Single fast deterministic repair pass if an invalid article or 1992 trap was caught
@@ -153,7 +156,7 @@ class KonstitutsiyaAgentService:
                 f"DIQQAT, TUZATISH TALAB ETILADI: {verification.repair_reason}\n"
                 f"Faqat yuqoridagi KONSTITUTSIYA KONTEKSTIdagi moddalarga tayanib qayta to‘g‘ri javob yoz."
             )
-            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, history=history)
+            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, num_predict=num_predict, history=history)
             verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
@@ -203,12 +206,15 @@ class KonstitutsiyaAgentService:
             }
             return
         retrieval_query = self._build_retrieval_query(question, history)
-        retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
+        is_multi_issue_q = len(retrieval_query) >= 200 or retrieval_query.count("?") >= 2 or retrieval_query.count(".") >= 2
+        top_k = max(self.settings.max_context_articles, 7) if is_multi_issue_q else self.settings.max_context_articles
+        retrieval = self.retriever.retrieve(retrieval_query, top_k=top_k)
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
+        num_predict = 760 if is_direct else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
 
         yield {
             "event": "context",
@@ -219,7 +225,7 @@ class KonstitutsiyaAgentService:
 
         collected: list[str] = []
         gen_t0 = time.perf_counter()
-        async for tok in self.llm.stream_chat(model, sys_prompt, user_prompt, history=history):
+        async for tok in self.llm.stream_chat(model, sys_prompt, user_prompt, num_predict=num_predict, history=history):
             collected.append(tok)
             yield {"event": "token", "token": tok}
         gen_sec = max(0.05, time.perf_counter() - gen_t0)
@@ -231,7 +237,7 @@ class KonstitutsiyaAgentService:
                 f"{user_prompt}\n\nDIQQAT, TUZATISH: {verification.repair_reason}\n"
                 f"Faqat KONTEKSTdagi amaldagi 2026 moddalariga tayanib javob yoz."
             )
-            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, history=history)
+            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, num_predict=num_predict, history=history)
             verification = self.verifier.verify(llm_res["content"], question, retrieval)
 
         total_ms = round((time.perf_counter() - t0) * 1000)

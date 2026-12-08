@@ -129,12 +129,34 @@ class ConstitutionalVerifier:
         denying_nonexistent = bool(
             re.search(r"\bmavjud emas\b|\b155\s*ta modda\b|\byo'q\b", norm_ans.lower())
         )
+        ungrounded_const_cited: list[int] = []
         for num in found_nums:
             if 1 <= num <= 155:
                 if (num in allowed_const_arts or denying_nonexistent) and num not in valid_cited:
                     valid_cited.append(num)
+                elif (
+                    not asks_external_code
+                    and not asks_moliya_special
+                    and num not in allowed_const_arts
+                    and not denying_nonexistent
+                    and num not in ungrounded_const_cited
+                ):
+                    ungrounded_const_cited.append(num)
             elif not denying_nonexistent:
                 invalid_cited.append(num)
+
+        # Detect ungrounded external code citations ONLY when supplementary_notes exist and never mentioned that code
+        unrequested_ext_codes: list[str] = []
+        if not asks_external_code and not asks_moliya_special and retrieval.supplementary_notes:
+            notes_low = " ".join(retrieval.supplementary_notes).lower()
+            ext_code_pat = re.compile(
+                r"\b([A-Za-zO‘o‘G‘g‘ʻʼ']+\s+kodeks(?:i|ining)?\s+\d+(?:-\d+)?\s*-\s*modda\w*)",
+                flags=re.I,
+            )
+            for m in ext_code_pat.finditer(norm_ans):
+                code_prefix = m.group(1).split()[0].lower()
+                if code_prefix not in notes_low:
+                    unrequested_ext_codes.append(m.group(1))
 
         # 2. Check 1992 legacy hallucinations (check negation strictly within a local +-90 char window)
         traps_caught: list[str] = []
@@ -152,6 +174,18 @@ class ConstitutionalVerifier:
         if invalid_cited:
             needs_repair = True
             repair_reason = f"Mavjud bo'lmagan modda raqamlari keltirilgan: {invalid_cited}. Konstitutsiyada faqat 1–155-moddalar mavjud."
+        elif ungrounded_const_cited:
+            needs_repair = True
+            repair_reason = (
+                f"Kontekstda berilmagan Konstitutsiya moddalari keltirilgan: {ungrounded_const_cited}. "
+                f"Faqat KONSTITUTSIYA KONTEKSTIdagi {sorted(allowed_const_arts)} moddalariga tayan."
+            )
+        elif unrequested_ext_codes:
+            needs_repair = True
+            repair_reason = (
+                f"Savolda so'ralmagan tashqi kodeks havolalari keltirilgan: {unrequested_ext_codes}. "
+                f"Faqat Konstitutsiya normalariga asoslanib javob ber."
+            )
         elif traps_caught:
             needs_repair = True
             repair_reason = f"1992-yilgi eski Konstitutsiya ma'lumoti aralashgan: {traps_caught}."
@@ -206,6 +240,15 @@ class ConstitutionalVerifier:
                         "amendment_note": art_row["amendments"][0] if art_row["amendments"] else "",
                     }
                 )
+
+        # Safety net: if ungrounded citations remain in a "Huquqiy asos:" footer line, strip them so prose matches cited_articles
+        if ungrounded_const_cited and valid_cited and re.search(r"(?i)huquqiy\s+asos\s*:", javob):
+            art_str = ", ".join(f"{a}-modda" for a in valid_cited)
+            javob = re.sub(
+                r"(?im)^.*huquqiy\s+asos\s*:.*$",
+                f"Huquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {art_str}.",
+                javob,
+            )
 
         # Strip dangling numbered/bullet/bold stubs (e.g. "\n\n3.", "\n\n**5.", "\n\n**3.- **Huquqiy oqibat:**") before punctuation trim
         _dangling_re = r"(?:\n+\s*(?:\*\*)?\d{1,2}[.)](?:\*\*)?\s*(?:[-–—*•]+\s*)?(?:\*\*[^:\n*]{1,35}:?\*\*\s*)?|\n+\s*[-•*]\s*)+$"
