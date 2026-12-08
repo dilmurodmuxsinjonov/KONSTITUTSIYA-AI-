@@ -143,10 +143,16 @@ class ConstitutionalRetriever:
         self.unit_id_to_idx = {uid: idx for idx, uid in enumerate(self.unit_ids)}
         self.emb_matrix = np.vstack(emb_list) if emb_list else np.zeros((0, 1024), dtype=np.float32)
         self.const_unit_indices = np.array(
-            [i for i, a in enumerate(self.unit_articles) if a >= 1], dtype=np.int64
+            [i for i, (t, a) in enumerate(zip(self.unit_types, self.unit_articles)) if t != "qa_bank" and a >= 1],
+            dtype=np.int64,
         )
         self.ext_unit_indices = np.array(
-            [i for i, a in enumerate(self.unit_articles) if a == 0], dtype=np.int64
+            [i for i, (t, a) in enumerate(zip(self.unit_types, self.unit_articles)) if t != "qa_bank" and a == 0],
+            dtype=np.int64,
+        )
+        self.qa_unit_indices = np.array(
+            [i for i, t in enumerate(self.unit_types) if t == "qa_bank"],
+            dtype=np.int64,
         )
 
         # Load structural summary & enriched matrices
@@ -358,6 +364,16 @@ class ConstitutionalRetriever:
             vec_top_ext = np.array([], dtype=np.int64)
         ext_v_rank_by_uid = {self.unit_ids[int(i)]: r for r, i in enumerate(vec_top_ext)}
 
+        # Pool C searches 10k+ verified Q&A bank independently without crowding Pools A or B
+        qa_top_hits: list[tuple[float, int]] = []
+        if len(self.qa_unit_indices) > 0:
+            qa_sims = sim_matrix[0][self.qa_unit_indices]
+            qa_top_local = np.argsort(-qa_sims)[:5]
+            for loc_i in qa_top_local:
+                sc_qa = float(qa_sims[loc_i])
+                if sc_qa >= 0.72:
+                    qa_top_hits.append((sc_qa, int(self.qa_unit_indices[loc_i])))
+
         # Per-clause top Constitution bonus (prevents multi-topic Topic 1 from crowding out Topic 2 without truncating strong #1-#4 hits)
         if len(user_clauses) > 1:
             seen_div: set[int] = set()
@@ -405,6 +421,8 @@ class ConstitutionalRetriever:
                 continue
             art_n = self.unit_articles[idx]
             u_type = self.unit_types[idx]
+            if u_type == "qa_bank":
+                continue
             v_rank = vec_rank_by_uid.get(uid, 999)
             e_rank = ext_v_rank_by_uid.get(uid, 999)
             f_rank = fts_ranks.get(uid, 999)
@@ -677,6 +695,27 @@ class ConstitutionalRetriever:
 
         fact_hits.sort(key=lambda x: x[0], reverse=True)
         supplementary_notes = [n for n in supplementary_notes if "[Aniq Norma]" not in n][:4]
+
+        # Apply Pool C (10k+ Q&A Bank) semantic assist unless invalid >155 Constitution number was asked
+        asks_external_hint = any(k in low_q for k in ("kodeks", "qonun", "plenum", "mjtk", "jpk", "fpk", "ipk", "jik"))
+        if qa_top_hits and not (is_const_invalid_num and not asks_external_hint):
+            for sc_qa, ui_qa in qa_top_hits:
+                qa_art = self.unit_articles[ui_qa]
+                if 1 <= qa_art <= 155:
+                    article_scores[qa_art] = article_scores.get(qa_art, 0.0) + 0.22 * sc_qa
+            best_qa_sc, best_qa_ui = qa_top_hits[0]
+            qa_stems_hit = sum(1 for st in q_content_stems if st in self.unit_stems[best_qa_ui]) if q_content_stems else 0
+            has_slot0_rule = any(
+                n.startswith(("[QONUNIY CHEKLOV", "[KODEKS QIYOSIY", "[HUQUQIY IYERARXIYA]"))
+                for n in supplementary_notes[:1]
+            )
+            if not has_slot0_rule and (best_qa_sc >= 0.76 or (best_qa_sc >= 0.72 and qa_stems_hit >= 2)):
+                qa_note = f"[NAMUNAVIY HUQUQIY JAVOB]: {self.unit_texts[best_qa_ui][:520]}"
+                if len(supplementary_notes) >= 4:
+                    supplementary_notes = supplementary_notes[:3] + [qa_note]
+                else:
+                    supplementary_notes.append(qa_note)
+
         if not has_comparative_note:
             for hits, f_item in fact_hits[:1]:
                 if hits >= 2 or (hits == 1 and len(f_item["keywords"]) <= 4):

@@ -75,8 +75,24 @@ def test_enriched_knowledge_files_valid():
         "situational_concepts_uz.json",
         "legacy_traps_1992.json",
         "few_shot_exemplars.json",
+        "qa_bank_10k_stats.json",
     ]:
         p = ROOT / "data" / "enriched" / fname
         assert p.exists(), f"Missing {fname}"
         content = json.loads(p.read_text(encoding="utf-8"))
         assert len(content) > 0
+
+
+def test_qa_bank_10k_populated():
+    import sqlite3
+
+    stats = json.loads((ROOT / "data" / "enriched" / "qa_bank_10k_stats.json").read_text(encoding="utf-8"))
+    assert stats["final_count"] >= 10000
+    assert stats["placeholder_defects"] == 0
+    assert stats["cjk_defects"] == 0
+    assert stats["empty_defects"] == 0
+
+    con = sqlite3.connect(str(ROOT / "data" / "db" / "konstitutsiya_2026.db"))
+    qa_cnt = con.execute("SELECT COUNT(*) FROM search_units WHERE unit_type = 'qa_bank'").fetchone()[0]
+    con.close()
+    assert qa_cnt >= 10000, f"Expected >= 10,000 qa_bank rows in DB, got {qa_cnt}"

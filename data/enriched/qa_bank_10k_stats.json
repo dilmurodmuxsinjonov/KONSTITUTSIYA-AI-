@@ -1,0 +1,21 @@
+{
+  "total_raw": 15797,
+  "final_count": 15669,
+  "dropped_for_eval_overlap": 0,
+  "max_eval_jaccard": 0.5,
+  "placeholder_defects": 0,
+  "cjk_defects": 0,
+  "empty_defects": 0,
+  "file_size_mb": 16.33,
+  "top_level_groups": {
+    "qonunchilik": 14191,
+    "konstitutsiya": 1238,
+    "kitob": 93,
+    "vaziyatli": 73,
+    "eski": 24,
+    "mavjud": 21,
+    "aniq": 18,
+    "kompleks": 6,
+    "orq": 5
+  }
+}
