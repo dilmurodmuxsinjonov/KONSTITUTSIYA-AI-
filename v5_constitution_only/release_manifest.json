@@ -1,0 +1,40 @@
+{
+  "version": "V5.0-Constitution-Only",
+  "branch": "feature/v5-constitution-only",
+  "rollback_baseline": {
+    "version": "V4.2",
+    "git_commit": "4371294",
+    "backup_dir": "d:/model10101/backups/v4_2_baseline"
+  },
+  "knowledge_snapshot": {
+    "document_id": "UZ_CONSTITUTION",
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "db_path": "d:/model10101/data/db/constitution_only_2026.db",
+    "records": "155 articles + PREAMBLE (636 search_units, 0 external docs)",
+    "amended_articles_2026": [15, 109, 131, 134, 151]
+  },
+  "models_evaluated": {
+    "gemma3:12b": {
+      "round7_codex_v2_lite": "85/100 (7 To'g'ri, 3 Chala, 0 Xato; avg_wall_ms=29756.0)",
+      "round8_codex_v2_lite": "90/100 (8 To'g'ri, 2 Chala, 0 Xato; avg_wall_ms=21020.2)",
+      "round8_v2_codex_v2_lite": "90/100 (8 To'g'ri, 2 Chala, 0 Xato; avg_wall_ms=21514.4)",
+      "round9_unseen_codex_v2_lite": "85/100 (7 To'g'ri, 3 Chala, 0 Xato; avg_wall_ms=20457.5)"
+    },
+    "qwen3:8b": {
+      "round7_codex_v2_lite": "60/100 (3 To'g'ri, 6 Chala, 1 Xato; avg_wall_ms=16487.2)",
+      "round8_codex_v2_lite": "75/100 (6 To'g'ri, 3 Chala, 1 Xato; avg_wall_ms=14112.0)"
+    },
+    "konstitutsiya-uz-v5:4b": {
+      "training_wall_sec": 1427.17,
+      "peak_vram_gb": 5.58,
+      "final_eval_loss": 0.4519,
+      "round7_codex_v2_lite": "65/100 (5 To'g'ri, 3 Chala, 2 Xato; avg_wall_ms=13541.7)",
+      "round8_codex_v2_lite": "70/100 (5 To'g'ri, 4 Chala, 1 Xato; avg_wall_ms=9273.4)"
+    }
+  },
+  "recommended_primary_model": "gemma3:12b",
+  "tests_verified": {
+    "v5_core_tests": "4 passed in 0.03s",
+    "backend_tests": "32 passed in 24.17s"
+  }
+}

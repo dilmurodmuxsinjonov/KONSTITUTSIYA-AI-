@@ -1,0 +1,221 @@
+[
+  {
+    "index": 1,
+    "question": "Konstitutsiyaning 53-moddasiga ko‘ra, ijodning qaysi turlari erkinligi kafolatlanadi?",
+    "model": "gemma3:12b",
+    "wall_ms": 15602.4,
+    "tokens_per_sec": 11.6,
+    "retrieved_articles": [
+      53,
+      55,
+      65,
+      33,
+      79
+    ],
+    "cited_articles": [
+      53
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaning 53-moddasiga ko‘ra, ilmiy, texnikaviy va badiiy ijod erkinligi kafolatlanadi.\n\nHuquqiy asos: UZ_CONSTITUTION | 53-modda"
+  },
+  {
+    "index": 2,
+    "question": "Konstitutsiyaning 40-moddasida murojaatning qaysi uch shakli ko‘rsatilgan?",
+    "model": "gemma3:12b",
+    "wall_ms": 10494.7,
+    "tokens_per_sec": 11.4,
+    "retrieved_articles": [
+      40,
+      109,
+      55,
+      133,
+      154
+    ],
+    "cited_articles": [
+      40
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaning 40-moddasiga ko‘ra, murojaatning uch shakli ko‘rsatilgan:\n\n1.  Arizalar\n2.  Takliflar\n3.  Shikoyatlar\n\nHuquqiy asos: UZ_CONSTITUTION | 40-modda"
+  },
+  {
+    "index": 3,
+    "question": "Konstitutsiya majburiy mehnat taqiqidan qaysi istisnolarni nazarda tutadi va bolalar mehnatining qanday shakllarini taqiqlaydi?",
+    "model": "gemma3:12b",
+    "wall_ms": 16911.8,
+    "tokens_per_sec": 11.6,
+    "retrieved_articles": [
+      44,
+      42,
+      43,
+      78,
+      52
+    ],
+    "cited_articles": [
+      44
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiya majburiy mehnat taqiqidan quyidagi istisnolarni nazarda tutadi:\n\n1. Sud qarori bilan tayinlangan jazoni ijro etish tartibi.\n2. Qonunda nazarda tutilgan boshqa hollar. (44-modda)\n\nBolalar mehnatining bolaning sogʻligʻiga, xavfsizligiga, axloqiga, aqliy va jismoniy rivojlanishiga xavf soluvchi, shu jumladan uning taʼlim olishiga toʻsqinlik qiluvchi har qanday shakllari taqiqlanadi. (44-modda)\n\nHuquqiy asos: UZ_CONSTITUTION | 44-modda"
+  },
+  {
+    "index": 4,
+    "question": "Konstitutsiya qaysi ta’lim turlarini bepul kafolatlaydi, qaysi ta’lim majburiy va fuqarolar qanday shartlarda davlat hisobidan oliy ma’lumot olishi mumkin?",
+    "model": "gemma3:12b",
+    "wall_ms": 21969.1,
+    "tokens_per_sec": 11.4,
+    "retrieved_articles": [
+      50,
+      57,
+      115,
+      51,
+      44
+    ],
+    "cited_articles": [
+      50,
+      51
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Bepul kafolatlanadigan ta’lim turlari:** Konstitutsiya bepul umumiy oʻrta taʼlim va boshlangʻich professional taʼlim olishni kafolatlaydi. (E001 | UZ_CONSTITUTION | 50-modda)\n2. **Majburiy ta’lim:** Umumiy oʻrta taʼlim majburiydir. (E001 | UZ_CONSTITUTION | 50-modda)\n3. **Davlat hisobidan oliy ma’lumot olish huquqi:** Fuqarolar davlat taʼlim tashkilotlarida tanlov asosida davlat hisobidan oliy maʼlumot olishga haqli. (E004 | UZ_CONSTITUTION | 51-modda)\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasi 50-modda, 51-modda."
+  },
+  {
+    "index": 5,
+    "question": "Konstitutsiyaga ko‘ra nikoh nimalarga asoslanadi va ota-onalar hamda ularning o‘rnini bosuvchi shaxslar farzandlari voyaga yetguniga qadar qanday majburiyatlarni bajarishi kerak?",
+    "model": "gemma3:12b",
+    "wall_ms": 19817.3,
+    "tokens_per_sec": 11.3,
+    "retrieved_articles": [
+      76,
+      78,
+      77,
+      42,
+      93
+    ],
+    "cited_articles": [
+      76,
+      77
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaga ko‘ra, nikoh O‘zbekiston xalqining anʼanaviy oilaviy qadriyatlariga, nikohlanuvchilarning ixtiyoriy roziligiga va teng huquqliligiga asoslanadi (E001). Ota-onalar va ularning o‘rnini bosuvchi shaxslar o‘z farzandlarini voyaga yetguniga qadar boqishga, ularning tarbiyasi, taʼlim olishi, sogʻlom, toʻlaqonli va har tomonlama kamol topishi xususida gʻamxoʻrlik qilishga majburdirlar (E003).\nHuquqiy asos: UZ_CONSTITUTION | 76-modda, UZ_CONSTITUTION | 77-modda"
+  },
+  {
+    "index": 6,
+    "question": "Tashkilot shaxsga doir ma’lumotlarida uning tug‘ilgan sanasini xato ko‘rsatgan va qonunga xilof yo‘l bilan yig‘ilgan boshqa ma’lumotlarini ham saqlamoqda. Shaxs har bir holatda Konstitutsiyaga ko‘ra nimani talab qilishi mumkin?",
+    "model": "gemma3:12b",
+    "wall_ms": 42864.6,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      31,
+      55,
+      133,
+      40,
+      41,
+      33,
+      109
+    ],
+    "cited_articles": [
+      31,
+      55,
+      40
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Shaxsiy ma’lumotlarni himoya qilish huquqi:** Shaxs oʻz shaxsiga doir maʼlumotlarning himoya qilinishi huquqiga ega. Bu huquq notoʻgʻri maʼlumotlarning tuzatilishini ham qamrab oladi. (E001 | UZ_CONSTITUTION | 31-modda)\n\n2. **Notoʻgʻri maʼlumotlarni tuzatish talabi:** Tashkilot notoʻgʻri koʻrsatilgan tugʻilgan sanani tuzatishni talab qilish huquqiga ega. (E001 | UZ_CONSTITUTION | 31-modda)\n\n3. **Qonunga xilof yigʻilgan maʼlumotlarni yoʻq qilish talabi:** Shaxs qonunga xilof yoʻl bilan toʻplangan maʼlumotlarning yoʻq qilinishini talab qilish huquqiga ega. (E001 | UZ_CONSTITUTION | 31-modda)\n\n4. **Huquqiy himoya olish huquqi:** Shaxs oʻz huquq va erkinliklarini sud orqali himoya qilishga haqli. Bu holda, tashkilotning qonunga xilof harakatlariga qarshi sudga shikoyat qilinishi mumkin. (E002 | UZ_CONSTITUTION | 55-modda)\n\n5. **Davlat organlariga shikoyat qilish huquqi:** Shaxs davlat organlariga shikoyat bilan murojaat etish huquqiga ega. (E004 | UZ_CONSTITUTION | 40-modda)\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasining 31, 40, 55-moddalari."
+  },
+  {
+    "index": 7,
+    "question": "Vakolatli organ qonunda belgilanmagan yig‘imni to‘lashni talab qildi va to‘lamagan fuqarolarning konstitutsiyaviy huquqdan foydalanishiga to‘sqinlik qildi. Konstitutsiyadagi yig‘imlarga oid talablar asosida ikkala harakatga baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 38774.6,
+    "tokens_per_sec": 10.9,
+    "retrieved_articles": [
+      63,
+      55,
+      38,
+      96,
+      128,
+      34,
+      93
+    ],
+    "cited_articles": [
+      63,
+      55
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Modda:** E001 (63-modda)\n   **Huquqiy hujjat shakli:** Oddiy qonun\n   **Norma:** Fuqarolar qonun bilan belgilangan soliqlar va yigʻimlarni toʻlashi shart. Soliq va yigʻimlar adolatli boʻlishi hamda fuqarolarning konstitutsiyaviy huquqlarini amalga oshirishiga toʻsqinlik qilmasligi kerak.\n   **Bahosi:** Vakolatli organ qonunda belgilanmagan yigʻimni talab qilishi qonunga zid, chunki yigʻim qonun bilan belgilanishi kerak. Bundan tashqari, toʻlanmagan yigʻim tufayli fuqarolarning konstitutsiyaviy huquqdan foydalanishiga toʻsqinlik qilinayotganligi ham Konstitutsiyaga zid.\n\n2. **Modda:** E002 (55-modda)\n   **Huquqiy hujjat shakli:** Konstitutsiyaviy qonun\n   **Norma:** Har kim oʻz huquq va erkinliklarini qonunda taqiqlanmagan barcha usullar bilan himoya qilishga haqli.\n   **Bahosi:** Fuqarolarning konstitutsiyaviy huquqdan foydalanishiga toʻsqinlik qilinayotganligi, ularning huquqlarini himoya qilish huquqini cheklaydi. Bu harakat Konstitutsiyaga zid.\n\nHuquqiy asos: E001, E002"
+  },
+  {
+    "index": 8,
+    "question": "Konstitutsiyani o‘zgartirish taklifi kiritilganidan sakkiz oy o‘tib Oliy Majlis shu taklif bo‘yicha konstitutsiyaviy qonun qabul qilmoqchi. Shu bilan birga, avval rad etilgan boshqa taklif rad etilganidan o‘n oy o‘tib qayta kiritildi. 155-moddadagi muddatlar asosida ikkala holatga baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 37249.0,
+    "tokens_per_sec": 10.8,
+    "retrieved_articles": [
+      155,
+      154,
+      1,
+      99,
+      93,
+      118,
+      15
+    ],
+    "cited_articles": [
+      155
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1.  **Konstitutsiyani oʻzgartirish taklifi kiritilganidan sakkiz oy oʻtgach konstitutsiyaviy qonun qabul qilish:**\n    *   **Huquqiy hujjat:** Oʻzbekiston Respublikasi Konstitutsiyasi 155-modda.\n    *   **Bahosi:** Konstitutsiyaga zid. 155-modda Oʻzbekiston Respublikasi Oliy Majlisining tegishli taklif kiritilgandan keyin olti oy mobaynida konstitutsiyaviy qonun qabul qilishini belgilaydi. Sakkiz oylik muddat ushbu talabni buzadi.\n    *   **Huquqiy asos:** UZ_CONSTITUTION | 155-modda\n\n2.  **Avval rad etilgan taklifni rad etilganidan o‘n oy o‘tib qayta kiritish:**\n    *   **Huquqiy hujjat:** Oʻzbekiston Respublikasi Konstitutsiyasi 155-modda.\n    *   **Bahosi:** Mumkin. 155-modda Oʻzbekiston Respublikasi Oliy Majlisining rad etilgan taklifni bir yil oʻtgandan keyin qayta kiritishiga yo‘l qo‘yadi. O‘n oylik muddat bir yil muddatiga mos keladi.\n    *   **Huquqiy asos:** UZ_CONSTITUTION | 155-modda"
+  },
+  {
+    "index": 9,
+    "question": "Alohida hududda oddiy qonun bilan maxsus huquqiy rejim joriy etildi. Shu hududda faoliyat tartibi idoraviy hujjat bilan belgilanadigan ixtisoslashgan sud hamda vaqtinchalik favqulodda sud tuzish rejalashtirildi. O‘RQ-1158 tahriridagi konstitutsiyaviy normalar asosida rejimni joriy etish shakliga va har ikki sudga baho bering. Hududda Konstitutsiyaning yuridik kuchi va bevosita amal qilishi qanday qo‘llanadi?",
+    "model": "gemma3:12b",
+    "wall_ms": 48873.7,
+    "tokens_per_sec": 10.8,
+    "retrieved_articles": [
+      15,
+      131,
+      134,
+      133,
+      132,
+      135,
+      136
+    ],
+    "cited_articles": [
+      15,
+      131
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Rejimni joriy etish shakliga baho:** Konstitutsiyaning 15-moddasiga koʻra, maxsus huquqiy rejimni joriy etish Oʻzbekiston Respublikasi Konstitutsiyaviy Qonuni bilan belgilanadi. Shuning uchun, oddiy qonun bilan rejimni joriy etish **Konstitutsiyaga zid** hisoblanadi.\n2. **Ixtisoslashgan sudga baho:** Konstitutsiyaning 131-moddasiga koʻra, maxsus huquqiy rejim oʻrnatilgan hududda faoliyati Konstitutsiyaviy Qonun bilan belgilanadigan ixtisoslashgan sudlar tuzilishi mumkin. Shu sababli, idoraviy hujjat bilan tartibga solinadigan ixtisoslashgan sud tuzish **Mumkin emas**.\n3. **Favqulodda sudga baho:** Konstitutsiyaning 131-moddasiga koʻra, favqulodda sudlar tuzishga yoʻl qoʻyilmaydi. Demak, favqulodda sud tuzish **Mumkin emas**.\n4. **Konstitutsiyaning yuridik kuchi va bevosita amal qilishi:** Konstitutsiyaning 15-moddasiga koʻra, Konstitutsiya mamlakatning butun hududida oliy yuridik kuchga ega, toʻgʻridan-toʻgʻri amal qiladi va yagona huquqiy makonning asosini tashkil etadi. Maxsus huquqiy rejim oʻrnatilgan hududda ham Konstitutsiyaning yuridik kuchi saqlanib qoladi, lekin Konstitutsiyaviy Qonun bilan yagona huquqiy makon doirasida maxsus huquqiy rejim oʻrnatilishi mumkin.\n\nHuquqiy asos: UZ_CONSTITUTION | 15-modda, UZ_CONSTITUTION | 131-modda."
+  },
+  {
+    "index": 10,
+    "question": "Davlat organi jamoat tartibini ta’minlashni vaj qilib, qonunda asos ko‘rsatmasdan muayyan mavzudagi barcha axborotni izlash, olish va tarqatishni chekladi. Organ mazkur cheklov bevosita daxldor bo‘lgan shaxsga qaror bilan tanishish imkonini ham bermadi. Konstitutsiya asosida cheklovning qonuniy asosi, maqsadi, zarur doirasi va mutanosibligini hamda qaror bilan tanishish imkoniga oid organ majburiyatini tahlil qiling.",
+    "model": "gemma3:12b",
+    "wall_ms": 67991.2,
+    "tokens_per_sec": 10.8,
+    "retrieved_articles": [
+      33,
+      34,
+      21,
+      20,
+      115,
+      127,
+      111
+    ],
+    "cited_articles": [
+      33,
+      34,
+      21,
+      20
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Huquqiy asos:** Oʻzbekiston Respublikasi Konstitutsiyasining 33-modda, 34-modda, 21-modda, 20-modda.\n\n2. **Subyekt:** Davlat organi.\n\n3. **Huquqiy hujjat shakli:** Konstitutsiyaviy Qonun.\n\n4. **Tamoyil:** Axborot erkinligi, davlat organlarining shaffofligi, huquqiy davlat tamoyili, mutanosiblik tamoyili.\n\n**Tahlil:**\n\nDavlat organining axborotni izlash, olish va tarqatishni cheklash harakati Konstitutsiyaning 33-moddasiga zid. Konstitutsiyaning 33-moddasiga koʻra, axborotni izlash, olish va tarqatishga boʻlgan huquqni cheklashga faqat qonunga muvofiq va maʼlum maqsadlar uchun yoʻl qoʻyiladi. Yuqoridagi holatda, davlat organi qonunga asoslanmasdan cheklovni kiritgan, bu Konstitutsiyaga zid.\n\nBundan tashqari, davlat organining qaror bilan tanishish imkonini bermasligi Konstitutsiyaning 34-moddasiga ham zid. Ushbu modda davlat organlarining fuqarolarning huquq va manfaatlariga daxldor boʻlgan hujjatlar bilan tanishish imkoniyatini taʼminlash majburiyatini belgilaydi.\n\nShuningdek, davlat organining harakatlari Konstitutsiyaning 21-moddasiga zid boʻlib, insonning oʻz shaxsini erkin kamol toptirish huquqini cheklaydi.\n\nKonstitutsiyaning 20-moddasiga koʻra, davlat organlari tomonidan qoʻllaniladigan huquqiy taʼsir choralari mutanosiblik prinsipiga asoslanishi kerak. Yuqoridagi holatda, axborotni cheklashning maqsadi (jamoat tartibini taʼminlash) bilan uning oqibatlari (axborot erkinligining cheklanishi) oʻrtasida mutanosiblik yoʻq.\n\n**Xulosa:**\n\nDavlat organining axborotni izlash, olish va tarqatishni cheklash harakati Konstitutsiyaga zid boʻlib, qonunga asoslanmagan, maqsadi aniq emas, zarur doirada emas va mutanosiblik tamoyiliga asoslanmagan. Bundan tashqari, davlat organining qaror bilan tanishish imkonini bermasligi fuqarolarning huquqlarini cheklaydi.\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasining 33-modda, 34-modda, 21-modda, 20-modda."
+  }
+]

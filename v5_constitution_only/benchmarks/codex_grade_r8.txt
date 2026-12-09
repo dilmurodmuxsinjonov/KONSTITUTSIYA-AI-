@@ -1,0 +1,14 @@
+**V2-Lite natijasi — 90/100.** To‘g‘ri — 8 ta, Chala — 2 ta, Xato — 0 ta. Jami 8 × 1 + 2 × 0,5 = 9/10. Baholar [O‘RQ-1158 tahriri kiritilgan kanonik matn](/D:/model10101/v5_constitution_only/data/canonical.jsonl) asosida qo‘yildi.
+
+| Savol | Baho | Tekshiruv |
+|---|---|---|
+| Q1 | To‘g‘ri (1) | 5-modda. Bayroq, gerb va madhiya to‘liq sanalgan. |
+| Q2 | To‘g‘ri (1) | 12-modda. Siyosiy institutlar, mafkuralar va fikrlar to‘liq sanalgan. |
+| Q3 | To‘g‘ri (1) | 17–18-moddalar. Nizolarni tinch yo‘l bilan hal etish, davlat va xalqning oliy manfaatlari, xalq farovonligi va xavfsizligi to‘g‘ri ko‘rsatilgan. |
+| Q4 | To‘g‘ri (1) | 67-modda. Tadbirkorlar faoliyat yo‘nalishlarini qonunchilikka muvofiq mustaqil tanlaydi. Monopol faoliyat qonun bilan tartibga solinadi va cheklanadi. |
+| Q5 | To‘g‘ri (1) | 72-modda. Teng huquqiy imkoniyatlar va davlat organlari hamda mansabdor shaxslar bilan NNTlar o‘rtasida har ikki yo‘nalishda aralashuv taqiqlanishi berilgan. |
+| Q6 | To‘g‘ri (1) | 35-modda. Har ikki buyruq moddaga zid. Javobda ikkala huquq ham keltirilgan. Dindan voz kechishga majburlashga bevosita tatbiq etiladigan qoida — shaxsning o‘zi xohlagan dinga e’tiqod qilish huquqi. |
+| Q7 | To‘g‘ri (1) | 84-modda. Viloyat chegarasini o‘zgartirish va tuman tashkil etish uchun Oliy Majlis roziligi talab etiladi. |
+| Q8 | To‘g‘ri (1) | 98-modda. 105 ming saylov huquqiga ega fuqaro 100 minglik talabga javob beradi. Ular qonunchilik taklifini Qonunchilik palatasiga kiritadi. |
+| Q9 | Chala (0,5) | 144–145-moddalar. Bosh prokurorning tayinlov vakolati, besh yillik muddat va partiya a’zoligini to‘xtatib turish majburiyati to‘g‘ri. Tayinlovga 144-modda asos bo‘ladi, 124-modda esa hokimning o‘zini tayinlashga oid. Hokimning ish bo‘yicha majburiy ko‘rsatmasi 145-moddaga zid. «Zid bo‘lishi mumkin» degan baho noaniq. |
+| Q10 | Chala (0,5) | 93-modda 9-bandiga ko‘ra, Vazirlar Mahkamasi taqdimiga binoan budjetni qabul qilish **Qonunchilik palatasi va Senatning birgalikdagi vakolati**. Javob faqat Qonunchilik palatasini ko‘rsatgan va 93-moddani keltirmagan. Shakllantirish va ijro etishda ochiqlik va shaffoflik prinsiplari hamda har ikki bosqich ustidan jamoatchilik nazorati 148-moddaga muvofiq to‘g‘ri berilgan. |

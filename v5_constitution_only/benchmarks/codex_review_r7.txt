@@ -1,0 +1,31 @@
+**V2-Lite natijasi — 70/100.** 5 ta To‘g‘ri, 4 ta Chala, 1 ta Xato. H1 uchun `h1_verify_out.json` dagi javob baholandi. Baholar [canonical.jsonl](/D:/model10101/v5_constitution_only/data/canonical.jsonl) matniga asoslandi.
+
+| Savol | Baho | Kanonik matn bo‘yicha izoh |
+|---|---|---|
+| H1 | Xato · 0 | 109-moddaning 241-bandi ko‘rsatilgan, ammo savolga javob berilmagan. Prezident Administratsiyani o‘z vakolatlarini tashkiliy, huquqiy va tahliliy jihatdan ta’minlash uchun shakllantiradi hamda uning Rahbarini tayinlaydi. Administratsiyaning maqomi, asosiy vazifalari, faoliyatini tashkil etish tartibi va vakolatlari qonun bilan belgilanadi. |
+| H2 | To‘g‘ri · 1 | 28-modda bo‘yicha aybsizlik prezumpsiyasi, shubhalarni bartaraf etish imkoniyatlari tugashi sharti va shubha kimlarning foydasiga hal qilinishi to‘g‘ri berilgan. |
+| H3 | To‘g‘ri · 1 | 106-modda bo‘yicha yetti yillik muddat, ketma-ket ikki muddat chegarasi, kamida 35 yosh va O‘zbekiston fuqaroligi talablari to‘g‘ri. Davlat tili va muqim yashash talablari ham to‘g‘ri. |
+| H4 | To‘g‘ri · 1 | 120-modda bo‘yicha hokim bir vaqtda Kengash raisi bo‘la olmaydi. Rais Kengash deputatlari orasidan qonunga muvofiq saylanadi. |
+| H5 | To‘g‘ri · 1 | 151-moddaning uchinchi qismidagi hududiy istisno to‘g‘ri. U Konstitutsiyaviy qonun bilan maxsus huquqiy rejim o‘rnatilgan hududga taalluqli. |
+| H6 | To‘g‘ri · 1 | 119-modda bo‘yicha har ikkala hisob to‘g‘ri. 48 ovoz taklif uchun zarur 50 taga, 98 ovoz esa votum uchun zarur 100 taga yetmaydi. |
+| H7 | Chala · 0.5 | 45-modda dam olish va haq to‘lanadigan har yilgi mehnat ta’tili kafolatini beradi. Mehnat kodeksidagi aniq muddatni kanonik matndan tekshirib bo‘lmaydi. Yillik ta’til kafolatini 42-moddaga ham bog‘lash xato. |
+| H8 | Chala · 0.5 | Har hududdan 4 nafar saylanishi va Prezident 9 nafarni tayinlashi to‘g‘ri. 92-moddadagi tarkibdan jami 65 nafar kelib chiqadi (56 saylanadi + 9 tayinlanadi). «Senat tarkibi aniq miqdorda belgilanmagan» degan jumla shu hisobni bermaydi. Tayinlanadigan a’zolarga oid «alohida xizmat ko‘rsatgan» mezoni ham tushirib qoldirilgan. |
+| H9 | Chala · 0.5 | Uchala buzilish aniqlangan, ammo aniq mezonlar keltirilmagan. 27-modda bo‘yicha ushlash chog‘ida huquqlar va ushlab turish asoslari tushunarli tilda tushuntirilishi shart, sud qarorisiz ushlab turish chegarasi 48 soat. 29-modda bo‘yicha shaxs harakatlanish erkinligi amalda cheklangan paytdan o‘zi tanlagan advokat yordamidan foydalanishi mumkin. |
+| H10 | Chala · 0.5 | Sud qarorisiz uy-joydan mahrum etish va sudga shikoyatni rad etish bo‘yicha xulosa to‘g‘ri. 47-modda qonunda nazarda tutilgan hollarda va tartibda uy-joy qiymati hamda ko‘rilgan zararlarni oldindan va teng qiymatda qoplashni talab qiladi. 65-modda mulkdan mahrum etishning qonuniy shartlari va sud qarori talabini belgilaydi. Javob bu shartlarni ochmagan va 7-modda buzilganini asoslamagan. |
+
+### Round 7 — yangi savollar
+
+```json
+[
+  {"index": 1, "level": "L1", "question": "Konstitutsiyaning 53-moddasiga ko‘ra, ijodning qaysi turlari erkinligi kafolatlanadi?"},
+  {"index": 2, "level": "L1", "question": "Konstitutsiyaning 40-moddasida murojaatning qaysi uch shakli ko‘rsatilgan?"},
+  {"index": 3, "level": "L2", "question": "Konstitutsiya majburiy mehnat taqiqidan qaysi istisnolarni nazarda tutadi va bolalar mehnatining qanday shakllarini taqiqlaydi?"},
+  {"index": 4, "level": "L2", "question": "Konstitutsiya qaysi ta’lim turlarini bepul kafolatlaydi, qaysi ta’lim majburiy va fuqarolar qanday shartlarda davlat hisobidan oliy ma’lumot olishi mumkin?"},
+  {"index": 5, "level": "L2", "question": "Konstitutsiyaga ko‘ra nikoh nimalarga asoslanadi va ota-onalar hamda ularning o‘rnini bosuvchi shaxslar farzandlari voyaga yetguniga qadar qanday majburiyatlarni bajarishi kerak?"},
+  {"index": 6, "level": "L3", "question": "Tashkilot shaxsga doir ma’lumotlarida uning tug‘ilgan sanasini xato ko‘rsatgan va qonunga xilof yo‘l bilan yig‘ilgan boshqa ma’lumotlarini ham saqlamoqda. Shaxs har bir holatda Konstitutsiyaga ko‘ra nimani talab qilishi mumkin?"},
+  {"index": 7, "level": "L3", "question": "Vakolatli organ qonunda belgilanmagan yig‘imni to‘lashni talab qildi va to‘lamagan fuqarolarning konstitutsiyaviy huquqdan foydalanishiga to‘sqinlik qildi. Konstitutsiyadagi yig‘imlarga oid talablar asosida ikkala harakatga baho bering."},
+  {"index": 8, "level": "L3", "question": "Konstitutsiyani o‘zgartirish taklifi kiritilganidan sakkiz oy o‘tib Oliy Majlis shu taklif bo‘yicha konstitutsiyaviy qonun qabul qilmoqchi. Shu bilan birga, avval rad etilgan boshqa taklif rad etilganidan o‘n oy o‘tib qayta kiritildi. 155-moddadagi muddatlar asosida ikkala holatga baho bering."},
+  {"index": 9, "level": "L4", "question": "Alohida hududda oddiy qonun bilan maxsus huquqiy rejim joriy etildi. Shu hududda faoliyat tartibi idoraviy hujjat bilan belgilanadigan ixtisoslashgan sud hamda vaqtinchalik favqulodda sud tuzish rejalashtirildi. O‘RQ-1158 tahriridagi konstitutsiyaviy normalar asosida rejimni joriy etish shakliga va har ikki sudga baho bering. Hududda Konstitutsiyaning yuridik kuchi va bevosita amal qilishi qanday qo‘llanadi?"},
+  {"index": 10, "level": "L4", "question": "Davlat organi jamoat tartibini ta’minlashni vaj qilib, qonunda asos ko‘rsatmasdan muayyan mavzudagi barcha axborotni izlash, olish va tarqatishni chekladi. Organ mazkur cheklov bevosita daxldor bo‘lgan shaxsga qaror bilan tanishish imkonini ham bermadi. Konstitutsiya asosida cheklovning qonuniy asosi, maqsadi, zarur doirasi va mutanosibligini hamda qaror bilan tanishish imkoniga oid organ majburiyatini tahlil qiling."}
+]
+```

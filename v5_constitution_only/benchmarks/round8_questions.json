@@ -1,0 +1,52 @@
+[
+  {
+    "index": 1,
+    "level": "L1",
+    "question": "Konstitutsiyaning 5-moddasida O‘zbekiston Respublikasining qaysi davlat ramzlari sanab o‘tilgan?"
+  },
+  {
+    "index": 2,
+    "level": "L1",
+    "question": "Konstitutsiyaning 12-moddasiga ko‘ra, O‘zbekistonda ijtimoiy hayot nimalarning xilma-xilligi asosida rivojlanadi?"
+  },
+  {
+    "index": 3,
+    "level": "L2",
+    "question": "Konstitutsiyaning 17 va 18-moddalarida davlatlar o‘rtasidagi nizolarni hal etish uchun qanday prinsip belgilangan va O‘zbekiston davlatlararo tuzilmalarga kirish yoki ulardan chiqishda nimalarni hisobga oladi?"
+  },
+  {
+    "index": 4,
+    "level": "L2",
+    "question": "67-moddaga ko‘ra, tadbirkorlar o‘z faoliyati yo‘nalishlarini qanday tanlaydi va monopol faoliyat qanday tartibga solinadi?"
+  },
+  {
+    "index": 5,
+    "level": "L2",
+    "question": "72-moddaga ko‘ra, davlat nodavlat notijorat tashkilotlariga jamiyat hayotida ishtirok etish uchun qanday imkoniyat yaratishi kerak va o‘zaro aralashmaslik qoidasi qaysi ikki yo‘nalishda amal qiladi?"
+  },
+  {
+    "index": 6,
+    "level": "L3",
+    "question": "Davlat muassasasi shaxsga ma’lum bir dinga e’tiqod qilishni yoki barcha diniy e’tiqodidan voz kechishni buyurdi. 35-modda asosida har ikki talabga baho bering."
+  },
+  {
+    "index": 7,
+    "level": "L3",
+    "question": "Vazirlar Mahkamasi Oliy Majlis roziligisiz viloyat chegarasini o‘zgartirish va yangi tuman tashkil etish haqida qaror chiqardi. 84-modda bo‘yicha har ikki qaror uchun kimning roziligi talab etiladi?"
+  },
+  {
+    "index": 8,
+    "level": "L3",
+    "question": "Saylov huquqiga ega 105 ming nafar fuqaro qonunchilik taklifini bevosita Senatga kiritdi. 98-modda bo‘yicha fuqarolar soni yetarlimi, ular qanday turdagi hujjatni kiritishga haqli va uni qaysi palataga yuborishi kerak?"
+  },
+  {
+    "index": 9,
+    "level": "L4",
+    "question": "Viloyat hokimi viloyat prokurorini uch yilga tayinladi va unga muayyan ish bo‘yicha majburiy ko‘rsatma berdi. Prokuror vakolat muddati davomida siyosiy partiya a’zoligini ham davom ettirdi. 144 va 145-moddalar asosida tayinlov vakolati, muddat, ko‘rsatma hamda a’zolikning har biriga baho bering."
+  },
+  {
+    "index": 10,
+    "level": "L4",
+    "question": "Vazirlar Mahkamasi Davlat budjetini o‘zi qabul qildi, uning ijrosi tartib-taomillarini yopiq olib borishni belgiladi hamda fuqarolar va fuqarolik jamiyati institutlarining jamoatchilik nazoratini rad etdi. Konstitutsiyaga ko‘ra budjetni kimning taqdimiga binoan qaysi organ qabul qiladi, budjet jarayoniga qaysi prinsiplar tatbiq etiladi va jamoatchilik nazorati qaysi bosqichlarni qamrab oladi?"
+  }
+]

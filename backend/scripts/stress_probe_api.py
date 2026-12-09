@@ -80,7 +80,7 @@ async def _post_ask(client: httpx.AsyncClient, payload: dict[str, Any]) -> dict[
 
 async def run_probes() -> dict[str, Any]:
     results: list[dict[str, Any]] = []
-    timeout = httpx.Timeout(120.0, connect=10.0)
+    timeout = httpx.Timeout(300.0, connect=10.0)
     async with httpx.AsyncClient(timeout=timeout) as client:
         # 1. Sequential robustness & security probes
         seq_specs: list[dict[str, Any]] = [

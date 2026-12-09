@@ -1,0 +1,74 @@
+## V2-Lite natijalari
+
+To‘rtta benchmarkdagi 40 ta javob 2026-yilgi Konstitutsiyaning 1–155-moddalari va O‘RQ-1158 o‘zgartirishlari kiritilgan [canonical.jsonl](D:/model10101/v5_constitution_only/data/canonical.jsonl) asosida baholandi. **To‘g‘ri = 1, Chala = 0,5, Xato = 0.** Har raundda 10 ta savol bor, shuning uchun ballar yig‘indisi 10 ga ko‘paytirildi. Savolning kamida bitta mazmuniy talabi bajarilgan javobga qisman ball berildi. `Avg ms` — 10 ta `wall_ms` qiymatining o‘rtachasi.
+
+| Model | Raund | Ball / 100 | To‘g‘ri | Chala | Xato | Avg ms |
+|---|---|---:|---:|---:|---:|---:|
+| konstitutsiya-uz-v5:4b | R7 | 65 | 5 | 3 | 2 | 13 541,73 |
+| qwen3:8b | R7 | 60 | 3 | 6 | 1 | 16 487,21 |
+| gemma3:12b | R7 | 85 | 7 | 3 | 0 | 29 755,97 |
+| konstitutsiya-uz-v5:4b | R8 | 70 | 5 | 4 | 1 | 9 273,37 |
+| qwen3:8b | R8 | 75 | 6 | 3 | 1 | 14 112,03 |
+| gemma3:12b | R8 | 90 | 8 | 2 | 0 | 21 020,18 |
+
+Gemma ballari so‘rovda berilgan qiymatlardan, baholar soni avvalgi baholash fayllaridan olindi. [R7 baholashi](D:/model10101/v5_constitution_only/benchmarks/codex_grade_r7.txt), [R8 baholashi](D:/model10101/v5_constitution_only/benchmarks/codex_grade_r8.txt)
+
+### konstitutsiya-uz-v5:4b · R7
+
+| Savol | Baho | Izoh |
+|---|---|---|
+| Q1 | To‘g‘ri | 53-modda. Ilmiy, texnikaviy va badiiy ijod to‘liq sanalgan. |
+| Q2 | To‘g‘ri | 40-modda. Ariza, taklif va shikoyat to‘g‘ri sanalgan. |
+| Q3 | Chala | 44-modda. Zararli bolalar mehnati qisman tavsiflangan, ta’limga to‘sqinlik qiluvchi shakllar tushib qolgan. Sud qarori bilan tayinlangan jazoni ijro etish va qonunda nazarda tutilgan boshqa hollar aytilmagan. Eng kam haq haqidagi da’vo 44-moddada yo‘q. |
+| Q4 | To‘g‘ri | 50–51-moddalar. Bepul va majburiy ta’lim turlari, shuningdek davlat ta’lim tashkilotida tanlov asosida davlat hisobidan oliy ma’lumot olish sharti berilgan. |
+| Q5 | To‘g‘ri | 76–77-moddalar. Nikohning uch asosi va farzand voyaga yetguniga qadar bajariladigan majburiyatlar to‘liq berilgan. |
+| Q6 | To‘g‘ri | 31-modda. Kirishdagi noaniq iboradan keyin tuzatish va qonunga xilof yig‘ilgan ma’lumotni yo‘q qilishni talab etish huquqlari aniq bayon qilingan. |
+| Q7 | Xato | 63-modda tilga olingan, ammo qonunda belgilanmagan yig‘im talabiga ham, huquqdan foydalanishga to‘sqinlik qilishga ham baho berilmagan. |
+| Q8 | Chala | 155-moddaning olti oylik va bir yillik muddatlari keltirilgan, ammo 8 va 10 oylik holatlarga aniq xulosa berilmagan. 154-modda bayonida Senat tushirib qoldirilgan. |
+| Q9 | Chala | 15 va 131-moddalar. Favqulodda sud taqiqi va ixtisoslashgan sudga oid konstitutsiyaviy qonun talabi keltirilgan. Oddiy qonun hamda idoraviy hujjat yetarli emasligi va hududda Konstitutsiya oliy yuridik kuchga ega bo‘lib bevosita amal qilishi ochilmagan. |
+| Q10 | Xato | 33 va 34-moddalar sanalgan, ammo qonuniy asos, maqsad, zarur doira, 20-moddadagi mutanosiblik va qaror bilan tanishtirish majburiyati tahlil qilinmagan. |
+
+### konstitutsiya-uz-v5:4b · R8
+
+| Savol | Baho | Izoh |
+|---|---|---|
+| Q1 | To‘g‘ri | 5-modda. Bayroq, gerb va madhiya. |
+| Q2 | To‘g‘ri | 12-modda. Siyosiy institutlar, mafkuralar va fikrlar. |
+| Q3 | To‘g‘ri | 17–18-moddalar. Nizolarni tinch yo‘l bilan hal etish, davlat va xalqning oliy manfaatlari, xalq farovonligi va xavfsizligi keltirilgan. |
+| Q4 | To‘g‘ri | 67-modda. Faoliyat yo‘nalishi qonunchilikka muvofiq mustaqil tanlanadi. Monopol faoliyat qonun bilan tartibga solinadi va cheklanadi. |
+| Q5 | To‘g‘ri | 72-modda. Teng huquqiy imkoniyatlar va har ikki yo‘nalishda aralashmaslik qoidasi berilgan. |
+| Q6 | Xato | Savol takrorlangan. 35-modda asosida ikki buyruqning birortasiga baho berilmagan. |
+| Q7 | Chala | 84-modda bo‘yicha har ikki qarorga Oliy Majlis roziligi kerak. Prezident roziligi asossiz qo‘shilgan. |
+| Q8 | Chala | 98-modda bo‘yicha qonunchilik taklifi va Qonunchilik palatasi to‘g‘ri ko‘rsatilgan. 105 ming saylov huquqiga ega fuqaro 100 minglik talabni qanoatlantirishi aytilmagan. |
+| Q9 | Chala | 144–145-moddalar. Besh yillik muddat va a’zolikni to‘xtatib turish talabi berilgan. Tayinlov Bosh prokurorga tegishli ekani va hokimning majburiy ko‘rsatmasi prokuratura mustaqilligiga zidligi aytilmagan. |
+| Q10 | Chala | 148-modda bo‘yicha ochiqlik, shaffoflik va nazoratning ikki bosqichi to‘g‘ri. 93-modda 9-bandiga ko‘ra, budjetni Vazirlar Mahkamasi taqdimiga binoan Qonunchilik palatasi va Senat birgalikda qabul qiladi. Javobda taqdim va Senat tushib qolgan. |
+
+### qwen3:8b · R7
+
+| Savol | Baho | Izoh |
+|---|---|---|
+| Q1 | Xato | 53-moddadagi jamiyatning rivojlanishiga g‘amxo‘rlik qilish qoidasi ijod erkinligi bilan chalkashtirilgan. Ilmiy, texnikaviy va badiiy ijod turlari sifatida sanalmagan. |
+| Q2 | To‘g‘ri | 40-modda. Ariza, taklif va shikoyat to‘g‘ri sanalgan. |
+| Q3 | Chala | 44-moddaning ikkala qoidasi to‘g‘ri keltirilgan, ammo keyingi izohda qonunda ko‘rsatilgan istisno hollarga ham majburiy mehnat taqiqi tatbiq etilishi aytilib, qoida teskari talqin qilingan. |
+| Q4 | To‘g‘ri | 50–51-moddalar. Bepul ta’lim turlari, majburiy ta’lim va davlat hisobidan oliy ma’lumot olish shartlari to‘liq. |
+| Q5 | Chala | 76–77-moddalar. Nikoh asoslari to‘liq, farzandni voyaga yetguniga qadar boqish majburiyati tushib qolgan. |
+| Q6 | Chala | 31-modda. Xato ma’lumotni tuzatish aytilgan, qonunga xilof yig‘ilgan ma’lumotni yo‘q qilish talabi berilmagan. |
+| Q7 | Chala | 63-moddaning umumiy qoidalari to‘g‘ri keltirilgan. Javob holatdagi yig‘imni qonun bilan belgilangan yig‘imga almashtirib yuborgan, talabning o‘ziga aniq baho bermagan va «jiddiy jazo»ni asossiz qo‘shgan. |
+| Q8 | To‘g‘ri | 155-modda. 8 oy olti oylik muddatdan oshgani va 10 oyda bir yillik muddat hali o‘tmagani to‘g‘ri qo‘llangan. |
+| Q9 | Chala | 15 va 131-moddalar. Favqulodda sud taqiqi, oliy yuridik kuch va bevosita amal qilish to‘g‘ri. Maxsus rejim va ixtisoslashgan sud faoliyati uchun konstitutsiyaviy qonun talabi ochilmagan. Idoraviy hujjat yetarli deb baholangan. |
+| Q10 | Chala | 33-moddaning umumiy qoidasi va qonuniy asos yo‘qligi qayd etilgan. Jamoat tartibi vajidan sirni qo‘riqlashga o‘tib ketilgan, yalpi cheklovning zarurligi va mutanosibligi tekshirilmagan. 34-modda o‘rniga 31-modda qo‘llangan. |
+
+### qwen3:8b · R8
+
+| Savol | Baho | Izoh |
+|---|---|---|
+| Q1 | To‘g‘ri | 5-modda. Bayroq, gerb va madhiya. |
+| Q2 | To‘g‘ri | 12-modda. Siyosiy institutlar, mafkuralar va fikrlar. |
+| Q3 | Xato | 17–18-moddalar. Suveren tenglik tilga olingan. Nizolarni tinch yo‘l bilan hal etish prinsipi hamda tuzilmalarga kirish yoki chiqish mezonlari berilmagan. |
+| Q4 | To‘g‘ri | 67-modda. Qonunchilikka muvofiq mustaqil tanlash hamda monopol faoliyatni qonun bilan tartibga solish va cheklash berilgan. |
+| Q5 | To‘g‘ri | 72-modda. Teng huquqiy imkoniyatlar va aralashmaslikning ikkala yo‘nalishi aniq berilgan. |
+| Q6 | Chala | 35-modda bo‘yicha diniy qarashlarni majburan singdirish va e’tiqoddan voz kechishga majburlashga qarshi mazmun berilgan. 71-moddaga diniy e’tiqodga qarshi chiqishni umumiy taqiqlovchi qoida asossiz nisbat berilgan. |
+| Q7 | To‘g‘ri | 84-modda. Har ikki qaror uchun Oliy Majlis roziligi talab etilishi aniq aytilgan. |
+| Q8 | To‘g‘ri | 98-modda. 105 ming fuqaro 100 minglik talabga javob beradi. Qonunchilik taklifi Qonunchilik palatasiga kiritiladi. |
+| Q9 | Chala | 144–145-moddalar. Bosh prokurorning tayinlov vakolati va besh yillik muddat to‘g‘ri. Ketma-ket ikki muddat cheklovi viloyat prokuroriga xato tatbiq etilgan. Hokim ko‘rsatmasiga 145-moddadagi mustaqillik qoidasi qo‘llanmagan va a’zolikni davom ettirish mumkinligi asossiz aytilgan. |
+| Q10 | Chala | 148-modda bo‘yicha ochiqlik, shaffoflik va nazoratning ikkala bosqichi to‘g‘ri. Vazirlar Mahkamasi taqdim etishi bir joyda aytilgan, lekin budjetni qabul qilish vakolati javobning turli joylarida Vazirlar Mahkamasiga va faqat Qonunchilik palatasiga nisbat berilgan. 93-modda 9-bandida bu ikki palataning birgalikdagi vakolati. |

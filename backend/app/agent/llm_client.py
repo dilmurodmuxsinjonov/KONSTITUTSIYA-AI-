@@ -14,7 +14,7 @@ _THINK_TAG_RE = re.compile(r"<think>.*?</think>", flags=re.S | re.I)
 class OllamaClient:
     def __init__(self, base_url: str = "http://127.0.0.1:11434") -> None:
         self.base_url = base_url.rstrip("/")
-        self._client = httpx.AsyncClient(base_url=self.base_url, timeout=httpx.Timeout(120.0, connect=5.0))
+        self._client = httpx.AsyncClient(base_url=self.base_url, timeout=httpx.Timeout(300.0, connect=5.0))
 
     async def list_models(self) -> list[str]:
         try:
@@ -28,9 +28,9 @@ class OllamaClient:
         available = await self.list_models()
         if preferred != "auto" and preferred in available:
             return preferred
-        # Priority: on GPU high (>=5.5GB VRAM), prefer full-context direct Qwen3-8B for exhaustive accuracy
+        # Priority: on GPU high (>=5.5GB VRAM), prefer Gemma3-12B or Qwen3-8B for exhaustive accuracy
         if int(hw_profile.get("vram_mb", 0)) >= 5500:
-            priority = ["qwen3:8b", "konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b", "konstitutsiya-uz:8b"]
+            priority = ["gemma3:12b", "qwen3:8b", "konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b", "konstitutsiya-uz:8b"]
         else:
             priority = ["konstitutsiya-uz-ft:2b-q6", "konstitutsiya-uz-ft:2b", "konstitutsiya-uz-ft:4b", "konstitutsiya-uz:4b", "konstitutsiya-uz:8b"]
         for candidate in priority:
@@ -79,7 +79,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        num_predict: int = 760,
+        num_predict: int = 580,
         history: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         payload = {
@@ -115,7 +115,7 @@ class OllamaClient:
         model: str,
         system_prompt: str,
         user_prompt: str,
-        num_predict: int = 760,
+        num_predict: int = 580,
         history: list[dict[str, str]] | None = None,
     ) -> AsyncIterator[str]:
         payload = {

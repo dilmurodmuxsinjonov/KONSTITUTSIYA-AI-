@@ -47,7 +47,8 @@ class ConstitutionalVerifier:
             javob = m_j.group(1).strip()
         else:
             # Strip partial/unclosed tags if model finished without </javob> or emitted stray /javob>
-            javob = _TAHLIL_RE.sub("", raw_text)
+            stripped = _TAHLIL_RE.sub("", raw_text).strip()
+            javob = stripped if len(stripped) >= 80 else raw_text
         javob = _STRAY_TAG_RE.sub("", javob).strip()
 
         # Strip any accidental CJK/foreign tokens
@@ -55,7 +56,13 @@ class ConstitutionalVerifier:
         tahlil = _CJK_RE.sub("", tahlil).strip()
         return tahlil, javob
 
-    def verify(self, raw_llm_output: str, question: str, retrieval: RetrievalResult) -> VerificationResult:
+    def verify(
+        self,
+        raw_llm_output: str,
+        question: str,
+        retrieval: RetrievalResult,
+        constitution_only: bool = False,
+    ) -> VerificationResult:
         tahlil, javob = self.parse_xml_blocks(raw_llm_output)
         norm_q = normalize_query_uz(question).lower()
         norm_ans = normalize_uz(javob)
@@ -112,9 +119,10 @@ class ConstitutionalVerifier:
         valid_cited: list[int] = []
         invalid_cited: list[int] = []
 
-        asks_external_code = any(
-            k in norm_q for k in (
-                "kodeks", "qonun", "mjtk", "jpk", "fpk", "ipk", "jik", "msiyutk", "plenum",
+        asks_external_code = bool(
+            re.search(
+                r"\b(?:kodeks\w*|qonun(?:i|ida|iga|idan|ining|lar\w*)?|mjtk|jpk|fpk|ipk|jik|msiyutk|plenum)\b",
+                norm_q.lower(),
             )
         )
         asks_moliya_special = "1158" in norm_q or "moliya markaz" in norm_q
@@ -129,12 +137,33 @@ class ConstitutionalVerifier:
         denying_nonexistent = bool(
             re.search(r"\bmavjud emas\b|\b155\s*ta modda\b|\byo'q\b", norm_ans.lower())
         )
+        ungrounded_const_cited: list[int] = []
         for num in found_nums:
             if 1 <= num <= 155:
-                if (num in allowed_const_arts or denying_nonexistent) and num not in valid_cited:
+                if num in allowed_const_arts and num not in valid_cited:
                     valid_cited.append(num)
+                elif (
+                    not asks_external_code
+                    and not asks_moliya_special
+                    and num not in allowed_const_arts
+                    and num not in ungrounded_const_cited
+                ):
+                    ungrounded_const_cited.append(num)
             elif not denying_nonexistent:
                 invalid_cited.append(num)
+
+        # Detect ungrounded external code citations when supplementary_notes exist OR strict constitution_only mode is enabled
+        unrequested_ext_codes: list[str] = []
+        if not asks_external_code and not asks_moliya_special and (constitution_only or retrieval.supplementary_notes):
+            notes_low = " ".join(retrieval.supplementary_notes or []).lower()
+            ext_code_pat = re.compile(
+                r"\b([A-Za-zO‘o‘G‘g‘ʻʼ']+\s+kodeks(?:i|ining)?\s+\d+(?:-\d+)?\s*-\s*modda\w*)",
+                flags=re.I,
+            )
+            for m in ext_code_pat.finditer(norm_ans):
+                code_prefix = m.group(1).split()[0].lower()
+                if code_prefix not in notes_low:
+                    unrequested_ext_codes.append(m.group(1))
 
         # 2. Check 1992 legacy hallucinations (check negation strictly within a local +-90 char window)
         traps_caught: list[str] = []
@@ -152,9 +181,102 @@ class ConstitutionalVerifier:
         if invalid_cited:
             needs_repair = True
             repair_reason = f"Mavjud bo'lmagan modda raqamlari keltirilgan: {invalid_cited}. Konstitutsiyada faqat 1–155-moddalar mavjud."
+        elif ungrounded_const_cited:
+            needs_repair = True
+            repair_reason = (
+                f"Kontekstda berilmagan Konstitutsiya moddalari keltirilgan: {ungrounded_const_cited}. "
+                f"Faqat KONSTITUTSIYA KONTEKSTIdagi {sorted(allowed_const_arts)} moddalariga tayan."
+            )
+        elif unrequested_ext_codes:
+            needs_repair = True
+            repair_reason = (
+                f"Savolda so'ralmagan tashqi kodeks havolalari keltirilgan: {unrequested_ext_codes}. "
+                f"Faqat Konstitutsiya normalariga asoslanib javob ber."
+            )
         elif traps_caught:
             needs_repair = True
             repair_reason = f"1992-yilgi eski Konstitutsiya ma'lumoti aralashgan: {traps_caught}."
+        elif not asked_invalid and not retrieval.structural_summary and not asks_moliya_special:
+            from app.agent.prompts import extract_required_issues
+
+            # Polarity & Constitutional Scope Validator (catches inverted legal conclusions)
+            polarity_errors: list[str] = []
+            ans_low_p = norm_ans.lower()
+            for m_imm in re.finditer(r"\b(?:butunlay\s+ozod|har\s+qanday\s+javobgarlikdan\s+ozod)\b", ans_low_p):
+                win_p = ans_low_p[max(0, m_imm.start() - 30) : min(len(ans_low_p), m_imm.end() + 45)]
+                if not any(neg in win_p for neg in ("emas", "anglatmaydi", "yo'q", "ozod etmaydi")):
+                    polarity_errors.append("Daxlsizlik mutlaq javobgarlikdan ozodlikni ANGLATMAYDI (protsessual kafolat).")
+                    break
+            for m_cap in re.finditer(r"\b(?:poytaxt\w*|konstitutsiya\w*)\b.{0,45}\boddiy\s+qonun\b", ans_low_p):
+                win_c = ans_low_p[max(0, m_cap.start() - 20) : min(len(ans_low_p), m_cap.end() + 45)]
+                if not any(neg in win_c for neg in ("mumkin emas", "emas", "taqiqlan", "yetarli emas", "bo'lmaydi")):
+                    polarity_errors.append("Konstitutsiya yoki poytaxtni oddiy qonun bilan o'zgartirib BO'LMAYDI (154-modda: 2/3 konstitutsiyaviy qonun yoki referendum).")
+                    break
+
+            if polarity_errors:
+                needs_repair = True
+                repair_reason = "Mantiqiy inkor/tasdiq xatosi aniqlandi: " + " ".join(polarity_errors)
+            raw_no_footer = re.sub(r"(?im)^.*huquqiy\s+asos\s*:.*$", "", javob).strip()
+            body_no_footer = normalize_uz(raw_no_footer)
+            q_toks = re.findall(r"[a-z']{4,}", norm_q.lower())
+            a_toks = re.findall(r"[a-z']{4,}", body_no_footer.lower())
+            q_set = set(q_toks)
+            novel_toks = [t for t in a_toks if t not in q_set]
+            q_4grams = {tuple(q_toks[i : i + 4]) for i in range(max(0, len(q_toks) - 3))}
+            a_4grams = [tuple(a_toks[i : i + 4]) for i in range(max(0, len(a_toks) - 3))]
+            echo_ratio = (sum(1 for g in a_4grams if g in q_4grams) / len(a_4grams)) if a_4grams else 0.0
+
+            is_question_echo = (
+                raw_no_footer.count("?") >= 2
+                or (echo_ratio >= 0.35 and len(novel_toks) < 28)
+            )
+            if not needs_repair and is_question_echo:
+                needs_repair = True
+                repair_reason = (
+                    "Javobda savol matni yoki vaziyat faktlari takrorlangan, ammo huquqiy tahlil va xulosa yozilmagan! "
+                    "Savolni ASLO ko'chirma — har bir holatga KONSTITUTSIYA KONTEKSTIdagi moddalar asosida aniq norma va huquqiy baho yoz."
+                )
+            elif not needs_repair:
+                req_issues = extract_required_issues(question)
+                if len(req_issues) >= 2:
+                    _generic_words = {
+                        "qanday", "qancha", "qaysi", "mumkin", "mumkinmi", "muvofiq", "muvofiqmi",
+                        "qonuniy", "qonuniymi", "huquqiy", "konstitutsiyaviy", "konstitutsiya",
+                        "respublikasi", "ozbekiston", "amaldagi", "tartibda", "baho", "bering",
+                        "baholang", "tushuntir", "aniqla", "yorit", "alohida", "masala", "holat",
+                        "harakat", "modda", "asosida", "nazaridan", "barcha", "uchta", "ikkita",
+                    }
+                    # Strip sentences that merely echo a question sentence before checking issue coverage
+                    q_sents = [set(re.findall(r"[a-z']{4,}", normalize_uz(s).lower())) for s in req_issues]
+                    non_echo_sents: list[str] = []
+                    for sent in re.split(r"(?<=[.!?])\s+|\n+", raw_no_footer):
+                        s_norm = normalize_uz(sent).lower()
+                        s_words = set(re.findall(r"[a-z']{4,}", s_norm))
+                        if not s_words:
+                            continue
+                        if sent.strip().endswith("?"):
+                            continue
+                        max_ov = max((len(s_words & qw) / max(1, len(s_words)) for qw in q_sents), default=0.0)
+                        if max_ov >= 0.85 and "modda" not in s_norm:
+                            continue
+                        non_echo_sents.append(s_norm)
+                    ans_low = " ".join(non_echo_sents)
+                    missing_issues: list[str] = []
+                    for iss in req_issues:
+                        iss_norm = normalize_uz(iss).lower()
+                        stems = [
+                            w[:5]
+                            for w in re.findall(r"[a-z']{5,}", iss_norm)
+                            if w not in _generic_words and not w.startswith("konstitut")
+                        ]
+                        if stems and not any(st in ans_low for st in stems):
+                            missing_issues.append(iss[:90])
+                    if missing_issues:
+                        needs_repair = True
+                        repair_reason = (
+                            f"Savolning quyidagi majburiy qismlari javobda yoritilmagan: {missing_issues}. "
+                            f"Oldingi to'g'ri qismlarni saqlab, aynan shu yetishmayotgan bandlarni ham kontekstdagi moddalar bilan raqamlab to'liq yoz."
+                        )
         elif not valid_cited and not (denying_nonexistent and asked_invalid) and retrieval.articles:
             # Grounding safeguard: ensure verified constitutional foundation is explicitly cited
             if asks_moliya_special:
@@ -206,6 +328,15 @@ class ConstitutionalVerifier:
                         "amendment_note": art_row["amendments"][0] if art_row["amendments"] else "",
                     }
                 )
+
+        # Safety net: if ungrounded citations remain in a "Huquqiy asos:" footer line, strip them so prose matches cited_articles
+        if ungrounded_const_cited and valid_cited and re.search(r"(?i)huquqiy\s+asos\s*:", javob):
+            art_str = ", ".join(f"{a}-modda" for a in valid_cited)
+            javob = re.sub(
+                r"(?im)^.*huquqiy\s+asos\s*:.*$",
+                f"Huquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining {art_str}.",
+                javob,
+            )
 
         # Strip dangling numbered/bullet/bold stubs (e.g. "\n\n3.", "\n\n**5.", "\n\n**3.- **Huquqiy oqibat:**") before punctuation trim
         _dangling_re = r"(?:\n+\s*(?:\*\*)?\d{1,2}[.)](?:\*\*)?\s*(?:[-–—*•]+\s*)?(?:\*\*[^:\n*]{1,35}:?\*\*\s*)?|\n+\s*[-•*]\s*)+$"

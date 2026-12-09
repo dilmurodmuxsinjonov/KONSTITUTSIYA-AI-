@@ -1,0 +1,213 @@
+[
+  {
+    "index": 1,
+    "question": "Konstitutsiyaning 6-moddasiga ko‘ra, O‘zbekiston Respublikasining poytaxti qaysi shahar?",
+    "model": "gemma3:12b",
+    "wall_ms": 7402.0,
+    "tokens_per_sec": 10.9,
+    "retrieved_articles": [
+      6,
+      5,
+      109,
+      154,
+      110
+    ],
+    "cited_articles": [
+      6
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaning 6-moddasiga ko‘ra, O‘zbekiston Respublikasining poytaxti Toshkent shahri.\nHuquqiy asos: E001"
+  },
+  {
+    "index": 2,
+    "question": "62-modda fuqarolarning atrof tabiiy muhitga munosabati bo‘yicha qanday majburiyat belgilaydi?",
+    "model": "gemma3:12b",
+    "wall_ms": 8151.1,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      62,
+      115,
+      49,
+      109,
+      61
+    ],
+    "cited_articles": [
+      62
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "62-modda fuqarolarni atrof tabiiy muhitga ehtiyotkorona munosabatda boʻlishga majbur qiladi.\n\nHuquqiy asos: E001"
+  },
+  {
+    "index": 3,
+    "question": "4-moddaga ko‘ra, O‘zbekiston Respublikasining davlat tili qaysi va davlat o‘z hududida yashovchi millat va elatlarning tillari, urf-odatlari hamda an’analariga nisbatan qanday majburiyatlarni bajaradi?",
+    "model": "gemma3:12b",
+    "wall_ms": 12395.7,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      4,
+      139,
+      78,
+      23,
+      1,
+      24,
+      20
+    ],
+    "cited_articles": [
+      4
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "4-moddaga ko‘ra, O‘zbekiston Respublikasining davlat tili o‘zbek tilidir. Davlat o‘z hududida istiqomat qiluvchi millat va elatlarning tillari, urf-odatlari va anʼanalari hurmat qilinishini taʼminlaydi, ularning rivojlanishi uchun sharoit yaratadi.\n\nHuquqiy asos: UZ_CONSTITUTION | 4-modda"
+  },
+  {
+    "index": 4,
+    "question": "46-modda qaysi hollarda ijtimoiy ta’minot huquqini kafolatlaydi va qonunda belgilangan pensiya, nafaqa hamda boshqa ijtimoiy yordam miqdorining eng quyi chegarasi qaysi ko‘rsatkichga bog‘langan?",
+    "model": "gemma3:12b",
+    "wall_ms": 16037.6,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      46,
+      57,
+      55,
+      77,
+      50
+    ],
+    "cited_articles": [
+      46
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "46-moddaga ko‘ra, har kim qariganda, mehnat qobiliyatini yo‘qotganda, ishsizlikda, shuningdek boquvchisini yo‘qotganda va qonunda nazarda tutilgan boshqa hollarda ijtimoiy ta’minot huquqiga ega. Qonunda belgilangan pensiyalar, nafaqalar va boshqa turdagi ijtimoiy yordamning miqdorlari rasman belgilangan eng kam isteʼmol xarajatlaridan oz boʻlishi mumkin emas.\nHuquqiy asos: UZ_CONSTITUTION | 46-modda"
+  },
+  {
+    "index": 5,
+    "question": "61-moddaga ko‘ra, fuqarolar O‘zbekiston xalqining qaysi turdagi merosini asrab-avaylashi shart va ushbu merosni kim muhofaza qiladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 9602.9,
+    "tokens_per_sec": 11.3,
+    "retrieved_articles": [
+      61,
+      41,
+      65,
+      115,
+      123
+    ],
+    "cited_articles": [
+      61
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Fuqarolar Oʻzbekiston xalqining tarixiy, maʼnaviy, madaniy, ilmiy va tabiiy merosini asrab-avaylashi shart. Ushbu merosni davlat muhofaza qiladi.\nHuquqiy asos: UZ_CONSTITUTION | 61-modda"
+  },
+  {
+    "index": 6,
+    "question": "O‘zbekiston hududida qonuniy asosda bo‘lib turgan chet el fuqarosiga boshqa viloyatda yashash joyini tanlash huquqi faqat O‘zbekiston fuqarolariga tegishli ekani aytildi. 32-modda asosida bu vajga va mazkur huquqqa cheklov belgilash shartiga baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 24788.1,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      32,
+      128,
+      24,
+      22,
+      37,
+      33,
+      123
+    ],
+    "cited_articles": [
+      32
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "32-modda Oʻzbekiston Respublikasi hududida qonuniy asosda boʻlib turgan har kimga mamlakat boʻylab erkin harakatlanish, turar va yashash joyini tanlash huquqini kafolatlaydi. Bu huquq Oʻzbekiston Respublikasining chet el fuqarolariga ham tegishli.\n\nShunga qaramay, qonunda bu huquq cheklanishi mumkinligi belgilangan. Ya'ni, chet el fuqarosining yashash joyini tanlash huquqi qonun bilan cheklanishi mumkin. Bu cheklovlar qonunga asoslangan boʻlishi shart.\n\nBeshinchi bandda aytilgan vazga asoslangan cheklov Konstitutsiyaga zid emas, chunki 32-modda cheklovlar qonun bilan belgilanishi mumkinligini koʻrsatadi.\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasining 32-moddasi."
+  },
+  {
+    "index": 7,
+    "question": "Fuqarolar qonunga muvofiq yig‘ilish tashkil etdi. Hokimiyat organi xavfsizlik bilan bog‘liq sabab ko‘rsatmasdan, yig‘ilish mavzusini ma’qullamagani uchun tadbirni taqiqladi. 38-modda asosida qarorga baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 29491.3,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      38,
+      95,
+      109,
+      136,
+      103,
+      120,
+      99
+    ],
+    "cited_articles": [
+      38
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "38-modda: Fuqarolar oʻz ijtimoiy faolliklarini Oʻzbekiston Respublikasi qonunlariga muvofiq mitinglar, yigʻilishlar va namoyishlar shaklida amalga oshirish huquqiga ega. Hokimiyat organlari faqat xavfsizlik nuqtai nazaridangina bunday tadbirlar oʻtkazilishini toʻxtatish yoki taqiqlash huquqiga ega.\n\nHokimiyat organi xavfsizlik bilan bog‘liq sabab ko‘rsatmasdan, yig‘ilish mavzusini ma’qullamagani uchun tadbirni taqiqlaganligi Konstitutsiyaga zid. Chunki 38-modda hokimiyat organlariga bunday taqiqlash huquqini faqat xavfsizlik nuqtai nazaridan beradi. Yig‘ilish mavzusi bilan bog‘liq ma’qullash talabi Konstitutsiyaning ushbu qismiga mos kelmaydi.\n\nHuquqiy asos: UZ_CONSTITUTION | 38-modda"
+  },
+  {
+    "index": 8,
+    "question": "Tuman hokimligi mahalla fuqarolar yig‘inini davlat hokimiyati organi deb e’lon qildi va yig‘in raisini o‘zi tayinladi. 127-modda asosida yig‘inning maqomi va rais qanday lavozimga kelishini tushuntiring.",
+    "model": "gemma3:12b",
+    "wall_ms": 23782.1,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      127,
+      109,
+      125,
+      124,
+      120,
+      126,
+      123
+    ],
+    "cited_articles": [
+      127
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "127-moddaga ko‘ra, shaharchalar, qishloqlar va ovullarda, shuningdek shaharlar, shaharchalar, qishloqlar va ovullardagi mahallalarda fuqarolarning yig‘inlari o‘zini o‘zi boshqarish organlari hisoblanadi. Ular raisni saylaydi.\n\nFuqarolarning o‘zini o‘zi boshqarish organlari davlat hokimiyati organlari tizimiga kirmaydi. Shuning uchun, tuman hokimligining fuqarolarning yig‘inini davlat hokimiyati organi deb e’lon qilishi va yig‘in raisini o‘zi tayinlashiga yo‘l yo‘q. Fuqarolarning yig‘inlari mustaqil ravishda qaror qabul qilishga haqli, va ularning raisi saylanishi kerak.\n\nHuquqiy asos: 127-modda"
+  },
+  {
+    "index": 9,
+    "question": "Sud muayyan joydagi ko‘pchilik aholi so‘zlashadigan tilda ish yuritmoqda. Shu tilni bilmaydigan ish ishtirokchisiga tarjimon orqali ish materiallari bilan tanishish va sudda ona tilida so‘zlash imkoniyati berilmadi. Keyin davlat tashkiloti o‘ziga taalluqli sud hujjatini bajarish ixtiyoriy ekanini bildirdi. Ish yuritish tili, ishtirokchining har ikki huquqi va tashkilotning vajiga konstitutsiyaviy baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 45792.5,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      136,
+      139,
+      137,
+      133,
+      138,
+      4,
+      134
+    ],
+    "cited_articles": [
+      139,
+      138
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Ish yuritish tili:** Oʻzbekiston Respublikasida sud ishlarini yuritish oʻzbek tilida, qoraqalpoq tilida yoki muayyan joydagi koʻpchilik aholi soʻzlashadigan tilda olib boriladi. Ishni yuritish tilini bilmaydigan sudda qatnashuvchi shaxslarning tarjimon orqali ish materiallari bilan toʻla tanishish va sud ishlarida ishtirok etish huquqi hamda sudda ona tilida soʻzlash huquqi taʼminlanishi kerak. Shuning uchun, sud muayyan joydagi koʻpchilik aholi soʻzlashadigan tilda ish yuritayotgan taqdirda, tilni bilmaydigan ishtirokchiga tarjimon taqdim etilishi majburiy hisoblanadi. Bu Konstitutsiyaning 139-moddasiga zid.\n\n2. **Ishtirokchining huquqlari:** Ish ishtirokchisining tarjimon orqali ish materiallari bilan tanishish va sudda ona tilida soʻzlash huquqi Konstitutsiyaning 139-moddasida kafolatlanadi. Ushbu huquqlarni taʼminlanmasligi Konstitutsiyaga zid boʻlib, ishtirokchining huquqlarini buzadi.\n\n3. **Davlat tashkilotining bayonoti:** Sud hokimiyatining hujjatlari barcha davlat organlari va boshqa tashkilotlar, mansabdor shaxslar hamda fuqarolar uchun majburiydir. Davlat tashkilotining sud hujjatini bajarish ixtiyoriy ekanligini aytishi Konstitutsiyaning 138-moddasiga ham zid. Davlat tashkiloti sud qarorini bajarishdan bosh tortishi mumkin emas.\n\nHuquqiy asos: UZ_CONSTITUTION | 139-modda, UZ_CONSTITUTION | 138-modda"
+  },
+  {
+    "index": 10,
+    "question": "Jamiyat manfaatlariga tahdid solishi mumkin bo‘lgan voqea yuzasidan Qonunchilik palatasi bir o‘zi parlament tekshiruvini boshlashga qaror qildi va maxsus komissiyani faqat deputatlardan tuzdi. Palata muayyan vazifani bajarish uchun komissiya tuzishga doir umumiy vakolatini asos qilib ko‘rsatdi. Konstitutsiya bo‘yicha ushbu asos yetarlimi, tekshiruvni boshlash uchun kimning qarori kerak va maxsus komissiya qanday tuziladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 27132.2,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      92,
+      103,
+      94,
+      93,
+      102,
+      99,
+      16
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaga muvofiq, parlament tekshiruvi oʻtkazish uchun Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasi va Senatining qoʻshma qarori talab qilinadi (E002). Shunday qilib, faqat Qonunchilik palatasi bir oʻziga qaror qila olmaydi.\n\nParlament tekshiruvini oʻtkazish uchun Oliy Majlis Qonunchilik palatasi deputatlari va Senati aʼzolari orasidan tenglik asosida maxsus komissiya tuzilishi kerak (E002). Komissiya oʻz faoliyatini qonunga muvofiq amalga oshiradi.\n\nOliy Majlisning qoʻshma vakolatlari masalalari, qoida tariqasida, avval Qonunchilik palatasida, soʻngra Senatida koʻrib chiqiladi (E004).\n\nHuquqiy asos: E002, E004"
+  }
+]

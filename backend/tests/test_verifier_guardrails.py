@@ -253,3 +253,124 @@ def test_verifier_preserves_constitution_cites_after_prose_qonunga_and_qarorisiz
     res = v.verify(raw, "Uy-joy buzish va tibbiy yordam", _mock_retrieval(47, 48))
     assert res.needs_repair is False
     assert set(res.cited_articles) == {47, 48}
+
+
+def test_verifier_flags_ungrounded_const_and_unrequested_external_codes():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    raw_ungrounded = (
+        "<javob>Ishonchsizlik votumi 119-modda bilan tartibga solinadi.\n\n"
+        "Huquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasining 119-, 154–155-moddalari.</javob>"
+    )
+    res1 = v.verify(raw_ungrounded, "Bosh vazirga ishonchsizlik votumi qanday bildiriladi?", _mock_retrieval(119))
+    assert res1.needs_repair is True
+    assert 154 not in res1.cited_articles
+    assert "154" not in res1.clean_answer
+    assert res1.cited_articles == [119]
+
+    r_ext = _mock_retrieval(32)
+    r_ext.supplementary_notes = ["[KONSTITUTSIYAVIY ASOS]: 32-modda..."]
+    raw_ext = (
+        "<javob>Fuqarolarning qaytish huquqi Mehnat kodeksining 320-moddasi bilan belgilanadi.\n\n"
+        "Huquqiy asos: 32-modda.</javob>"
+    )
+    res2 = v.verify(raw_ext, "Xorijdagi fuqarolarning qaytish huquqi qanday?", r_ext)
+    assert res2.needs_repair is True
+
+
+def test_prompts_numeric_helper_and_external_note_filtering():
+    from app.agent.prompts import _build_numeric_helper, build_user_prompt
+
+    helper = _build_numeric_helper(
+        "Qonunchilik palatasidagi 150 deputatdan 110 nafari, Senatdagi 65 senatordan 40 nafari qo‘llab-quvvatladi."
+    )
+    assert "150 nafardan 110 ta" in helper
+    assert "2/3 = 100 (110 >= 100)" in helper
+    assert "65 nafardan 40 ta" in helper
+    assert "2/3 = 44 (40 < 44)" in helper
+
+    r = _mock_retrieval(10, 12)
+    r.supplementary_notes = [
+        "[Oʻzbekiston Respublikasining Mehnat kodeksi | 320-modda]: Xodim...",
+        "[KONSTITUTSIYAVIY ASOS]: 2026-yil...",
+    ]
+    prompt = build_user_prompt("Siyosiy tashkilot xalq nomidan ish olib bora oladimi?", r, direct_mode=False)
+    assert "Mehnat kodeksi" not in prompt
+    assert "[KONSTITUTSIYAVIY ASOS]" in prompt
+
+
+def test_extract_required_issues_and_verifier_missing_issue_repair():
+    from app.agent.prompts import extract_required_issues
+
+    q = (
+        "Qoraqalpog‘iston Respublikasining konstitutsiyaviy-huquqiy maqomi qanday? "
+        "Uning hududi va chegaralarini o‘z roziligisiz o‘zgartirish mumkinmi? "
+        "Qoraqalpog‘iston Respublikasi O‘zbekiston Respublikasi tarkibidan chiqish huquqini qanday tartibda amalga oshirishi mumkin?"
+    )
+    issues = extract_required_issues(q)
+    assert len(issues) == 3
+
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    incomplete_ans = (
+        "<javob>Qoraqalpog'iston Respublikasi o'z Konstitutsiyasiga ega. "
+        "Huquqiy asos: 86-modda.</javob>"
+    )
+    res = v.verify(incomplete_ans, q, _mock_retrieval(85, 86, 88, 89, 90))
+    assert res.needs_repair is True
+    assert "yoritilmagan" in res.repair_reason
+
+    # Anti-Echo gate: echoing questions without novel legal analysis must trigger repair, while R03-Q02 style (echo + full answer) passes
+    echo_only = (
+        "<javob>1) Qoraqalpog‘iston Respublikasining konstitutsiyaviy-huquqiy maqomi qanday? "
+        "2) Uning hududi va chegaralarini o‘z roziligisiz o‘zgartirish mumkinmi?\n\nHuquqiy asos: 85-, 88-moddalar.</javob>"
+    )
+    res_echo = v.verify(echo_only, q, _mock_retrieval(85, 86, 88, 89, 90))
+    assert res_echo.needs_repair is True
+
+    q2_with_answer = (
+        "<javob>O‘zbekiston Respublikasi Qurolli Kuchlari qanday maqsadlarda tuziladi? "
+        "1) Qurolli Kuchlar davlat suverenitetini va hududiy yaxlitligini, aholining tinch hayoti va xavfsizligini himoya qilish uchun tuziladi (152-modda). "
+        "2) Davlat o'z xavfsizligini ta'minlash uchun yetarli darajada Qurolli Kuchlariga ega (153-modda).\n\nHuquqiy asos: 152-, 153-moddalar.</javob>"
+    )
+    res_q2 = v.verify(
+        q2_with_answer,
+        "O‘zbekiston Respublikasi Qurolli Kuchlari qanday maqsadlarda tuziladi? Davlat o‘z xavfsizligini ta’minlash uchun qanday konstitutsiyaviy majburiyatlarga ega?",
+        _mock_retrieval(152, 153),
+    )
+    assert res_q2.needs_repair is False
+
+
+def test_v3_micro_orchestrator_decomposition_and_routing():
+    from app.agent.orchestrator import decompose_for_micro_orchestrator, should_orchestrate
+
+    case_q = (
+        "Sudda fuqarolik ishi ko‘rib chiqilayotgan vaqtda mahalliy davlat organi rahbari sudyaga o‘zi manfaatdor bo‘lgan tomon foydasiga qaror chiqarish haqida ko‘rsatma berdi. "
+        "Sud qonunda nazarda tutilgan asoslar mavjud bo‘lmasa-da, sud majlisini yopiq shaklda o‘tkazdi. "
+        "Sud yuritilayotgan tilni bilmaydigan tarafga tarjimon xizmatidan foydalanish va o‘z ona tilida so‘zlash imkoniyati berilmadi. "
+        "Ushbu uchta holatga sudyalarning mustaqilligi, sud muhokamasining oshkoraligi va sud ishlarini yuritish tiliga oid konstitutsiyaviy kafolatlar asosida alohida huquqiy baho bering."
+    )
+    tasks = decompose_for_micro_orchestrator(case_q)
+    assert len(tasks) == 3
+    assert "ko‘rsatma berdi" in tasks[0] and "sudyalarning mustaqilligi" in tasks[0]
+    assert "yopiq shaklda" in tasks[1]
+    assert "tarjimon" in tasks[2]
+
+    r_case = _mock_retrieval(136, 137, 139)
+    r_case.question_type = "situational_logical"
+    assert should_orchestrate(case_q, r_case) is True
+
+    short_q = "Konstitutsiyaning 27-moddasi nima haqida?"
+    r_short = _mock_retrieval(27)
+    assert should_orchestrate(short_q, r_short) is False
+
+
+def test_verifier_polarity_and_scope_validator():
+    v = ConstitutionalVerifier(ROOT, _mock_cache())
+    bad_imm = "<javob>Deputatning daxlsizligi har qanday huquqiy javobgarlikdan butunlay ozod etilishini anglatadi. 104-modda.</javob>"
+    res1 = v.verify(bad_imm, "Deputat daxlsizligi nimani anglatadi?", _mock_retrieval(104))
+    assert res1.needs_repair is True
+    assert "ANGLATMAYDI" in res1.repair_reason
+
+    bad_cap = "<javob>Poytaxtni ko'chirish oddiy qonun bilan o'zgartirilishi mumkin. 6-modda, 154-modda.</javob>"
+    res2 = v.verify(bad_cap, "Poytaxtni ko'chirish tartibi qanday?", _mock_retrieval(6, 154))
+    assert res2.needs_repair is True
+    assert "BO'LMAYDI" in res2.repair_reason

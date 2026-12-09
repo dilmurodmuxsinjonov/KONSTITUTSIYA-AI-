@@ -1,0 +1,203 @@
+[
+  {
+    "index": 1,
+    "question": "Konstitutsiyaning 5-moddasida O‘zbekiston Respublikasining qaysi davlat ramzlari sanab o‘tilgan?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 2891.9,
+    "tokens_per_sec": 42.3,
+    "retrieved_articles": [
+      5,
+      6,
+      154,
+      110,
+      109
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "O‘zbekiston Respublikasining davlat ramzlari — bayrogʻi, gerbi va madhiya."
+  },
+  {
+    "index": 2,
+    "question": "Konstitutsiyaning 12-moddasiga ko‘ra, O‘zbekistonda ijtimoiy hayot nimalarning xilma-xilligi asosida rivojlanadi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 3588.9,
+    "tokens_per_sec": 42.8,
+    "retrieved_articles": [
+      12,
+      115,
+      154,
+      1,
+      65
+    ],
+    "cited_articles": [
+      12
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "O‘zbekiston Respublikasida ijtimoiy hayot siyosiy institutlar, mafkuralar va fikrlarning xilma-xilligi asosida rivojlanadi (12-modda)."
+  },
+  {
+    "index": 3,
+    "question": "Konstitutsiyaning 17 va 18-moddalarida davlatlar o‘rtasidagi nizolarni hal etish uchun qanday prinsip belgilangan va O‘zbekiston davlatlararo tuzilmalarga kirish yoki ulardan chiqishda nimalarni hisobga oladi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 13074.1,
+    "tokens_per_sec": 39.7,
+    "retrieved_articles": [
+      18,
+      109,
+      17,
+      93,
+      95,
+      90,
+      111
+    ],
+    "cited_articles": [
+      18,
+      17
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Ko‘rsatilgan moddalarga (17-va 18-moddaga) asosan, davlatlar o‘rtasidagi nizolarni hal etish uchun O‘zbekiston Respublikasi tashqi siyosati prinsiplari kiritilgan.\n\nO‘zbekiston Respublikasi xalqaro munosabatlarning toʻla huquqli subyektidir (17-modda). Tashqi siyosatining asosiy prinsiplari davlatlarning suveren tengligi, kuch ishlatmaslik yoki kuch bilan tahdid qilmaslik, chegaralarning buzilmasligi, davlatlarning hududiy yaxlitligi, nizolarni tinch yo‘l bilan hal etish va boshqa davlatlarning ichki ishlariga aralashmaslikdir (17-modda).\n\nO‘zbekiston Respublikasi davlatlar va xalqaro tashkilotlar bilan ikki va ko‘p tomonlama munosabatlarni har taraflama rivojlantirishga qaratilgan tinchliksevar tashqi siyosatni amalga oshiradi (18-modda). Davlatning, xalqning oliy manfaatlaridan, uning farovonligi va xavfsizligidan kelib chiqqan holda ittifoqlar tuzishi, hamdo‘stliklarga va boshqa davlatlararo tuzilmalarga kirishi hamda ulardan chiqishi mumkin (18-modda)."
+  },
+  {
+    "index": 4,
+    "question": "67-moddaga ko‘ra, tadbirkorlar o‘z faoliyati yo‘nalishlarini qanday tanlaydi va monopol faoliyat qanday tartibga solinadi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 8395.6,
+    "tokens_per_sec": 43.3,
+    "retrieved_articles": [
+      67,
+      65,
+      66,
+      68,
+      63
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Tadbirkorlar qonunchilikka muvofiq har qanday faoliyatni amalga oshirishga va oʻz faoliyati yoʻnalishlarini mustaqil ravishda tanlashga haqli. Monopol faoliyat qonun bilan tartibga solinadi va cheklanadi."
+  },
+  {
+    "index": 5,
+    "question": "72-moddaga ko‘ra, davlat nodavlat notijorat tashkilotlariga jamiyat hayotida ishtirok etish uchun qanday imkoniyat yaratishi kerak va o‘zaro aralashmaslik qoidasi qaysi ikki yo‘nalishda amal qiladi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 8739.2,
+    "tokens_per_sec": 43.3,
+    "retrieved_articles": [
+      72,
+      70,
+      39,
+      71,
+      69
+    ],
+    "cited_articles": [
+      72
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "72-moddaning 1-bandiga muvofiq davlat nodavlat notijorat tashkilotlarining huquqlari va qonuniy manfaatlariga rioya etilishini taʼminlaydi, ularga jamiyat hayotida ishtirok etish uchun teng huquqiy imkoniyatlar yaratadi. 2-bandiga muvofiq davlat organlari va mansabdor shaxslarning nodavlat notijorat tashkilotlariga, shuningdek nodavlat notijorat tashkilotlarining davlat organlari va mansabdor shaxslar faoliyatiga aralashishiga yoʻl qoʻyilmaydi."
+  },
+  {
+    "index": 6,
+    "question": "Davlat muassasasi shaxsga ma’lum bir dinga e’tiqod qilishni yoki barcha diniy e’tiqodidan voz kechishni buyurdi. 35-modda asosida har ikki talabga baho bering.",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 7447.4,
+    "tokens_per_sec": 43.8,
+    "retrieved_articles": [
+      35,
+      71,
+      75,
+      21,
+      19,
+      40,
+      116
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Davlat muassasasi shaxsga ma’lum bir dinga e’tiqod qilishni yoki barcha diniy e’tiqodidan voz kechishni buyurdi.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmaydi. Savol matnini to‘liq ko‘chirmay, faqat E001 va E002 moddalaridan foydalanib mustaqil hisoblash amaliyotini bajar."
+  },
+  {
+    "index": 7,
+    "question": "Vazirlar Mahkamasi Oliy Majlis roziligisiz viloyat chegarasini o‘zgartirish va yangi tuman tashkil etish haqida qaror chiqardi. 84-modda bo‘yicha har ikki qaror uchun kimning roziligi talab etiladi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 4874.8,
+    "tokens_per_sec": 42.8,
+    "retrieved_articles": [
+      84,
+      116,
+      115,
+      117,
+      118
+    ],
+    "cited_articles": [
+      84
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "O‘zbekiston Respublikasi Oliy Majlisi va Oʻzbekiston Respublikasi Prezidentining roziligi talab etiladi.\n\nDalil: [E001 | UZ_CONSTITUTION | 84-modda]"
+  },
+  {
+    "index": 8,
+    "question": "Saylov huquqiga ega 105 ming nafar fuqaro qonunchilik taklifini bevosita Senatga kiritdi. 98-modda bo‘yicha fuqarolar soni yetarlimi, ular qanday turdagi hujjatni kiritishga haqli va uni qaysi palataga yuborishi kerak?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 14518.9,
+    "tokens_per_sec": 39.9,
+    "retrieved_articles": [
+      98,
+      128,
+      92,
+      99,
+      93,
+      101,
+      91
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Qonunchilik taklifini bevosita Senatga kiritish huquqi yo‘q. Har bir saylovchi bir ovozga ega bo‘lish, ovoz berish erkinligi va tengligi qonun bilan kafolatlanadi (E002). Qonunchilik takliflarini kiritish tartibi Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasiga tegishincha amalga oshiriladi (E001)."
+  },
+  {
+    "index": 9,
+    "question": "Viloyat hokimi viloyat prokurorini uch yilga tayinladi va unga muayyan ish bo‘yicha majburiy ko‘rsatma berdi. Prokuror vakolat muddati davomida siyosiy partiya a’zoligini ham davom ettirdi. 144 va 145-moddalar asosida tayinlov vakolati, muddat, ko‘rsatma hamda a’zolikning har biriga baho bering.",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 19435.5,
+    "tokens_per_sec": 41.4,
+    "retrieved_articles": [
+      145,
+      121,
+      124,
+      144,
+      109,
+      120,
+      93
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Viloyat hokimi tayinladi va prokuror vakolat muddati besh yilga teng bo‘ladi. Ayni bir shaxs surunkasiga ikki muddatdan ortiq Oʻzbekiston Respublikasi Bosh prokurori lavozimini egallashi mumkin emas.\n\nProkuror vakolat muddati davomida siyosiy partiya aʼzoligini toʻxtatish majburiyatiga ega. Savol matnida keltirilgan uch yil muddati va siyosiy partiya a’zoligi davom ettirilishi Konstitutsiya normalariga egallanmagan xavfsizlikni ko‘rsatadi."
+  },
+  {
+    "index": 10,
+    "question": "Vazirlar Mahkamasi Davlat budjetini o‘zi qabul qildi, uning ijrosi tartib-taomillarini yopiq olib borishni belgiladi hamda fuqarolar va fuqarolik jamiyati institutlarining jamoatchilik nazoratini rad etdi. Konstitutsiyaga ko‘ra budjetni kimning taqdimiga binoan qaysi organ qabul qiladi, budjet jarayoniga qaysi prinsiplar tatbiq etiladi va jamoatchilik nazorati qaysi bosqichlarni qamrab oladi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 9767.4,
+    "tokens_per_sec": 41.6,
+    "retrieved_articles": [
+      115,
+      114,
+      117,
+      148,
+      93,
+      69,
+      118
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasi Oʻzbekiston Respublikasining Davlat budjetini qabul qiladi. Budjet jarayoniga ochiqlik va shaffoflik prinsiplari tatbiq etiladi. Fuqarolar va fuqarolik jamiyati institutlari Oʻzbekiston Respublikasi Davlat budjetining shakllantirilishi hamda ijro etilishi ustidan jamoatchilik nazoratini amalga oshiradi."
+  }
+]

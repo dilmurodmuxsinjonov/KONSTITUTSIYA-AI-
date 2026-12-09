@@ -93,8 +93,8 @@
     {
       "id": "constitutional_court_powers_finality",
       "anchors": [133],
-      "triggers": ["konstitutsiyaviy sud", "vakolat", "qat'iy", "yuridik kuch", "shikoyat qilinishi"],
-      "min_trigger_hits": 2,
+      "triggers": ["konstitutsiyaviy sud"],
+      "min_trigger_hits": 1,
       "anchor_boost": 0.78,
       "companions": [132],
       "companion_boost": 0.18,
@@ -106,9 +106,140 @@
       "triggers": ["qayta ko'rib chiq", "o'zgartir", "mumkin emas", "2/3", "uchdan ikki", "referendum orqali o'zgartir"],
       "min_trigger_hits": 1,
       "anchor_boost": 0.50,
-      "companions": [1, 155],
+      "companions": [1, 15, 11, 133, 155],
       "companion_boost": 0.38,
       "exclude_if": ["prezident tomonidan qaytar", "veto", "qonun ijodkor"]
+    },
+    {
+      "id": "public_associations_rights",
+      "anchors": [39, 70, 72],
+      "triggers": ["jamoat birlashma", "jamoat tashkilot", "birlashish huquq", "kasaba uyushma", "nodavlat notijorat"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.58,
+      "companions": [21, 69, 71],
+      "companion_boost": 0.25,
+      "exclude_if": []
+    },
+    {
+      "id": "media_freedom_and_information",
+      "anchors": [33, 81, 82],
+      "triggers": ["ommaviy axborot", "senzura", "jurnalist", "internet nashr"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [34],
+      "companion_boost": 0.22,
+      "exclude_if": []
+    },
+    {
+      "id": "social_protection_disability_orphans",
+      "anchors": [46, 57, 77],
+      "triggers": ["ijtimoiy ta'minot", "ijtimoiy yordam", "nogiron", "yetim", "ota-ona qaramog'idan mahrum"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.45,
+      "companions": [50, 55, 78, 79],
+      "companion_boost": 0.30,
+      "exclude_if": []
+    },
+    {
+      "id": "karakalpakstan_autonomy",
+      "anchors": [85, 86, 88, 89],
+      "triggers": ["qoraqalpog'iston", "tarkibidan chiqish", "suveren respublika"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [87, 90],
+      "companion_boost": 0.34,
+      "exclude_if": []
+    },
+    {
+      "id": "judicial_system_and_specialized_courts",
+      "anchors": [131, 134],
+      "triggers": ["ixtisoslashgan sud", "favqulodda sud", "oliy sud", "sud hokimiyati"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [133, 15],
+      "companion_boost": 0.22,
+      "exclude_if": [],
+      "dampen": {"151": 0.30}
+    },
+    {
+      "id": "judicial_independence_and_openness",
+      "anchors": [136, 137, 139],
+      "triggers": ["sudya", "oshkoralik", "yopiq shakl", "tarjimon", "ona tili"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [138],
+      "companion_boost": 0.25,
+      "exclude_if": []
+    },
+    {
+      "id": "double_jeopardy_protection",
+      "anchors": [30],
+      "triggers": ["takroran sud", "ayni bir jinoyat", "takroran hukm", "yana sud qilindi"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.56,
+      "companions": [28],
+      "companion_boost": 0.25,
+      "exclude_if": []
+    },
+    {
+      "id": "deputy_status_and_immunity",
+      "anchors": [104],
+      "triggers": ["deputat", "daxlsizlik", "haq to'lanadigan", "pedagogik faoliyat"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.62,
+      "companions": [94, 95],
+      "companion_boost": 0.28,
+      "exclude_if": []
+    },
+    {
+      "id": "political_participation_and_civil_service",
+      "anchors": [36, 37, 38],
+      "triggers": ["jamoatchilik nazorat", "tinch yig'ilish", "davlat xizmat", "miting"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [20, 21, 55],
+      "companion_boost": 0.22,
+      "exclude_if": []
+    },
+    {
+      "id": "state_symbols_and_capital",
+      "anchors": [5, 6],
+      "triggers": ["davlat ramz", "poytaxt", "bayroq", "gerb", "madhiya"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.55,
+      "companions": [154, 110],
+      "companion_boost": 0.28,
+      "exclude_if": []
+    },
+    {
+      "id": "forced_labor_coercion",
+      "anchors": [44],
+      "triggers": ["majburiy mehnat", "aloqador bo'lmagan ish", "majburan jalb"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [42, 52],
+      "companion_boost": 0.20,
+      "exclude_if": []
+    },
+    {
+      "id": "information_and_proportionality",
+      "anchors": [33, 34],
+      "triggers": ["axborot", "so'z erkinlig", "mutanosib", "zarur doira"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [20, 21],
+      "companion_boost": 0.34,
+      "exclude_if": []
+    },
+    {
+      "id": "state_budget_and_oversight",
+      "anchors": [148],
+      "triggers": ["budjet", "davlat budjet"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.52,
+      "companions": [93, 115],
+      "companion_boost": 0.36,
+      "exclude_if": []
     }
   ]
 }

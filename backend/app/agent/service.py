@@ -7,6 +7,7 @@ import time
 from typing import Any, AsyncIterator
 
 from app.agent.llm_client import OllamaClient
+from app.agent.orchestrator import LegalMicroOrchestrator, should_orchestrate
 from app.agent.prompts import DIRECT_SYSTEM_PROMPT, SYSTEM_PROMPT, build_user_prompt
 from app.agent.verifier import ConstitutionalVerifier
 from app.config import Settings, detect_hardware_profile
@@ -37,9 +38,12 @@ class KonstitutsiyaAgentService:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.hw_profile = detect_hardware_profile()
-        self.retriever = ConstitutionalRetriever(settings.root_dir, device=settings.embedding_device)
+        v5_db = settings.root_dir / "data" / "db" / "constitution_only_2026.db"
+        db_path = v5_db if (settings.constitution_only and v5_db.exists()) else None
+        self.retriever = ConstitutionalRetriever(settings.root_dir, device=settings.embedding_device, db_path=db_path)
         self.verifier = ConstitutionalVerifier(settings.root_dir, self.retriever.articles_cache)
         self.llm = OllamaClient(settings.ollama_base_url)
+        self.orchestrator = LegalMicroOrchestrator(self.retriever, self.llm, self.verifier)
         self.available_models: list[str] = []
         self.active_model: str = str(self.hw_profile["recommended_fallback"])
         self.integrity_seal: str = compute_integrity_seal(settings.root_dir, self.active_model)
@@ -96,22 +100,29 @@ class KonstitutsiyaAgentService:
         default_model: str,
         available_models: list[str],
     ) -> str:
-        """Deterministic <1ms complexity router between fast 2B-Q6 and full qwen3:8b."""
+        """Deterministic <1ms complexity router between fast 2B-Q6 and strong direct model."""
         fast_model = "konstitutsiya-uz-ft:2b-q6"
-        if fast_model not in available_models or default_model == fast_model:
-            return default_model
+        strong_model = (
+            "gemma3:12b"
+            if "gemma3:12b" in available_models
+            else ("qwen3:8b" if "qwen3:8b" in available_models else default_model)
+        )
+        # Avoid VRAM reload thrashing when heavy 12B model is pinned on 8GB GPU
+        if strong_model == "gemma3:12b" or fast_model not in available_models:
+            return strong_model
         low_q = normalize_uz(question).lower()
         if "1158" in low_q or "moliya markaz" in low_q:
-            return default_model
+            return strong_model
         q_type = getattr(retrieval, "question_type", "factual")
         clause_count = int(getattr(retrieval, "clause_count", 1))
         if (
             q_type in ("exact_article", "direct_article", "structural")
             and clause_count <= 1
             and len(question.split()) <= 12
+            and not any(k in low_q for k in ("1992", "eski", "mumkinmi", "emas", "taqiq", "cheklov"))
         ):
             return fast_model
-        return default_model
+        return strong_model
 
     async def ask(
         self,
@@ -136,15 +147,31 @@ class KonstitutsiyaAgentService:
                 "integrity_seal": self.integrity_seal,
             }
         retrieval_query = self._build_retrieval_query(question, history)
-        retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
+        is_multi_issue_q = len(retrieval_query) >= 200 or retrieval_query.count("?") >= 2 or retrieval_query.count(".") >= 2
+        top_k = max(self.settings.max_context_articles, 7) if is_multi_issue_q else self.settings.max_context_articles
+        retrieval = self.retriever.retrieve(retrieval_query, top_k=top_k)
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
+        if not is_direct and "2b" in model.lower() and not history and should_orchestrate(question, retrieval):
+            orch_res = await self.orchestrator.run(question, model, retrieval)
+            return {
+                **orch_res,
+                "latency_ms": round((time.perf_counter() - t0) * 1000),
+                "model_used": model,
+                "offline_locked": AirGapEnforcer.is_enabled(),
+                "integrity_seal": self.integrity_seal,
+            }
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
+        num_predict = (
+            (880 if is_multi_issue_q else 600)
+            if is_direct
+            else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
+        )
 
-        llm_res = await self.llm.chat(model, sys_prompt, user_prompt, history=history)
-        verification = self.verifier.verify(llm_res["content"], question, retrieval)
+        llm_res = await self.llm.chat(model, sys_prompt, user_prompt, num_predict=num_predict, history=history)
+        verification = self.verifier.verify(llm_res["content"], question, retrieval, constitution_only=self.settings.constitution_only)
 
         # Single fast deterministic repair pass if an invalid article or 1992 trap was caught
         if verification.needs_repair:
@@ -153,8 +180,8 @@ class KonstitutsiyaAgentService:
                 f"DIQQAT, TUZATISH TALAB ETILADI: {verification.repair_reason}\n"
                 f"Faqat yuqoridagi KONSTITUTSIYA KONTEKSTIdagi moddalarga tayanib qayta to‘g‘ri javob yoz."
             )
-            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, history=history)
-            verification = self.verifier.verify(llm_res["content"], question, retrieval)
+            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, num_predict=num_predict, history=history)
+            verification = self.verifier.verify(llm_res["content"], question, retrieval, constitution_only=self.settings.constitution_only)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
         return {
@@ -203,12 +230,37 @@ class KonstitutsiyaAgentService:
             }
             return
         retrieval_query = self._build_retrieval_query(question, history)
-        retrieval = self.retriever.retrieve(retrieval_query, top_k=self.settings.max_context_articles)
+        is_multi_issue_q = len(retrieval_query) >= 200 or retrieval_query.count("?") >= 2 or retrieval_query.count(".") >= 2
+        top_k = max(self.settings.max_context_articles, 7) if is_multi_issue_q else self.settings.max_context_articles
+        retrieval = self.retriever.retrieve(retrieval_query, top_k=top_k)
         if not model_override and self.settings.enable_dual_router:
             model = self._select_routed_model(question, retrieval, model, self.available_models)
         is_direct = "-ft:" not in model
+        if not is_direct and "2b" in model.lower() and not history and should_orchestrate(question, retrieval):
+            yield {
+                "event": "context",
+                "question_type": retrieval.question_type,
+                "retrieval_ms": retrieval.latency_ms,
+                "candidate_articles": [a.article_number for a in retrieval.articles],
+            }
+            orch_res = await self.orchestrator.run(question, model, retrieval)
+            yield {"event": "token", "token": orch_res["answer"]}
+            yield {
+                "event": "done",
+                **orch_res,
+                "latency_ms": round((time.perf_counter() - t0) * 1000),
+                "model_used": model,
+                "offline_locked": AirGapEnforcer.is_enabled(),
+                "integrity_seal": self.integrity_seal,
+            }
+            return
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
+        num_predict = (
+            (880 if is_multi_issue_q else 600)
+            if is_direct
+            else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
+        )
 
         yield {
             "event": "context",
@@ -219,20 +271,20 @@ class KonstitutsiyaAgentService:
 
         collected: list[str] = []
         gen_t0 = time.perf_counter()
-        async for tok in self.llm.stream_chat(model, sys_prompt, user_prompt, history=history):
+        async for tok in self.llm.stream_chat(model, sys_prompt, user_prompt, num_predict=num_predict, history=history):
             collected.append(tok)
             yield {"event": "token", "token": tok}
         gen_sec = max(0.05, time.perf_counter() - gen_t0)
 
         raw_full = "".join(collected)
-        verification = self.verifier.verify(raw_full, question, retrieval)
+        verification = self.verifier.verify(raw_full, question, retrieval, constitution_only=self.settings.constitution_only)
         if verification.needs_repair:
             repair_prompt = (
                 f"{user_prompt}\n\nDIQQAT, TUZATISH: {verification.repair_reason}\n"
                 f"Faqat KONTEKSTdagi amaldagi 2026 moddalariga tayanib javob yoz."
             )
-            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, history=history)
-            verification = self.verifier.verify(llm_res["content"], question, retrieval)
+            llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, num_predict=num_predict, history=history)
+            verification = self.verifier.verify(llm_res["content"], question, retrieval, constitution_only=self.settings.constitution_only)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
         approx_tok_s = round(max(1, len(raw_full.split())) * 1.6 / gen_sec, 1)
