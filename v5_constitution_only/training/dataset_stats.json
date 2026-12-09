@@ -1,0 +1,10 @@
+{
+  "train_count": 258,
+  "val_count": 30,
+  "pool_filtered_total": 300,
+  "by_skill_pool": {
+    "polarity_trap": 13,
+    "multi_issue": 29,
+    "norm_and_case": 258
+  }
+}
