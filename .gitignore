@@ -16,10 +16,18 @@ models/
 
 # Databases & Runtime Raw Caches
 data/db/*.db
+!data/db/constitution_only_2026.db
 data/db/*.db-wal
 data/db/*.db-shm
 data/raw/*.pdf
 data/raw/*.html
+
+# V5.0 heavy training checkpoints (keep JSONL datasets, ignore binary weights)
+v5_constitution_only/training/lora_v5_4b/
+v5_constitution_only/training/lora_v5_4b_stress/
+v5_constitution_only/training/merged_v5_4b/
+v5_constitution_only/training/gguf/
+backups/
 
 # Frontend Node Modules
 node_modules/
