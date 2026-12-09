@@ -93,7 +93,7 @@ class OllamaClient:
                 "top_p": 0.85,
                 "top_k": 20,
                 "repeat_penalty": 1.10,
-                "num_ctx": 5120,
+                "num_ctx": 6144,
                 "num_predict": num_predict,
             },
         }
@@ -129,7 +129,7 @@ class OllamaClient:
                 "top_p": 0.85,
                 "top_k": 20,
                 "repeat_penalty": 1.10,
-                "num_ctx": 5120,
+                "num_ctx": 6144,
                 "num_predict": num_predict,
             },
         }

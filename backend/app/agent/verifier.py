@@ -47,7 +47,8 @@ class ConstitutionalVerifier:
             javob = m_j.group(1).strip()
         else:
             # Strip partial/unclosed tags if model finished without </javob> or emitted stray /javob>
-            javob = _TAHLIL_RE.sub("", raw_text)
+            stripped = _TAHLIL_RE.sub("", raw_text).strip()
+            javob = stripped if len(stripped) >= 80 else raw_text
         javob = _STRAY_TAG_RE.sub("", javob).strip()
 
         # Strip any accidental CJK/foreign tokens
@@ -55,7 +56,13 @@ class ConstitutionalVerifier:
         tahlil = _CJK_RE.sub("", tahlil).strip()
         return tahlil, javob
 
-    def verify(self, raw_llm_output: str, question: str, retrieval: RetrievalResult) -> VerificationResult:
+    def verify(
+        self,
+        raw_llm_output: str,
+        question: str,
+        retrieval: RetrievalResult,
+        constitution_only: bool = False,
+    ) -> VerificationResult:
         tahlil, javob = self.parse_xml_blocks(raw_llm_output)
         norm_q = normalize_query_uz(question).lower()
         norm_ans = normalize_uz(javob)
@@ -145,10 +152,10 @@ class ConstitutionalVerifier:
             elif not denying_nonexistent:
                 invalid_cited.append(num)
 
-        # Detect ungrounded external code citations ONLY when supplementary_notes exist and never mentioned that code
+        # Detect ungrounded external code citations when supplementary_notes exist OR strict constitution_only mode is enabled
         unrequested_ext_codes: list[str] = []
-        if not asks_external_code and not asks_moliya_special and retrieval.supplementary_notes:
-            notes_low = " ".join(retrieval.supplementary_notes).lower()
+        if not asks_external_code and not asks_moliya_special and (constitution_only or retrieval.supplementary_notes):
+            notes_low = " ".join(retrieval.supplementary_notes or []).lower()
             ext_code_pat = re.compile(
                 r"\b([A-Za-zO‘o‘G‘g‘ʻʼ']+\s+kodeks(?:i|ining)?\s+\d+(?:-\d+)?\s*-\s*modda\w*)",
                 flags=re.I,

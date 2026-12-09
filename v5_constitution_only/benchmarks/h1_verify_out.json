@@ -1,0 +1,22 @@
+[
+  {
+    "index": 1,
+    "question": "O‘zbekiston Respublikasi Konstitutsiyasining 109-moddasi birinchi qismi 24¹-bandiga ko‘ra Prezident Administratsiyasini shakllantirish va uning Rahbarini tayinlash tartibi qanday?",
+    "model": "gemma3:12b",
+    "wall_ms": 22511.8,
+    "tokens_per_sec": 10.9,
+    "retrieved_articles": [
+      109,
+      106,
+      105,
+      107,
+      108
+    ],
+    "cited_articles": [
+      109
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Huquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasining 109-modda, 24¹-band."
+  }
+]

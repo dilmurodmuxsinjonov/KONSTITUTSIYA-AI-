@@ -220,6 +220,26 @@
       "companions": [42, 52],
       "companion_boost": 0.20,
       "exclude_if": []
+    },
+    {
+      "id": "information_and_proportionality",
+      "anchors": [33, 34],
+      "triggers": ["axborot", "so'z erkinlig", "mutanosib", "zarur doira"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.48,
+      "companions": [20, 21],
+      "companion_boost": 0.34,
+      "exclude_if": []
+    },
+    {
+      "id": "state_budget_and_oversight",
+      "anchors": [148],
+      "triggers": ["budjet", "davlat budjet"],
+      "min_trigger_hits": 1,
+      "anchor_boost": 0.52,
+      "companions": [93, 115],
+      "companion_boost": 0.36,
+      "exclude_if": []
     }
   ]
 }

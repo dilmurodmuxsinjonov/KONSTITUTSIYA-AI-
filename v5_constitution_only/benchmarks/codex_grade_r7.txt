@@ -1,0 +1,73 @@
+**R7 natijasi — 85/100. To‘g‘ri — 7 ta, Chala — 3 ta, Xato — 0 ta.**
+
+Baholar `canonical.jsonl` dagi 2026-yilgi Konstitutsiya matni, jumladan O‘RQ-1158 tahriri asosida qo‘yildi. V2-Lite bo‘yicha 7 × 1 + 3 × 0,5 = 8,5/10.
+
+| Savol | Baho | Kanonik matnga asoslangan izoh |
+|---|---|---|
+| Q1 | To‘g‘ri · 1 | 53-modda. Ilmiy, texnikaviy va badiiy ijod erkinligi to‘liq sanalgan. |
+| Q2 | To‘g‘ri · 1 | 40-modda. Ariza, taklif va shikoyat to‘g‘ri ko‘rsatilgan. |
+| Q3 | Chala · 0,5 | 44-modda. Sud qarori bilan tayinlangan jazoni ijro etish va bolalar mehnatining taqiqlangan shakllari to‘g‘ri berilgan. «Taqiqlanmaydi» sarlavhasi ostidagi «qonunda nazarda tutilgan boshqa hollardan tashqari» iborasi ikkinchi istisnoni teskari ifodalaydi. Qonunda nazarda tutilgan boshqa hollar ham taqiqdan mustasno. |
+| Q4 | To‘g‘ri · 1 | 50–51-moddalar. Umumiy o‘rta va boshlang‘ich professional ta’lim bepul, umumiy o‘rta ta’lim majburiy. Fuqarolar davlat ta’lim tashkilotlarida tanlov asosida davlat hisobidan oliy ma’lumot olishi mumkin. |
+| Q5 | To‘g‘ri · 1 | 76–77-moddalar. Nikohning uch asosi hamda farzandni voyaga yetguniga qadar boqish, tarbiyasi, ta’limi va kamoloti haqida g‘amxo‘rlik qilish majburiyatlari berilgan. |
+| Q6 | To‘g‘ri · 1 | 31-modda. Xato tug‘ilgan sanani tuzatish va qonunga xilof yig‘ilgan ma’lumotlarni yo‘q qilish talab qilinishi mumkin. 55-moddaga havola sud orqali himoyalanish huquqiga mos. |
+| Q7 | To‘g‘ri · 1 | 63-modda. Qonun bilan belgilanmagan yig‘imni talab qilish ham, uni to‘lamaganlik sababli konstitutsiyaviy huquqni amalga oshirishga to‘sqinlik qilish ham to‘g‘ri baholangan. |
+| Q8 | To‘g‘ri · 1 | 155-modda. Sakkiz oy olti oylik muddatdan oshadi. Rad etilgan taklifni o‘n oyda qayta kiritish uchun bir yillik muddat hali o‘tmagan. |
+| Q9 | Chala · 0,5 | 15 va 131-moddalar. Rejim uchun konstitutsiyaviy qonun kerakligi to‘g‘ri. Ixtisoslashgan sud baholanmagan. Bunday sud tuzilishi mumkin, uning faoliyatini esa konstitutsiyaviy qonun belgilashi kerak. Favqulodda sud taqiqi 131-moddada, javobda 132-moddaga nisbat berilgan. Konstitutsiyaning oliy yuridik kuchi va bevosita amal qilishi shu hududda ham to‘liq tatbiq etiladi. Javobdagi konstitutsiyaviy qonun bilan «ko‘rib chiqilishi mumkin» degan izoh asossiz. |
+| Q10 | Chala · 0,5 | 20, 33 va 34-moddalar. Qonuniy asos yo‘qligi to‘g‘ri aniqlangan. Jamoat tartibi konstitutsiyaviy maqsad sifatida tan olingan, ammo javob keyin qonuniy asos yo‘qligini maqsad aniqlanmagani bilan chalkashtirgan. Barcha axborotni qamragan taqiq nega zarur doiradan chiqishi va mutanosiblikka javob bermasligi alohida tahlil qilinmagan. Qaror bilan tanishtirish majburiyati to‘g‘ri qo‘llangan, lekin 34-modda bu imkoniyatni **har kimga** kafolatlaydi. |
+
+### Round 8 — Constitution-Only
+
+```json
+[
+  {
+    "index": 1,
+    "level": "L1",
+    "question": "Konstitutsiyaning 5-moddasida O‘zbekiston Respublikasining qaysi davlat ramzlari sanab o‘tilgan?"
+  },
+  {
+    "index": 2,
+    "level": "L1",
+    "question": "Konstitutsiyaning 12-moddasiga ko‘ra, O‘zbekistonda ijtimoiy hayot nimalarning xilma-xilligi asosida rivojlanadi?"
+  },
+  {
+    "index": 3,
+    "level": "L2",
+    "question": "Konstitutsiyaning 17 va 18-moddalarida davlatlar o‘rtasidagi nizolarni hal etish uchun qanday prinsip belgilangan va O‘zbekiston davlatlararo tuzilmalarga kirish yoki ulardan chiqishda nimalarni hisobga oladi?"
+  },
+  {
+    "index": 4,
+    "level": "L2",
+    "question": "67-moddaga ko‘ra, tadbirkorlar o‘z faoliyati yo‘nalishlarini qanday tanlaydi va monopol faoliyat qanday tartibga solinadi?"
+  },
+  {
+    "index": 5,
+    "level": "L2",
+    "question": "72-moddaga ko‘ra, davlat nodavlat notijorat tashkilotlariga jamiyat hayotida ishtirok etish uchun qanday imkoniyat yaratishi kerak va o‘zaro aralashmaslik qoidasi qaysi ikki yo‘nalishda amal qiladi?"
+  },
+  {
+    "index": 6,
+    "level": "L3",
+    "question": "Davlat muassasasi shaxsga ma’lum bir dinga e’tiqod qilishni yoki barcha diniy e’tiqodidan voz kechishni buyurdi. 35-modda asosida har ikki talabga baho bering."
+  },
+  {
+    "index": 7,
+    "level": "L3",
+    "question": "Vazirlar Mahkamasi Oliy Majlis roziligisiz viloyat chegarasini o‘zgartirish va yangi tuman tashkil etish haqida qaror chiqardi. 84-modda bo‘yicha har ikki qaror uchun kimning roziligi talab etiladi?"
+  },
+  {
+    "index": 8,
+    "level": "L3",
+    "question": "Saylov huquqiga ega 105 ming nafar fuqaro qonunchilik taklifini bevosita Senatga kiritdi. 98-modda bo‘yicha fuqarolar soni yetarlimi, ular qanday turdagi hujjatni kiritishga haqli va uni qaysi palataga yuborishi kerak?"
+  },
+  {
+    "index": 9,
+    "level": "L4",
+    "question": "Viloyat hokimi viloyat prokurorini uch yilga tayinladi va unga muayyan ish bo‘yicha majburiy ko‘rsatma berdi. Prokuror vakolat muddati davomida siyosiy partiya a’zoligini ham davom ettirdi. 144 va 145-moddalar asosida tayinlov vakolati, muddat, ko‘rsatma hamda a’zolikning har biriga baho bering."
+  },
+  {
+    "index": 10,
+    "level": "L4",
+    "question": "Vazirlar Mahkamasi Davlat budjetini o‘zi qabul qildi, uning ijrosi tartib-taomillarini yopiq olib borishni belgiladi hamda fuqarolar va fuqarolik jamiyati institutlarining jamoatchilik nazoratini rad etdi. Konstitutsiyaga ko‘ra budjetni kimning taqdimiga binoan qaysi organ qabul qiladi, budjet jarayoniga qaysi prinsiplar tatbiq etiladi va jamoatchilik nazorati qaysi bosqichlarni qamrab oladi?"
+  }
+]
+```

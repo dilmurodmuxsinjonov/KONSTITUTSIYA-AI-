@@ -1,0 +1,215 @@
+[
+  {
+    "index": 1,
+    "question": "Konstitutsiyaning 53-moddasiga ko‘ra, ijodning qaysi turlari erkinligi kafolatlanadi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 8172.1,
+    "tokens_per_sec": 42.5,
+    "retrieved_articles": [
+      53,
+      55,
+      65,
+      33,
+      79
+    ],
+    "cited_articles": [
+      53
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiya 53-moddasiga ko‘ra, ijodning ilmiy, texnikaviy va badiiy turlari erkinligi kafolatlanadi.\n\nDalil: E001 | UZ_CONSTITUTION | 53-modda."
+  },
+  {
+    "index": 2,
+    "question": "Konstitutsiyaning 40-moddasida murojaatning qaysi uch shakli ko‘rsatilgan?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 5185.3,
+    "tokens_per_sec": 41.8,
+    "retrieved_articles": [
+      40,
+      109,
+      55,
+      133,
+      154
+    ],
+    "cited_articles": [
+      40
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaning 40-moddasiga ko‘ra, har kim bevosita oʻzi va boshqalar bilan birgalikda davlat organlariga hamda tashkilotlariga, fuqarolarning oʻzini oʻzi boshqarish organlariga, mansabdor shaxslarga yoki xalq vakillariga arizalar, takliflar va shikoyatlar bilan murojaat qilish huquqiga ega."
+  },
+  {
+    "index": 3,
+    "question": "Konstitutsiya majburiy mehnat taqiqidan qaysi istisnolarni nazarda tutadi va bolalar mehnatining qanday shakllarini taqiqlaydi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 5775.7,
+    "tokens_per_sec": 43.8,
+    "retrieved_articles": [
+      44,
+      42,
+      43,
+      78,
+      52
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiya majburiy mehnat taqiqidan qo‘shimcha istisnoni nazarda tutadi. Shu istisnolardan biri — bolalar mehnatining bolaning sogʻligʻiga, xavfsizligiga, axloqiga, aqliy va jismoniy rivojlanishiga xavf soluvchi shakllari taqiqlanadi.\n\nBolalarning mehnati uchun qonunda belgilangan eng kam miqdoridan kam boʻlmagan tarzda adolatli haq olish huquqiga ega."
+  },
+  {
+    "index": 4,
+    "question": "Konstitutsiya qaysi ta’lim turlarini bepul kafolatlaydi, qaysi ta’lim majburiy va fuqarolar qanday shartlarda davlat hisobidan oliy ma’lumot olishi mumkin?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 6434.9,
+    "tokens_per_sec": 43.3,
+    "retrieved_articles": [
+      50,
+      57,
+      115,
+      51,
+      44
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiya bo'yicha bepul kafolatlangan ta'lim turlari umumiy o'rta ta'lim va boshlang'ich professional ta'limdir. Umumiy o'rta ta'lim majburiydir.\n\nFuqarolar davlat ta'lim tashkilotlarida tanlov asosida davlat hisobidan oliy ma'lumot olishga haqlidirlar."
+  },
+  {
+    "index": 5,
+    "question": "Konstitutsiyaga ko‘ra nikoh nimalarga asoslanadi va ota-onalar hamda ularning o‘rnini bosuvchi shaxslar farzandlari voyaga yetguniga qadar qanday majburiyatlarni bajarishi kerak?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 6395.9,
+    "tokens_per_sec": 42.5,
+    "retrieved_articles": [
+      76,
+      78,
+      77,
+      42,
+      93
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Ota-onalar va ularning oʻrnini bosuvchi shaxslar farzandlarini voyaga yetguniga qadar boqish, tarbiyalash, taʼlim olishi, sogʻlom, toʻlaqonli va har tomonlama kamol topishi xususida gʻamxoʻrlik qilishga majburdirlar. Nikoh Oʻzbekiston xalqining anʼanaviy oilaviy qadriyatlariga, nikohlanuvchilarning ixtiyoriy roziligiga va teng huquqliligiga asoslanadi."
+  },
+  {
+    "index": 6,
+    "question": "Tashkilot shaxsga doir ma’lumotlarida uning tug‘ilgan sanasini xato ko‘rsatgan va qonunga xilof yo‘l bilan yig‘ilgan boshqa ma’lumotlarini ham saqlamoqda. Shaxs har bir holatda Konstitutsiyaga ko‘ra nimani talab qilishi mumkin?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 15034.9,
+    "tokens_per_sec": 41.3,
+    "retrieved_articles": [
+      31,
+      55,
+      133,
+      40,
+      41,
+      33,
+      109
+    ],
+    "cited_articles": [
+      31,
+      55
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Shaxs tug‘ilgan sanasini xato ko‘rsatgan ma’lumotlardan to‘xtalish va boshqa qonunga xilof yo‘l bilan yig‘ilgan ma’lumotlardan chiqarilish huquqiga ega. Har kim oʻz shaxsiga doir maʼlumotlarning himoya qilinishi huquqiga, shuningdek notoʻgʻri maʼlumotlarning tuzatilishini, oʻzi toʻgʻrisida qonunga xilof yoʻl bilan toʻplangan yoki huquqiy asoslarga ega boʻlmay qolgan maʼlumotlarning yoʻq qilinishini talab qilish huquqiga ega (Konstitutsiya 31-moddasi). Har kimga buzilgan huquq va erkinliklarini tiklash uchun uning ishi qonunda belgilangan muddatlarda vakolatli, mustaqil hamda xolis sud tomonidan koʻrib chiqilishi huquqi kafolatlanadi (Konstitutsiya 55-moddasi)."
+  },
+  {
+    "index": 7,
+    "question": "Vakolatli organ qonunda belgilanmagan yig‘imni to‘lashni talab qildi va to‘lamagan fuqarolarning konstitutsiyaviy huquqdan foydalanishiga to‘sqinlik qildi. Konstitutsiyadagi yig‘imlarga oid talablar asosida ikkala harakatga baho bering.",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 22880.5,
+    "tokens_per_sec": 41.4,
+    "retrieved_articles": [
+      63,
+      55,
+      38,
+      96,
+      128,
+      34,
+      93
+    ],
+    "cited_articles": [
+      63,
+      55
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "Eski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatma. Savol matniga to‘g‘ri moddani topish uchun 1–2 daqiqa vaqtga aniq ravonlikka ega bo‘lish kerak.\n\nKo‘rsatilgan savol matnining asosiy mazmunini ko‘rib chiqishda, birinchi bor 'yigʻim' so‘zi O‘zbekiston Respublikasi Konstitutsiyasining 63-moddasiga tegishli ekanligi aniqlanadi. Savol matnida 'to‘lamagan fuqarolarning konstitutsiyaviy huquqdan foydalanishiga to‘sqinlik qildi' deyilgan, bu O‘zbekiston Respublikasi Konstitutsiyasining 55-moddasidagi 'fuqarolar oʻz huquqlari va erkinliklarini sud orqali himoya qilishga haqli' va 'buzilgan huquqlarini tiklash uchun sudga shikoyat qilish huquqi'ni anglatadi.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatma. Savol matniga to‘g‘ri moddani topish uchun 1–2 daqiqa vaqtga aniq ravonlikka ega bo‘lish kerak.\n\nKo‘rsatilgan savol matnining asosiy mazmunini ko‘rib chiqishda, birinchi bor 'yigʻim' so‘zi O‘zbekiston Respublikasi Konstitutsiyasining 63-moddasiga tegishli ekanligi aniqlanadi. Savol matnida 'to‘lamagan fuqarolarning konstitutsiyaviy huquqdan foydalanishiga to‘sqinlik qildi' deyilgan, bu O‘zbekiston Respublikasi Konstitutsiyasining 55-moddasidagi 'fuqarolar oʻz huquqlari va erkinliklarini sud orqali himoya qilishga haqli' va 'buzilgan huquqlarini tiklash uchun sudga shikoyat qilish huquqi'ni anglatadi.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatma. Savol matniga to‘g‘ri moddani topish uchun 1–2 daqiqa vaqtga aniq ravonlikka ega bo‘lish kerak.\n\nKo‘rsatilgan savol matnining asosiy mazmunini ko‘rib chiqishda, birinchi bor 'yigʻim' so‘zi O‘zbekiston Respublikasi Konstitutsiyasining 63-moddasiga tegishli ekanligi aniqlanadi. Savol matnida 'to‘lamagan fuqarolarning konstitutsiyaviy huquqdan foydalanishiga to‘sqinlik qildi' deyilgan, bu O‘zbekiston Respublikasi Konstitutsiyasining 55-moddasidagi 'fuqarolar oʻz huquqlari va erkinliklarini sud orqali himoya qilishga haqli' va 'buzilgan huquqlarini tiklash uchun sudga shikoyat qilish huquqi'ni anglatadi.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dal"
+  },
+  {
+    "index": 8,
+    "question": "Konstitutsiyani o‘zgartirish taklifi kiritilganidan sakkiz oy o‘tib Oliy Majlis shu taklif bo‘yicha konstitutsiyaviy qonun qabul qilmoqchi. Shu bilan birga, avval rad etilgan boshqa taklif rad etilganidan o‘n oy o‘tib qayta kiritildi. 155-moddadagi muddatlar asosida ikkala holatga baho bering.",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 24449.4,
+    "tokens_per_sec": 38.9,
+    "retrieved_articles": [
+      155,
+      154,
+      1,
+      99,
+      93,
+      118,
+      15
+    ],
+    "cited_articles": [
+      155,
+      1
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "O‘zbekiston Respublikasi Konstitutsiyasining 155-moddasiga ko‘ra, Oliy Majlis tegishli taklif kiritilgandan keyin olti oy mobaynida konstitutsiyaviy qonun qabul qilishi mumkin. Savolga aynan bir taklif uchun 155-modda va uning boshqa bandlariga tegishli.\n\nO‘zbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari umumiy sonining kamida uchdan ikki qismidan iborat koʻpchiligi tomonidan qabul qilingan konstitutsiyaviy qonun yoki O‘zbekiston Respublikasining referendumi bilan kiritiladi (E002-modda). Ushbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nO‘zbekiston Respublikasi Oliy Majlisi tegishli taklif kiritilgandan keyin olti oy mobaynida Konstitutsiyaga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida keng va har taraflama muhokamani hisobga olgan holda konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, taklif bir yil oʻtgandan keyingina qayta kiritilishi mumkin (E001-modda).\n\nAvval rad etilgan boshqa taklif rad etilganidan o‘n oy o‘tib qayta kiritildi. Savolga aynan bir taklif uchun 155-modda va uning boshqa bandlariga tegishli.\n\nO‘zbekiston Respublikasi Oliy Majlisining Qonunchilik palatasi deputatlari umumiy sonining kamida uchdan ikki qismidan iborat koʻpchiligi tomonidan qabul qilingan konstitutsiyaviy qonun yoki O‘zbekiston Respublikasining referendumi bilan kiritiladi (E002-modda). Ushbu Konstitutsiya 1-moddasining va ushbu modda ikkinchi qismining qoidalari qayta koʻrib chiqilishi mumkin emas.\n\nO‘zbekiston Respublikasi Oliy Majlisi tegishli taklif kiritilgandan keyin olti oy mobaynida Konstitutsiyaga oʻzgartirish va qoʻshimchalar kiritish toʻgʻrisida keng va har taraflama muhokamani hisobga olgan holda konstitutsiyaviy qonun qabul qilishi mumkin. Agar Oʻzbekiston Respublikasi Oliy Majlisi Konstitutsiyani oʻzgartirish toʻgʻrisidagi taklifni rad etsa, takl"
+  },
+  {
+    "index": 9,
+    "question": "Alohida hududda oddiy qonun bilan maxsus huquqiy rejim joriy etildi. Shu hududda faoliyat tartibi idoraviy hujjat bilan belgilanadigan ixtisoslashgan sud hamda vaqtinchalik favqulodda sud tuzish rejalashtirildi. O‘RQ-1158 tahriridagi konstitutsiyaviy normalar asosida rejimni joriy etish shakliga va har ikki sudga baho bering. Hududda Konstitutsiyaning yuridik kuchi va bevosita amal qilishi qanday qo‘llanadi?",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 17470.4,
+    "tokens_per_sec": 40.4,
+    "retrieved_articles": [
+      15,
+      131,
+      134,
+      133,
+      132,
+      135,
+      136
+    ],
+    "cited_articles": [],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Eski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savol matnini ko‘chirma va yetarli fakt/dalil yo‘q bo‘lsa aniq ayt.\n\nHududda Konstitutsiya normalalariga muvofiq maxsus huquqiy rejim oʻrnatilgan, shu jihatdan Oʻzbekiston Respublikasi Konstitutsiyaviy Qonuni bilan belgilangan ixtisoslashgan sudlar tuzilishi mumkin. Favqulodda sudlar tuzishga yoʻl qoʻyilmaydi.\n\nO‘RQ-1158 tahriridagi konstitutsiyaviy normala asosida hududda faoliyat tartibi idoraviy hujjat bilan belgilanadigan ixtisoslashgan sud hamda vaqtinchalik favqulodda sud tuzish rejalashtirildi. Sudlar mustaqil, faqat Konstitutsiya va qonunga boʻysunadilar. Sudyalar daxlsizdir."
+  },
+  {
+    "index": 10,
+    "question": "Davlat organi jamoat tartibini ta’minlashni vaj qilib, qonunda asos ko‘rsatmasdan muayyan mavzudagi barcha axborotni izlash, olish va tarqatishni chekladi. Organ mazkur cheklov bevosita daxldor bo‘lgan shaxsga qaror bilan tanishish imkonini ham bermadi. Konstitutsiya asosida cheklovning qonuniy asosi, maqsadi, zarur doirasi va mutanosibligini hamda qaror bilan tanishish imkoniga oid organ majburiyatini tahlil qiling.",
+    "model": "konstitutsiya-uz-v5:4b",
+    "wall_ms": 23618.2,
+    "tokens_per_sec": 40.4,
+    "retrieved_articles": [
+      33,
+      115,
+      127,
+      111,
+      70,
+      34,
+      31
+    ],
+    "cited_articles": [
+      33,
+      34,
+      31
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "Eski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilimni huquqiy dalil sifatida ishlatilmadi. Savolga aynan E001 (33-modda), E006 (34-modda) va E007 (31-modda) dalillari mos kelgan.\n\nEski tahrir, boshqa qonun, kodeks, sharh yoki yodlangan bilim"
+  }
+]

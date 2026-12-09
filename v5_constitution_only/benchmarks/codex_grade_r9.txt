@@ -1,0 +1,14 @@
+**9-raund, Gemma 3 12B — 85/100.** To‘g‘ri — 7 ta, Chala — 3 ta, Xato — 0 ta. V2-Lite bo‘yicha 8,5/10 ball. Baholashda savolga daxldor huquqiy mazmun hisobga olindi. [Kanonik matn](/D:/model10101/v5_constitution_only/data/canonical.jsonl)
+
+| Savol | Baho | Kanonik asos va izoh |
+|---|---|---|
+| Q1 | To‘g‘ri (1) | 6-modda. Poytaxt Toshkent shahri. |
+| Q2 | To‘g‘ri (1) | 62-modda. Fuqarolar atrof tabiiy muhitga ehtiyotkorona munosabatda bo‘lishi shart. |
+| Q3 | To‘g‘ri (1) | 4-modda. Davlat tili o‘zbek tili. Davlat millat va elatlarning tillari, urf-odatlari va an’analari hurmat qilinishini ta’minlaydi hamda ularning rivojlanishi uchun sharoit yaratadi. |
+| Q4 | To‘g‘ri (1) | 46-modda. Ijtimoiy ta’minot huquqi kafolatlangan barcha hollar va quyi chegara — rasman belgilangan eng kam iste’mol xarajatlari — to‘g‘ri berilgan. |
+| Q5 | To‘g‘ri (1) | 61-modda. Tarixiy, ma’naviy, madaniy, ilmiy va tabiiy meros to‘liq sanalgan. Merosni davlat muhofaza qiladi. |
+| Q6 | Chala (0,5) | 32-modda. Huquq qonuniy asosda turgan chet el fuqarosiga ham tegishli, cheklov esa qonunda belgilangan bo‘lishi kerak. Javob oxirida fuqarolikka tayangan vajni Konstitutsiyaga muvofiq deb xato baholagan. Qonunda cheklov belgilanishi mumkinligining o‘zi bu vajni oqlamaydi. |
+| Q7 | To‘g‘ri (1) | 38-modda. Tadbirni to‘xtatish yoki taqiqlashga faqat xavfsizlik nuqtayi nazaridan yo‘l qo‘yiladi. Yig‘ilish mavzusini ma’qullamaslik asosida qo‘yilgan taqiq Konstitutsiyaga zid. |
+| Q8 | To‘g‘ri (1) | 127-modda. Yig‘in davlat hokimiyati organlari tizimiga kirmaydigan o‘zini o‘zi boshqarish organi. Raisni yig‘in saylaydi. |
+| Q9 | Chala (0,5) | 138–139-moddalar. Ishtirokchining har ikki huquqi va sud hujjatining majburiyligi to‘g‘ri yoritilgan. Tilga oid banddagi «Bu Konstitutsiyaning 139-moddasiga zid» jumlasi noaniq. Mahalliy ko‘pchilik tilida ish yuritishga ruxsat bor. Buzilish ishtirokchining tarjimon orqali materiallar bilan to‘la tanishish va sudda ona tilida so‘zlash huquqlari ta’minlanmaganidadir. Sud ishini qonunga muvofiq boshqa tilda ham yuritish mumkinligi tushirib qoldirilgan. |
+| Q10 | Chala (0,5) | 93-moddaning 20-bandi, 102–103-moddalar. Qo‘shma qaror va deputatlar bilan senatorlardan tenglik asosida maxsus komissiya tuzish talabi to‘g‘ri. Javob 102-moddadagi umumiy komissiya tuzish vakolati o‘z-o‘zicha yetarli emasligini va parlament tekshiruvi uchun 103-moddadagi maxsus tartib qo‘llanishini ochiq tushuntirmagan. |

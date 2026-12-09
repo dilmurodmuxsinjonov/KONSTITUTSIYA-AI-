@@ -1,0 +1,59 @@
+## V2-Lite natijalari
+
+20 ta javob 2026-yilgi Konstitutsiyaning 1–155-moddalari va O‘RQ-1158 o‘zgartirishlari kiritilgan kanonik matn asosida tekshirildi. Har bir To‘g‘ri javob 1 ball, Chala javob 0,5 ball, Xato javob 0 ball oldi. Raund bo‘yicha yig‘indi 10 ga ko‘paytirildi. Savolga daxldor huquqiy xato yoki ichki ziddiyat bo‘lsa, qisman to‘g‘ri javobga 0,5 ball berildi. [Kanonik matn](D:/model10101/v5_constitution_only/data/canonical.jsonl)
+
+| Raund | Avvalgi ball | V2 ball | Farq | V2 To‘g‘ri | V2 Chala | V2 Xato |
+|---|---:|---:|---:|---:|---:|---:|
+| R7 | 85/100 | **80/100** | −5 | 6 | 4 | 0 |
+| R8 | 90/100 | **90/100** | 0 | 8 | 2 | 0 |
+
+Avvalgi R7 da 7 ta To‘g‘ri va 3 ta Chala, avvalgi R8 da 8 ta To‘g‘ri va 2 ta Chala javob bo‘lgan. [R7 bahosi](D:/model10101/v5_constitution_only/benchmarks/codex_grade_r7.txt) · [R8 bahosi](D:/model10101/v5_constitution_only/benchmarks/codex_grade_r8.txt)
+
+### R7_v2
+
+| Savol | Baho | Kanonik asos va izoh |
+|---|---|---|
+| Q1 | To‘g‘ri · 1 | 53-modda. Ilmiy, texnikaviy va badiiy ijod erkinligi to‘liq sanalgan. |
+| Q2 | To‘g‘ri · 1 | 40-modda. Ariza, taklif va shikoyat to‘g‘ri ko‘rsatilgan. |
+| Q3 | To‘g‘ri · 1 | 44-modda. Majburiy mehnat taqiqining ikkala istisnosi va bolalar mehnatining taqiqlangan shakllari to‘liq berilgan. |
+| Q4 | To‘g‘ri · 1 | 50–51-moddalar. Bepul va majburiy ta’lim turlari hamda davlat ta’lim tashkilotida tanlov asosida davlat hisobidan oliy ma’lumot olish sharti to‘g‘ri. |
+| Q5 | To‘g‘ri · 1 | 76–77-moddalar. Nikohning uch asosi va farzand voyaga yetguniga qadar boqish, tarbiya, ta’lim va kamolotga oid majburiyatlar to‘liq berilgan. |
+| Q6 | Chala · 0,5 | 31-modda. Noqonuniy yig‘ilgan ma’lumotni yo‘q qilish talabi to‘g‘ri. Xato tug‘ilgan sanani tuzatishni talab qilish huquqi shaxsga tegishli, javob esa bu huquqni tashkilotga nisbat bergan. |
+| Q7 | Chala · 0,5 | 63-modda bo‘yicha ikkala harakat to‘g‘ri baholangan. Qo‘shimcha tahlilda 55-modda konstitutsiyaviy qonun sifatida xato tasniflangan va huquqdan foydalanishga to‘sqinlik qilish huquqni himoya qilish imkoniyati cheklanganiga asossiz tenglashtirilgan. |
+| Q8 | Chala · 0,5 | 155-modda. Sakkiz oy olti oylik muddatdan oshishi to‘g‘ri. Rad etilgan taklifni o‘n oyda qayta kiritish mumkin degan xulosa xato. Bir yil o‘tishi shart. |
+| Q9 | To‘g‘ri · 1 | 15 va 131-moddalar. Maxsus rejim va ixtisoslashgan sud faoliyati uchun konstitutsiyaviy qonun talabi, favqulodda sud taqiqi hamda hududda Konstitutsiyaning oliy yuridik kuchi va bevosita amal qilishi to‘g‘ri yoritilgan. |
+| Q10 | Chala · 0,5 | 20, 21, 33 va 34-moddalar. Qonuniy asos yo‘qligi va qaror bilan tanishtirish majburiyati aniqlangan. Konstitutsiyaviy qonun talabi asossiz qo‘shilgan, jamoat tartibi ruxsat etilgan maqsad ekani aniq baholanmagan, yalpi cheklovning zarur doirasi asoslanmagan. 34-modda kafolati har kimga tegishli. |
+
+### R8_v2
+
+| Savol | Baho | Kanonik asos va izoh |
+|---|---|---|
+| Q1 | To‘g‘ri · 1 | 5-modda. Bayroq, gerb va madhiya to‘liq sanalgan. |
+| Q2 | To‘g‘ri · 1 | 12-modda. Siyosiy institutlar, mafkuralar va fikrlar xilma-xilligi to‘g‘ri ko‘rsatilgan. |
+| Q3 | To‘g‘ri · 1 | 17–18-moddalar. Nizolarni tinch yo‘l bilan hal etish prinsipi hamda davlat va xalqning oliy manfaatlari, farovonlik va xavfsizlik mezonlari berilgan. |
+| Q4 | To‘g‘ri · 1 | 67-modda. Faoliyat yo‘nalishi mustaqil tanlanadi, monopol faoliyat qonun bilan tartibga solinadi va cheklanadi. |
+| Q5 | To‘g‘ri · 1 | 72-modda. Teng huquqiy imkoniyatlar va aralashmaslikning ikkala yo‘nalishi to‘liq berilgan. |
+| Q6 | To‘g‘ri · 1 | 35-modda. Dinga e’tiqod qilishga ham, e’tiqoddan voz kechishga ham majburlash vijdon erkinligiga zid deb to‘g‘ri baholangan. |
+| Q7 | To‘g‘ri · 1 | 84-modda. Viloyat chegarasini o‘zgartirish va tuman tashkil etish uchun Oliy Majlis roziligi kerak. |
+| Q8 | To‘g‘ri · 1 | 98-modda. Saylov huquqiga ega 105 ming fuqaro 100 minglik talabni qanoatlantiradi. Qonunchilik taklifi Qonunchilik palatasiga kiritiladi. |
+| Q9 | Chala · 0,5 | 144–145-moddalar. Besh yillik muddat, majburiy ko‘rsatmaning noqonuniyligi va partiya a’zoligini to‘xtatib turish talabi to‘g‘ri. Viloyat prokurorini Bosh prokuror tayinlashi aytilmagan. 124-modda hokimning o‘zini tayinlashga oid. |
+| Q10 | Chala · 0,5 | 93-modda 9-bandi va 148-modda. Vazirlar Mahkamasi taqdimi, ochiqlik va shaffoflik, shakllantirish hamda ijro ustidan jamoatchilik nazorati to‘g‘ri. Budjetni qabul qilish Qonunchilik palatasi va Senatning birgalikdagi vakolati, javobda faqat Qonunchilik palatasi ko‘rsatilgan. |
+
+### 9-raund savollari
+
+Savollarning mavzulari va asosiy moddalari R7, R8 hamda `holdout_10` bilan solishtirildi. Har bir savolga kanonik matnning o‘zidan javob berish mumkin.
+
+```json
+[
+  {"index": 1, "level": "L1", "question": "Konstitutsiyaning 6-moddasiga ko‘ra, O‘zbekiston Respublikasining poytaxti qaysi shahar?"},
+  {"index": 2, "level": "L1", "question": "62-modda fuqarolarning atrof tabiiy muhitga munosabati bo‘yicha qanday majburiyat belgilaydi?"},
+  {"index": 3, "level": "L2", "question": "4-moddaga ko‘ra, O‘zbekiston Respublikasining davlat tili qaysi va davlat o‘z hududida yashovchi millat va elatlarning tillari, urf-odatlari hamda an’analariga nisbatan qanday majburiyatlarni bajaradi?"},
+  {"index": 4, "level": "L2", "question": "46-modda qaysi hollarda ijtimoiy ta’minot huquqini kafolatlaydi va qonunda belgilangan pensiya, nafaqa hamda boshqa ijtimoiy yordam miqdorining eng quyi chegarasi qaysi ko‘rsatkichga bog‘langan?"},
+  {"index": 5, "level": "L2", "question": "61-moddaga ko‘ra, fuqarolar O‘zbekiston xalqining qaysi turdagi merosini asrab-avaylashi shart va ushbu merosni kim muhofaza qiladi?"},
+  {"index": 6, "level": "L3", "question": "O‘zbekiston hududida qonuniy asosda bo‘lib turgan chet el fuqarosiga boshqa viloyatda yashash joyini tanlash huquqi faqat O‘zbekiston fuqarolariga tegishli ekani aytildi. 32-modda asosida bu vajga va mazkur huquqqa cheklov belgilash shartiga baho bering."},
+  {"index": 7, "level": "L3", "question": "Fuqarolar qonunga muvofiq yig‘ilish tashkil etdi. Hokimiyat organi xavfsizlik bilan bog‘liq sabab ko‘rsatmasdan, yig‘ilish mavzusini ma’qullamagani uchun tadbirni taqiqladi. 38-modda asosida qarorga baho bering."},
+  {"index": 8, "level": "L3", "question": "Tuman hokimligi mahalla fuqarolar yig‘inini davlat hokimiyati organi deb e’lon qildi va yig‘in raisini o‘zi tayinladi. 127-modda asosida yig‘inning maqomi va rais qanday lavozimga kelishini tushuntiring."},
+  {"index": 9, "level": "L4", "question": "Sud muayyan joydagi ko‘pchilik aholi so‘zlashadigan tilda ish yuritmoqda. Shu tilni bilmaydigan ish ishtirokchisiga tarjimon orqali ish materiallari bilan tanishish va sudda ona tilida so‘zlash imkoniyati berilmadi. Keyin davlat tashkiloti o‘ziga taalluqli sud hujjatini bajarish ixtiyoriy ekanini bildirdi. Ish yuritish tili, ishtirokchining har ikki huquqi va tashkilotning vajiga konstitutsiyaviy baho bering."},
+  {"index": 10, "level": "L4", "question": "Jamiyat manfaatlariga tahdid solishi mumkin bo‘lgan voqea yuzasidan Qonunchilik palatasi bir o‘zi parlament tekshiruvini boshlashga qaror qildi va maxsus komissiyani faqat deputatlardan tuzdi. Palata muayyan vazifani bajarish uchun komissiya tuzishga doir umumiy vakolatini asos qilib ko‘rsatdi. Konstitutsiya bo‘yicha ushbu asos yetarlimi, tekshiruvni boshlash uchun kimning qarori kerak va maxsus komissiya qanday tuziladi?"}
+]
+```

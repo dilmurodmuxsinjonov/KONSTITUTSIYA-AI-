@@ -1,0 +1,265 @@
+[
+  {
+    "index": 1,
+    "question": "O‘zbekiston Respublikasi Konstitutsiyasiga muvofiq, kasaba uyushmalari xodimlarning qanday huquq va manfaatlarini ifodalaydi hamda himoya qiladi? Kasaba uyushmalariga a’zo bo‘lish majburiymi yoki ixtiyoriymi?",
+    "model": "qwen3:8b",
+    "wall_ms": 13973.3,
+    "tokens_per_sec": 37.2,
+    "retrieved_articles": [
+      70,
+      39,
+      72,
+      142,
+      133,
+      128,
+      73
+    ],
+    "cited_articles": [
+      73
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Huquqiy asos: **UZ_CONSTITUTION | 73-modda**  \nKasaba uyushmalari xodimlarning ijtimoiy-iqtisodiy huquqlarini va manfaatlarini ifodalaydi hamda himoya qiladi. Kasaba uyushmalariga a'zo bo'lish ixtiyoriydir."
+  },
+  {
+    "index": 2,
+    "question": "O‘zbekiston xalqining tarixiy, ma’naviy, madaniy, ilmiy va tabiiy merosini asrab-avaylash yuzasidan fuqarolarning qanday konstitutsiyaviy burchlari mavjud? Ushbu merosni muhofaza qilish bo‘yicha davlat qanday majburiyatga ega?",
+    "model": "qwen3:8b",
+    "wall_ms": 23385.4,
+    "tokens_per_sec": 39.9,
+    "retrieved_articles": [
+      41,
+      61,
+      49,
+      53,
+      8,
+      76,
+      59
+    ],
+    "cited_articles": [
+      61
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "<tahlil>  \nOʻzbekiston xalqining tarixiy, maʻnaviy, madaniy, ilmiy va tabiiy merosini asrab-avaylashi shart boʻlib, shu maqsadlarda fuqarolarning konstitutsiyaviy burchlari mavjud. Konstitutsiya 61-moddasi boʻyicha fuqarolar shu merosni asrab-avaylashi shart, shu bilan birga davlat shu merosni muhofaza qilish uchun majburiyatga ega. Davlat tarixiy, maʻnaviy, madaniy, ilmiy va tabiiy merosni muhofaza qilish, uning asrab-avaylanishidan himoya qilish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlanadigan huquqlarini taqdim etish, shu merosni qonun bilan kafolatlan"
+  },
+  {
+    "index": 3,
+    "question": "2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonun bilan kiritilgan o‘zgartirishlardan keyin Oliy sudning sud hokimiyati tizimidagi maqomi va vakolatlari qanday belgilangan? Maxsus huquqiy rejimga oid istisno Oliy sudning barcha konstitutsiyaviy vakolatlari bekor qilinishini anglatadimi? Oliy sud tomonidan qabul qilingan hujjatlarning yuridik kuchi, quyi sudlar faoliyati ustidan nazorat vakolati hamda Oliy sud raisi va uning o‘rinbosarlarini saylash tartibini tushuntiring.",
+    "model": "qwen3:8b",
+    "wall_ms": 25392.6,
+    "tokens_per_sec": 38.5,
+    "retrieved_articles": [
+      15,
+      131,
+      134,
+      133,
+      95,
+      94,
+      132
+    ],
+    "cited_articles": [
+      134,
+      131,
+      133,
+      94,
+      95,
+      132
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED",
+      "UNGROUNDED_ART_13"
+    ],
+    "answer": "**1. 2026-yil 13-iyuldagi O‘RQ-1158-sonli Konstitutsiyaviy Qonun bilan kiritilgan o‘zgartirishlardan keyin Oliy sudning sud hokimiyati tizimidagi maqomi va vakolatlari qanday belgilangan?**  \n**Javob:**  \nOliy sudning sud hokimiyati tizimidagi maqomi va vakolatlari 134-modda, 131-modda, 133-modda, 94-modda, 95-modda, 132-modda, 13-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 133-modda, 134-modda, 131-modda, 13"
+  },
+  {
+    "index": 4,
+    "question": "Davlat tashkiloti rahbari Konstitutsiyaning 1992-yilgi tahririga tayanib, xotin-qizlar va erkaklarning teng huquqliligi hozir ham 46-moddada belgilanganini ta’kidladi. Shuningdek, uning fikricha, davlat faqat ularning qonun oldida tengligini tan olishi kifoya, jamiyat va davlat ishlarini boshqarishda teng imkoniyatlar yaratishi shart emas. Ushbu fikrlarni amaldagi Konstitutsiya asosida tekshiring. Xotin-qizlar va erkaklarning teng huquqliligi hamda davlatning bu boradagi konstitutsiyaviy majburiyatlarini tushuntiring.",
+    "model": "qwen3:8b",
+    "wall_ms": 23987.7,
+    "tokens_per_sec": 39.7,
+    "retrieved_articles": [
+      46,
+      109,
+      58,
+      72,
+      19,
+      76,
+      54
+    ],
+    "cited_articles": [
+      46,
+      58,
+      54
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "<tahlil>  \nDavlat tashkiloti rahbarining fikrini tekshirish uchun 2026-yilgi Konstitutsiya (1–155 moddalar) asosida qaraladi. Ushbu tashkiloti rahbari xotin-qizlar va erkaklarning teng huquqliligi haqida 1992-yilgi Konstitutsiya tahririga tayanib, 46-modda va 58-modda qatnashganini aytdi. Shu tushunishga ko'ra, ularning qonun oldida tengligi kifoya bo'lib, jamiyat va davlat ishlarini boshqarishda teng imkoniyatlar yaratish shart emas. Bu fikr 2026-yilgi Konstitutsiya asosida tekshirilganda, tashkiloti rahbarining fikri to'liq qonuniy va konstitutsiyaviy asosga mos emas.  \n\nKonstitutsiya 58-moddasida xotin-qizlar va erkaklarning jamiyat hamda davlat ishlarini boshqarishda, shuningdek jamiyat va davlat hayotining boshqa sohalarida teng huquq va imkoniyatlarni ta'minlaydilari aniqlangan. Bu modda davlatning xotin-qizlar va erkaklarga jamiyat hayotida ishtirok etish uchun teng huquqiy imkoniyatlar yaratish majburiyatini belgilaydi. Shu bilan birga, 46-modda ham xotin-qizlar va erkaklarning ijtimoiy ta'minot huquqlari, pensiyalar, nafaqalar va boshqa ijtimoiy yordamlar haqida ma'lumot beradi.  \n\nDavlat tashkiloti rahbarining fikrining asosiy xatosi shundan iboratki, u 1992-yilgi Konstitutsiya tahririga tayanib, 2026-yilgi Konstitutsiya tahririning 58-moddasini qonun oldida tenglikni tanlashga to'liq qilish shart emas deb qidiradi. Lekin 2026-yilgi Konstitutsiya 58-moddasida xotin-qizlar va erkaklarning jamiyat hayotida ishtirok etish uchun teng huquqiy imkoniyatlar yaratish majburiyatini aniqlaydi. Bu modda davlatning xotin-qizlar va erkaklarga jamiyat hayotida ishtirok etish uchun teng huquqiy imkoniyatlar yaratish majburiyatini belgilaydi.  \n\nShu bilan birga, 2026-yilgi Konstitutsiya 54-moddasida insonning huquq va erkinliklarini ta'minlash davlatning oliy maqsadidir deb aniqlangan. Bu modda davlatning xotin-qizlar va erkaklarning huquqlarini ta'minlashi, jamiyat hayotida ishtirok etish uchun teng huquqiy imkoniyatlar yaratish, jamiyat hamda davlat ishlarini boshqarishda teng huquq va imkoniyatlarni ta'minlashi majburiyatini belgilaydi.  \n\nDavlat tashkiloti rahbarining fikrining asosiy xatosi shundan iboratki, u 1992-yilgi Konstitutsiya tahririga tayanib, 2026-yilgi Konstitutsiya tahririning"
+  },
+  {
+    "index": 5,
+    "question": "O‘zbekiston Respublikasi Markaziy saylov komissiyasi qanday maqsadlarda va qaysi davlat organi tomonidan tuziladi? Uning faoliyatining asosiy prinsiplari nimalardan iborat? Komissiya a’zolari va raisini saylash tartibi, raisning vakolat muddati hamda ayni bir shaxsning ketma-ket rais etib saylanishiga oid konstitutsiyaviy cheklovlarni tushuntiring.",
+    "model": "qwen3:8b",
+    "wall_ms": 12444.2,
+    "tokens_per_sec": 38.6,
+    "retrieved_articles": [
+      129,
+      128,
+      95,
+      93,
+      120,
+      14,
+      151
+    ],
+    "cited_articles": [
+      129,
+      128,
+      95,
+      93,
+      151
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "<tahlil>  \nOʻzbekiston Respublikasi Markaziy saylov komissiyasi Konstitutsiya 129-moddasi boʻyicha tuzilgan. U saylov, referendum va boshqa xalq orqali qaror qabul qilish jarayonlarini tashkil etish, tashkil etish va oʻtkazish uchun tayyorgarlik qilish maqsadida tuzilgan. Komissiya Oʻzbekiston Respublikasi Oliy Majlisi tomonidan tuzilgan. Uning faoliyatining asosiy prinsiplari mustaqillik, qonuniylik, kollegiallik, oshkoralik va adolatlilikdan iborat.  \n\nKomissiya a’zolari Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasi va Senati tomonidan saylanadi. Ular Qoraqalpogʻiston Respublikasi Joʻqorgʻi Kengesi, xalq deputatlari viloyatlar va Toshkent shahar Kengashlarining tavsiyasi boʻyicha saylanadi. Komissiya raisi Oʻzbekiston Respublikasi Prezidentining taqdimiga binoan komissiya a’zolari orasidan besh yillik muddatga saylanadi. Ayni bir shaxs surunkasiga ikki muddatdan ortiq rais etib saylanishi mumkin emas.  \n\nHuquqiy asos: UZ_CONSTITUTION 129-modda, 128-modda, 95-modda, 93-modda, 151-modda."
+  },
+  {
+    "index": 6,
+    "question": "Xorijiy davlatda vaqtincha yashayotgan O‘zbekiston fuqarosi o‘z huquqlari buzilganligi sababli O‘zbekistonning diplomatik vakolatxonasidan yordam so‘radi. Vakolatxona davlat faqat mamlakat ichida yashayotgan fuqarolarini himoya qilishga majbur ekanligini bildirdi. Keyinchalik ushbu fuqaro O‘zbekistonga qaytdi va davlat organi uni boshqa davlatning talabiga binoan majburiy ravishda o‘sha davlatga berib yuborish haqida qaror qabul qildi. Shu bilan birga, O‘zbekiston hududida qonuniy yashayotgan fuqaroligi bo‘lmagan shaxsga konstitutsiyaviy huquq va erkinliklar umuman tatbiq etilmasligi bildirildi. Ushbu uchta holatga fuqarolarni himoya qilish, boshqa davlatga berib yuborish va fuqaroligi bo‘lmagan shaxslarning huquqiy maqomi asosida alohida baho bering.",
+    "model": "qwen3:8b",
+    "wall_ms": 25704.9,
+    "tokens_per_sec": 38.3,
+    "retrieved_articles": [
+      23,
+      109,
+      93,
+      24,
+      115,
+      70,
+      134
+    ],
+    "cited_articles": [
+      23,
+      24,
+      109,
+      93,
+      115,
+      70,
+      134
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "<tahlil>  \nOʻzbekiston Respublikasining Konstitutsiyasining 23-moddasida Oʻzbekiston fuqarolarining xorijda ham himoya qilinayotganligi, ularning boshqa davlatlarga berib yuborilishidan himoya qilinayotganligi aniqlangan. 24-modda esa xorijda yashayotgan fuqarolarning va fuqaroligi boʻlmagan shaxslarning huquqlari xalqaro huquq normalariga muvofiq taʼminlanayotganini bildiradi. 109-modda Prezidentning diplomatik vakolatxonalarning rahbarlarini tayinlash huquqini, 93-modda Oliy Majlisning qonun chiqaruvchi organ boʻlishini, 115-modda Vazirlar Mahkamasi fuqarolarning iqtisodiy, ijtimoiy huquqlarini taʼminlash huquqini aniqlaydi. 70-modda esa jamoat birlashmalari eʼtirof etilayotganini, 134-modda Oliy sudi sud hokimiyatining oliy organi boʻlishini bildiradi.  \n\nShu bilan birga, 23-modda Oʻzbekiston fuqarolarining xorijda ham himoya qilinayotganligi, ularning boshqa davlatlarga berib yuborilishidan himoya qilinayotganligi aniqlangan. 24-modda esa xorijda yashayotgan fuqarolarning va fuqaroligi boʻlmagan shaxslarning huquqlari xalqaro huquq normalariga muvofiq taʼminlanayotganini bildiradi. 109-modda Prezidentning diplomatik vakolatxonalarning rahbarlarini tayinlash huquqini, 93-modda Oliy Majlisning qonun chiqaruvchi organ boʻlishini, 115-modda Vazirlar Mahkamasi fuqarolarning iqtisodiy, ijtimoiy huquqlarini taʼminlash huquqini aniqlaydi. 70-modda esa jamoat birlashmalari eʼtirof etilayotganini, 134-modda Oliy sudi sud hokimiyatining oliy organi boʻlishini bildiradi.  \n\nShu bilan birga, 23-modda Oʻzbekiston fuqarolarining xorijda ham himoya qilinayotganligi, ularning boshqa davlatlarga berib yuborilishidan himoya qilinayotganligi aniqlangan. 24-modda esa xorijda yashayotgan fuqarolarning va fuqaroligi boʻlmagan shaxslarning huquqlari xalqaro huquq normalariga muvofiq taʼminlanayotganini bildiradi. 109-modda Prezidentning diplomatik vakolatxonalarning rahbarlarini tayinlash huquqini, 93-modda Oliy Majlisning qonun chiqaruvchi organ boʻlishini, 115-modda Vazirlar Mahkamasi fuqarolarning iqtisodiy, ijtimoiy huquqlarini taʼminlash huquqini aniqlaydi. 70-modda esa jamoat birlashmalari eʼtirof etilayotganini, 134-modda Oliy sudi sud hokimiyatining oliy organi boʻlishini bildiradi.  \n\nShu bilan birga, 23-modda O"
+  },
+  {
+    "index": 7,
+    "question": "Qoraqalpog‘iston Respublikasining Konstitutsiyasiga O‘zbekiston Respublikasi Konstitutsiyasidagi ayrim qoidalarga zid bo‘lgan o‘zgartirishlar kiritildi. Bundan tashqari, Qoraqalpog‘iston Respublikasida O‘zbekiston Respublikasining amaldagi qonuniga zid bo‘lgan qonun qabul qilindi. Mazkur hujjatlarning muvofiqligi yuzasidan nizo kelib chiqqach, mansabdor shaxs bunday masalalarni faqat Oliy sud hal qilishi mumkinligini va Konstitutsiyaviy sudning bu borada vakolati yo‘qligini ta’kidladi. Ushbu uchta holatga ikki respublika Konstitutsiyalari va qonunlarining o‘zaro muvofiqligi hamda Konstitutsiyaviy sudning tegishli vakolatlari asosida huquqiy baho bering.",
+    "model": "qwen3:8b",
+    "wall_ms": 24043.7,
+    "tokens_per_sec": 39.7,
+    "retrieved_articles": [
+      133,
+      154,
+      86,
+      90,
+      87,
+      132,
+      88
+    ],
+    "cited_articles": [
+      133,
+      154,
+      86,
+      90,
+      87,
+      132,
+      88
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "<tahlil>  \nQoraqalpogʻiston Respublikasining Konstitutsiyasiga Oʻzbekiston Respublikasi Konstitutsiyasidagi ayrim qoidalarga zid boʻlgan oʻzgartirishlar kiritilgan, shu bilan birga Qoraqalpogʻiston Respublikasida Oʻzbekiston Respublikasining amaldagi qonuniga zid boʻlgan qonun qabul qilinadi. Bu hujjatlarning muvofiqligi yuzasidan nizo kelib chiqqach, mansabdor shaxs bu masalalarni faqat Oliy sud hal qilishi mumkinligini, Konstitutsiyaviy sudning vakolati yoʻqligini ta’kidladi.  \n\nBunday holatlarda ikki respublika Konstitutsiyalari va qonunlarining oʻzaro muvofiqligi, Konstitutsiyaviy sudning vakolati, shuningdek, Oliy sudning vakolati boʻyicha huquqiy baho beriladi.  \n\nHuquqiy asos:  \n1) **E001 | 133-modda** – Konstitutsiyaviy sud Oʻzbekiston Respublikasining Konstitutsiyasiga muvofiqligini aniqlaydi. Qoraqalpogʻiston Respublikasining Konstitutsiyasining Oʻzbekiston Respublikasining Konstitutsiyasiga zid boʻlishi ehtimoliy boʻlib, Konstitutsiyaviy sudning vakolati mavjud.  \n2) **E002 | 154-modda** – Konstitutsiya oʻzgartirishlar toʻgʻrisida qabul qilingan qonunlar, shu jumladan Qoraqalpogʻiston Respublikasining Konstitutsiyasiga oʻzgartirishlar, Oliy Majlis tomonidan qabul qilinadi. Konstitutsiyaviy sudning vakolati mavjud.  \n3) **E003 | 86-modda** – Qoraqalpogʻiston Respublikasi oʻz Konstitutsiyasiga ega, lekin uning Konstitutsiyasi Oʻzbekiston Respublikasining Konstitutsiyasiga zid boʻlishi ehtimoliy.  \n4) **E004 | 90-modda** – Oʻzbekiston Respublikasi va Qoraqalpogʻiston Respublikasining oʻzaro munosabatlari Oʻzbekiston Respublikasining Konstitutsiyasida tuzilgan shartnomalar bilan tartibga solinadi.  \n5) **E005 | 87-modda** – Oʻzbekiston Respublikasining qonunlari Qoraqalpogʻiston Respublikasida ham majburiydir.  \n6) **E006 | 132-modda** – Konstitutsiyaviy sud Oʻzbekiston Respublikasining qonunlarining Konstitutsiyaga muvofiqligini aniqlaydi.  \n7) **E007 | 88-modda** – Qoraqalpogʻiston Respublikasining hududi va chegaralari oʻzgartirilmasligi kerak.  \n\nShunday qilib, Qoraqalpogʻiston Respublikasining Konstitutsiyasiga Oʻzbekiston Respublikasining Konstitutsiyasiga zid boʻlgan oʻzgartirishlar kiritilgan, shu bilan birga Oʻzbekiston Respublikasining qonuniga zid boʻlgan qonun qabul qilinadi. Bu hujjatlarning muvofiql"
+  },
+  {
+    "index": 8,
+    "question": "Bosh vazir lavozimi bo‘shaganidan keyin Prezident Qonunchilik palatasidagi siyosiy partiyalar fraksiyalari bilan maslahatlashmasdan nomzod taqdim etdi. Ovoz berishda 150 nafar deputatdan 75 nafari nomzodni yoqladi va nomzod ma’qullangan deb e’lon qilindi. Keyinchalik Vazirlar Mahkamasining yangi a’zolari nomzodlari Qonunchilik palatasida ma’qullanmasdan lavozimga tayinlandi. Ushbu uchta holatga konstitutsiyaviy baho bering. Bosh vazir nomzodini taqdim etish muddati, nomzodni ma’qullash uchun zarur ovozlar soni hamda Vazirlar Mahkamasining a’zolarini tayinlash tartibini tushuntiring.",
+    "model": "qwen3:8b",
+    "wall_ms": 16074.2,
+    "tokens_per_sec": 38.4,
+    "retrieved_articles": [
+      118,
+      92,
+      119,
+      109,
+      116,
+      114,
+      117
+    ],
+    "cited_articles": [
+      118,
+      119,
+      116
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "<tahlil>  \nBosh vazir nomzodining taqdim etilish muddati, ma’qullash uchun zarur ovozlar soni hamda Vazirlar Mahkamasining a’zolari tayinlash tartibini tushuntirish uchun UZ_CONSTITUTION 118-moddasi, 119-moddasi va 116-moddasi asosida tahlil qilindi.  \n\n1. **Bosh vazir nomzodining taqdim etilish muddati:**  \n   Bosh vazir nomzodini taqdim etish muddati **bir oy** (118-modda). Bosh vazir lavozimi bo‘shaganidan keyin yoki Bosh vazir, Vazirlar Mahkamasining amaldagi tarkibi isteʼfoga chiqqanidan keyin bir oy ichida Prezident nomzodni taqdim etadi.  \n\n2. **Nomzodni ma’qullash uchun zarur ovozlar soni:**  \n   Nomzodni ma’qullash uchun **deputatlarning umumiy sonining yarmidan ko‘pi** (118-modda). Jami 150 deputat bo‘lsa, yarmidan ko‘pi 76 dan ortiq ovoz kerak. 75 ovoz bo‘lsa, bu **yetarli emas** (75 < 76).  \n\n3. **Vazirlar Mahkamasining a’zolari tayinlash tartibi:**  \n   Vazirlar Mahkamasining a’zolari tayinlashi **konstitutsiyaviy norma** (116-modda). Vazirlar Mahkamasi Oliy Majlis va Prezident oldida javobgar. Yangi saylangan Oliy Majlis oldida Vazirlar Mahkamasi o‘z vakolatlarini zimmasidan soqit qiladi, lekin yangi tarkib shakllantirilganigacha Prezidentning qaroriga muvofiq faoliyat davom ettiradi.  \n\n**Huquqiy asos: UZ_CONSTITUTION 116-modda, 118-modda, 119-modda**"
+  },
+  {
+    "index": 9,
+    "question": "Davlat tibbiyot muassasasida davolanayotgan fuqaro uning erkin roziligisiz tibbiy tajribada ishtirok etishga majbur qilindi. Fuqaro bunga qarshilik bildirganida, muassasa xodimlari unga nisbatan inson qadr-qimmatini kamsituvchi muomalada bo‘ldilar. Ushbu harakatlar natijasida fuqaroning sog‘lig‘iga zarar yetdi, biroq davlat organi zarar uchun davlat javobgar emasligini bildirdi. Jinoyatdan jabrlangan fuqaroning odil sudlovdan foydalanishiga to‘sqinlik qilindi. Mamlakat ichidagi barcha mavjud huquqiy himoya vositalaridan foydalanib bo‘lganidan keyin ham unga inson huquqlarini himoya qiluvchi xalqaro organlarga murojaat qilish mumkin emasligi aytildi. Ushbu vaziyatga inson qadr-qimmatining oliy qadriyat ekanligi, tibbiy tajribaga rozilik, insoniy muomala, jabrlanuvchilar huquqlari, zararni qoplash hamda xalqaro huquqiy himoyadan foydalanish shartlari asosida har tomonlama konstitutsiyaviy baho bering.",
+    "model": "qwen3:8b",
+    "wall_ms": 25764.6,
+    "tokens_per_sec": 38.3,
+    "retrieved_articles": [
+      26,
+      28,
+      20,
+      55,
+      64,
+      128,
+      99
+    ],
+    "cited_articles": [
+      20,
+      28
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "<tahlil>  \nDavlat tibbiyot muassasasida erkin roziligisiz tibbiy tajribada ishtirok etishga majbur qilingan fuqaroning huquqlari Konstitutsiya tomonidan daxl qilingan inson qadr-qimmatining daxlsizligi, insoniy muomalaning daxlsizligi, jabrlanuvchilar huquqlari, zararni qoplash, xalqaro huquqiy himoya vositalari kabi asosiy prinsiplarga qarshi tushadi. Ushbu vaziyatda inson qadr-qimmatining oliy qadriyati, tibbiy tajribaga rozilik, insoniy muomalaning daxlsizligi, jabrlanuvchilar huquqlari, zararni qoplash, xalqaro huquqiy himoyadan foydalanish shartlari Konstitutsiya tomonidan jiddiy qiyosiy ma'nosida qo'llanilishi kerak.  \n\n**Konstitutsiyaviy baho:**  \n1. **Inson qadr-qimmatining daxlsizligi (E001, 20-modda):**  \n   Fuqaroning erkin roziligisiz tibbiy tajribada ishtirok etishga majbur qilinishi inson qadr-qimmatining daxlsizligi prinsipiga qarshi tushadi. Konstitutsiya 20-moddasi bo'yicha insonning huquqlari bevosita amal qiladi va davlat organlari tomonidan qo'llaniladigan huquqiy ta'sir choralari mutanosiblik prinsipiga asoslanishi kerak.  \n\n2. **Jabrlanuvchilar huquqlari (E001, 28-modda):**  \n   Fuqaroning erkin roziligisiz tibbiy tajribada ishtirok etishga majbur qilinishi, jabrlanuvchilar huquqlariga qarshi tushadi. Konstitutsiya 28-moddasi bo'yicha ayblanayotgan shaxs uning aybi qonunda nazarda tutilgan tartibda oshkora sud muhokamasi yo'li bilan isbotlanmaguncha aybsiz deb hisoblanadi.  \n\n3. **Insoniy muomalaning daxlsizligi (E001, 20-modda):**  \n   Muassasa xodimlari fuqaroning qarindoshlari nisbatan insoniy muomalada bo'lmagan, inson qadr-qimmatini kamsituvchi muomalada bo'lib qolgan. Bu insoniy muomalaning daxlsizligi prinsipiga qarshi tushadi.  \n\n4. **Zararni qoplash (E004, 20-modda):**  \n   Fuqaroning sog'lig'iga zarar yetganligi ehtimoliy bo'lsa ham, davlat organi zarar uchun javobgar emasligi aytildi. Bu zararni qoplash prinsipiga qarshi tushadi. Konstitutsiya 20-moddasi bo'yicha insonning huquqlari bevosita amal qiladi va davlat organlari tomonidan qo'llaniladigan huquqiy ta'sir choralari mutanosiblik prinsipiga asoslanishi kerak.  \n\n5. **Xalqaro huquqiy himoya vositalari (E004):**  \n   Fuqaro barcha mavjud huquqiy himoya vositalaridan foydalanib bo'lganidan keyin ham xalqaro organ"
+  },
+  {
+    "index": 10,
+    "question": "Konstitutsiyaning qayta ko‘rib chiqilishi taqiqlanmagan qoidalariga o‘zgartirish kiritish to‘g‘risidagi konstitutsiyaviy qonun loyihasini Qonunchilik palatasining 150 nafar deputatidan 101 nafari va Senatning 65 nafar a’zosidan 44 nafari ma’qulladi. Parlament vakillari ovozlar yetarli ekanligi sababli konstitutsiyaviy qonunni Prezident imzolashidan oldin uning Konstitutsiyaga muvofiqligini tekshirish talab qilinmasligini ta’kidladilar. Prezident Konstitutsiyaviy sudning xulosasisiz qonunni imzoladi. Keyinchalik Konstitutsiyaviy sud o‘z vakolati doirasida mazkur hujjat yuzasidan qaror qabul qilganida, mansabdor shaxs ushbu qaror ustidan Oliy sudga shikoyat qilish va uning ijrosini to‘xtatib turish mumkinligini bildirdi. Ovoz berish natijalari, konstitutsiyaviy qonunlarni dastlabki konstitutsiyaviy nazoratdan o‘tkazish, hokimiyatlar bo‘linishi, Konstitutsiyaning ustunligi hamda Konstitutsiyaviy sud qarorlarining kuchga kirishi va qat’iyligiga alohida huquqiy baho bering.",
+    "model": "qwen3:8b",
+    "wall_ms": 16402.7,
+    "tokens_per_sec": 38.6,
+    "retrieved_articles": [
+      133,
+      154,
+      92,
+      91,
+      109,
+      132,
+      1
+    ],
+    "cited_articles": [
+      132,
+      133,
+      154
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "<tahlil>  \nKonstitutsiyaviy qonunning qabul qilinishi uchun Qonunchilik palatasining 150 deputatidan 101 nafari, Senatning 65 a’zosiidan 44 nafari ma’qullash shart bo'lib, bu 1/3, yarmidan ko'pi va 2/3 ni tashkil qiladi. Shu sababli, ovozlar yetarli ekanligi aniqlangan. Bu holatda, konstitutsiyaviy qonunning Prezident tomonidan imzolashidan oldin Konstitutsiyaga muvofiqligini tekshirish talab qilinmagan. Prezident Konstitutsiyaviy sudning xulosasisiz qonunni imzolagan. Keyinchalik Konstitutsiyaviy sud mazkur hujjat yuzasidan qaror qabul qilganida, mansabdor shaxs ushbu qaror ustidan Oliy sudga shikoyat qilish va uning ijrosini to‘xtatib turish mumkinligini bildirgan.  \n\nHuquqiy asos: **132-modda, 133-modda, 154-modda**  \nKonstitutsiyaviy qonunning qabul qilinishi uchun Qonunchilik palatasining 101 nafari (150 nafar deputatdan) va Senatning 44 nafari (65 nafar a’zodan) ma’qullash shart bo'lib, bu 1/3, yarmidan ko'pi va 2/3 ni tashkil qiladi (154-modda). Konstitutsiyaviy qonunning Prezident tomonidan imzolashidan oldin Konstitutsiyaga muvofiqligini tekshirish talab qilinmagan, chunki ovozlar yetarli ekanligi aniqlangan (133-modda). Konstitutsiyaviy sudning qarori kuchga kirganidan keyin, mansabdor shaxs ushbu qaror ustidan Oliy sudga shikoyat qilish va uning ijrosini to‘xtatib turish huquqini taqdim etadi (132-modda)."
+  }
+]

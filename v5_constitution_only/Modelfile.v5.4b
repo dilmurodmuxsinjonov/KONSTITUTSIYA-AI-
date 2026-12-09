@@ -1,0 +1,8 @@
+FROM d:\model10101\v5_constitution_only\training\gguf\konstitutsiya-uz-v5-4b-q8_0.gguf
+
+PARAMETER temperature 0.0
+PARAMETER top_p 0.85
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.10
+PARAMETER num_ctx 6144
+PARAMETER num_predict 750

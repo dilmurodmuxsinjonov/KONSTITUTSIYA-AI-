@@ -38,7 +38,9 @@ class KonstitutsiyaAgentService:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.hw_profile = detect_hardware_profile()
-        self.retriever = ConstitutionalRetriever(settings.root_dir, device=settings.embedding_device)
+        v5_db = settings.root_dir / "data" / "db" / "constitution_only_2026.db"
+        db_path = v5_db if (settings.constitution_only and v5_db.exists()) else None
+        self.retriever = ConstitutionalRetriever(settings.root_dir, device=settings.embedding_device, db_path=db_path)
         self.verifier = ConstitutionalVerifier(settings.root_dir, self.retriever.articles_cache)
         self.llm = OllamaClient(settings.ollama_base_url)
         self.orchestrator = LegalMicroOrchestrator(self.retriever, self.llm, self.verifier)
@@ -163,13 +165,13 @@ class KonstitutsiyaAgentService:
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
         num_predict = (
-            (740 if is_multi_issue_q else 540)
+            (880 if is_multi_issue_q else 600)
             if is_direct
             else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
         )
 
         llm_res = await self.llm.chat(model, sys_prompt, user_prompt, num_predict=num_predict, history=history)
-        verification = self.verifier.verify(llm_res["content"], question, retrieval)
+        verification = self.verifier.verify(llm_res["content"], question, retrieval, constitution_only=self.settings.constitution_only)
 
         # Single fast deterministic repair pass if an invalid article or 1992 trap was caught
         if verification.needs_repair:
@@ -179,7 +181,7 @@ class KonstitutsiyaAgentService:
                 f"Faqat yuqoridagi KONSTITUTSIYA KONTEKSTIdagi moddalarga tayanib qayta to‘g‘ri javob yoz."
             )
             llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, num_predict=num_predict, history=history)
-            verification = self.verifier.verify(llm_res["content"], question, retrieval)
+            verification = self.verifier.verify(llm_res["content"], question, retrieval, constitution_only=self.settings.constitution_only)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
         return {
@@ -255,7 +257,7 @@ class KonstitutsiyaAgentService:
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
         num_predict = (
-            (740 if is_multi_issue_q else 540)
+            (880 if is_multi_issue_q else 600)
             if is_direct
             else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
         )
@@ -275,14 +277,14 @@ class KonstitutsiyaAgentService:
         gen_sec = max(0.05, time.perf_counter() - gen_t0)
 
         raw_full = "".join(collected)
-        verification = self.verifier.verify(raw_full, question, retrieval)
+        verification = self.verifier.verify(raw_full, question, retrieval, constitution_only=self.settings.constitution_only)
         if verification.needs_repair:
             repair_prompt = (
                 f"{user_prompt}\n\nDIQQAT, TUZATISH: {verification.repair_reason}\n"
                 f"Faqat KONTEKSTdagi amaldagi 2026 moddalariga tayanib javob yoz."
             )
             llm_res = await self.llm.chat(model, sys_prompt, repair_prompt, num_predict=num_predict, history=history)
-            verification = self.verifier.verify(llm_res["content"], question, retrieval)
+            verification = self.verifier.verify(llm_res["content"], question, retrieval, constitution_only=self.settings.constitution_only)
 
         total_ms = round((time.perf_counter() - t0) * 1000)
         approx_tok_s = round(max(1, len(raw_full.split())) * 1.6 / gen_sec, 1)

@@ -1,0 +1,102 @@
+[
+  {
+    "rule_id": "R_118_PM_NOMINATION",
+    "article": 118,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Bosh vazir nomzodi, maslahatlashuv, ovoz nisbati va Vazirlar Mahkamasi",
+    "modality": "OBLIGATORY",
+    "numeric_rule": {"type": "strict_majority", "total_ref": 150, "required": 76, "deadline_days_or_months": "1 oy"},
+    "summary": "Prezident Bosh vazir nomzodini 1 oy ichida barcha siyosiy partiyalar fraksiyalari bilan maslahatlashgach taqdim etadi; 150 deputatning yarmidan ko'pi (kamida 76 nafari) ovoz berganda ma'qullanadi; Vazirlar Mahkamasi a'zolari Qonunchilik palatasi ma'qullaganidan keyin tayinlanadi."
+  },
+  {
+    "rule_id": "R_119_NO_CONFIDENCE",
+    "article": 119,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Bosh vazirga nisbatan ishonchsizlik votumi",
+    "modality": "CONDITIONAL",
+    "numeric_rule": {"propose_fraction": [1, 3], "pass_fraction": [2, 3], "total_ref": 150},
+    "summary": "Qonunchilik palatasi deputatlarining kamida 1/3 qismi (50/150) taklif kiritadi; kamida 2/3 qismi (100/150) ovoz bersa Bosh vazir lavozimidan ozod etiladi va Vazirlar Mahkamasi iste'foga chiqadi."
+  },
+  {
+    "rule_id": "R_154_CONST_AMEND",
+    "article": 154,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Konstitutsiyaga o'zgartirish kiritish tartibi",
+    "modality": "OBLIGATORY",
+    "numeric_rule": {"chamber_fraction": [2, 3], "qp_total": 150, "qp_req": 100, "senate_total": 65, "senate_req": 44},
+    "summary": "Qayta ko'rib chiqilishi mumkin bo'lgan qoidalarga o'zgartirish Qonunchilik palatasi deputatlarining kamida 2/3 qismi (100/150) va Senat a'zolarining kamida 2/3 qismi (44/65) ovozi bilan yoki referendum bilan qabul qilinadi; 1-modda va 154-modda 2-qismi qayta ko'rib chiqilishi mumkin emas."
+  },
+  {
+    "rule_id": "R_133_CONST_COURT",
+    "article": 133,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Konstitutsiyaviy sud vakolatlari va qarorlarining qat'iyligi",
+    "modality": "OBLIGATORY",
+    "summary": "Konstitutsiyaviy sud konstitutsiyaviy qonunlarni Prezident imzolashidan oldin dastlabki nazoratdan o'tkazadi; Qoraqalpog'iston Konstitutsiyasi va qonunlarining muvofiqligi bo'yicha xulosa beradi; qarorlari rasmiy e'lon qilingan kundan kuchga kiradi, qat'iy va shikoyat qilinmaydi."
+  },
+  {
+    "rule_id": "R_023_CITIZEN_PROTECTION",
+    "article": 23,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Xorijdagi fuqarolarni himoya qilish va ekstraditsiya taqiqi",
+    "modality": "PROHIBITED",
+    "summary": "O'zbekiston o'z hududida ham, uning tashqarisida ham fuqarolarini himoya qilish va homiylik ko'rsatishni kafolatlaydi; fuqaroni O'zbekistondan tashqariga majburiy chiqarib yuborish yoki boshqa davlatga berib yuborish mumkin emas."
+  },
+  {
+    "rule_id": "R_024_STATELESS",
+    "article": 24,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Chet el fuqarolari va fuqaroligi bo'lmagan shaxslar",
+    "modality": "OBLIGATORY",
+    "summary": "Chet el fuqarolari va fuqaroligi bo'lmagan shaxslarning huquq va erkinliklari xalqaro huquq normalariga muvofiq ta'minlanadi."
+  },
+  {
+    "rule_id": "R_026_DIGNITY_TORTURE_MEDICAL",
+    "article": 26,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Inson qadr-qimmati, qiynoq va tibbiy tajribaga rozilik",
+    "modality": "PROHIBITED",
+    "summary": "Inson sha'ni va qadr-qimmati daxlsiz; qiynoq va kamsituvchi muomala taqiqlanadi; hech kimda uning roziligisiz tibbiy va ilmiy tajribalar o'tkazilishi mumkin emas."
+  },
+  {
+    "rule_id": "R_055_COURT_INTL_COMPENSATION",
+    "article": 55,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Sud himoyasi, xalqaro organlarga murojaat, davlat zararni qoplashi",
+    "modality": "OBLIGATORY",
+    "summary": "Har kimga sud orqali himoya kafolatlanadi; ichki himoya vositalari tugagach xalqaro organlarga murojaat qilish huquqi bor; davlat organlarining qonunga xilof harakatlari tufayli yetkazilgan zarar davlat tomonidan qoplanadi."
+  },
+  {
+    "rule_id": "R_058_GENDER_EQUALITY",
+    "article": 58,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Xotin-qizlar va erkaklarning teng huquqliligi",
+    "modality": "OBLIGATORY",
+    "summary": "Xotin-qizlar va erkaklar teng huquqlidirlar; davlat jamiyat hamda davlat ishlarini boshqarishda va boshqa sohalarda teng huquq va imkoniyatlarni ta'minlaydi."
+  },
+  {
+    "rule_id": "R_134_SUPREME_COURT_1158",
+    "article": 134,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Oliy sud maqomi, O'RQ-1158 istisnosi, rais saylash",
+    "modality": "OBLIGATORY",
+    "numeric_rule": {"term_years": 5, "max_consecutive_terms": 2},
+    "summary": "Oliy sud sud hokimiyatining oliy organi (Konstitutsiyaviy Qonun bilan maxsus rejim hududida belgilangan hollar mustasno); hujjatlari butun hududda majburiy; quyi sudlar ustidan nazorat olib boradi; rais va o'rinbosarlar Senat tomonidan 5 yilga saylanadi (surunkasiga 2 muddatdan ortiq emas)."
+  },
+  {
+    "rule_id": "R_151_CENTRAL_BANK_1158",
+    "article": 151,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Markaziy bank va maxsus huquqiy rejim istisnosi",
+    "modality": "CONDITIONAL",
+    "summary": "Markaziy bank banklar faoliyatini tartibga soladi, bundan Konstitutsiyaviy Qonun bilan maxsus huquqiy rejim o'rnatilgan hududdagi hollar mustasno."
+  },
+  {
+    "rule_id": "R_109_24_1_ADMINISTRATION",
+    "article": 109,
+    "snapshot_id": "CONST_CURRENT_2026_12_09",
+    "topic": "Prezident Administratsiyasi (109-modda 1-qism 24¹-band)",
+    "modality": "PERMITTED",
+    "summary": "Prezident o'z vakolatlarini tashkiliy, huquqiy va tahliliy ta'minlash uchun Prezident Administratsiyasini shakllantiradi va uning Rahbarini tayinlaydi/ozod etadi."
+  }
+]

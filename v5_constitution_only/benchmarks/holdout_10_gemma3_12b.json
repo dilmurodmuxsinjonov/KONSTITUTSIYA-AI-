@@ -1,0 +1,235 @@
+[
+  {
+    "index": 1,
+    "question": "O‘zbekiston Respublikasi Konstitutsiyasining 109-moddasi birinchi qismi 24¹-bandiga ko‘ra Prezident Administratsiyasini shakllantirish va uning Rahbarini tayinlash tartibi qanday?",
+    "model": "gemma3:12b",
+    "wall_ms": 26929.2,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      109,
+      106,
+      105,
+      107,
+      108
+    ],
+    "cited_articles": [
+      109,
+      107
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED",
+      "EXTERNAL_SOURCE_LEAK"
+    ],
+    "answer": "Soʻralgan maʼlumot Konstitutsiyaning 109-moddasining birinchi qismida keltirilmagan. 109-modda birinchi qismida Prezident milliy-davlat tuzilishi masalalariga doir qarorlarni amalga oshirish yuzasidan zarur chora-tadbirlar koʻradi deyilgan. 107-moddaga koʻra, Prezident vazirliklarni va boshqa respublika ijro etuvchi hokimiyat organlarini tuzadi hamda tugatadi, shu masalalarga doir farmonlarni keyinchalik Oʻzbekiston Respublikasi Oliy Majlisining Senati tasdigʻiga kiritadi.\n\nHuquqiy asos: UZ_CONSTITUTION | 107-modda, 109-modda"
+  },
+  {
+    "index": 2,
+    "question": "Konstitutsiyaning 28-moddasiga muvofiq aybsizlik prezumpsiyasi nimani anglatadi va shubhalar kimning foydasiga hal qilinishi kerak?",
+    "model": "gemma3:12b",
+    "wall_ms": 19856.3,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      28,
+      20,
+      19,
+      109,
+      95
+    ],
+    "cited_articles": [
+      28
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "Konstitutsiyaning 28-moddasiga ko‘ra, aybsizlik prezumpsiyasi shuni anglatadiki, shaxs aybi qonunda nazarda tutilgan tartibda oshkora sud muhokamasi yoʻli bilan isbotlanmaguncha va sudning qonuniy kuchga kirgan hukmi bilan aniqlanmaguncha aybsiz deb hisoblanadi. Shuningdek, aybdorlikka oid barcha shubhalar, agar ularni bartaraf etish imkoniyatlari tugagan boʻlsa, gumon qilinuvchining, ayblanuvchining, sudlanuvchining yoki mahkumning foydasiga hal qilinishi kerak.\n\nHuquqiy asos: UZ_CONSTITUTION | 28-modda"
+  },
+  {
+    "index": 3,
+    "question": "O‘zbekiston Respublikasi Prezidenti qanday muddatga saylanadi va ayni bir shaxs ketma-ket necha muddatdan ortiq Prezident bo‘lishi mumkin emas? Nomzodga qo‘yiladigan yosh va fuqarolik talablari qanday?",
+    "model": "gemma3:12b",
+    "wall_ms": 30209.0,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      106,
+      134,
+      92,
+      101,
+      112,
+      109,
+      22
+    ],
+    "cited_articles": [
+      106
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1.  Oʻzbekiston Respublikasi Prezidenti yetti yil muddatga saylanadi (106-modda).\n2.  Ayni bir shaxs surunkasiga ikki muddatdan ortiq Oʻzbekiston Respublikasining Prezidenti boʻlishi mumkin emas (106-modda).\n3.  Prezident nomzodi oʻttiz besh yoshdan kichik boʻlmasligi, davlat tilini yaxshi bilishi, bevosita saylovgacha kamida 10 yil Oʻzbekiston hududida muqim yashayotgan Oʻzbekiston Respublikasi fuqarosi boʻlishi kerak (106-modda).\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasi 106-modda."
+  },
+  {
+    "index": 4,
+    "question": "Viloyat yoki tuman hokimi bir vaqtning o‘zida xalq deputatlari Kengashi raisi lavozimini egallashi mumkinmi? Xalq deputatlari Kengashiga kim boshchilik qiladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 33594.2,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      120,
+      121,
+      122,
+      123,
+      126,
+      92,
+      125
+    ],
+    "cited_articles": [
+      120
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "120-modda: Viloyat, tuman, shahar hokimi lavozimini egallab turgan shaxs bir vaqtning oʻzida xalq deputatlari Kengashining raisi lavozimini egallashi mumkin emas.\n120-modda: Xalq deputatlari Kengashiga uning deputatlari orasidan qonunga muvofiq saylanadigan rais boshchilik qiladi.\n\nHuquqiy asos: UZ_CONSTITUTION | 120-modda"
+  },
+  {
+    "index": 5,
+    "question": "2026-yilgi O‘RQ-1158 o‘zgartirishlari asosida Markaziy bankning bank tizimini tartibga solish vakolatiga qanday hududiy istisno belgilangan?",
+    "model": "gemma3:12b",
+    "wall_ms": 19936.0,
+    "tokens_per_sec": 11.3,
+    "retrieved_articles": [
+      151,
+      15,
+      131,
+      150,
+      148
+    ],
+    "cited_articles": [
+      151
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "Konstitutsiyaning 151-moddasiga koʻra, Oʻzbekiston Respublikasi Markaziy banki mamlakatda banklar faoliyatini tartibga solishni amalga oshiradi, bundan Oʻzbekiston Respublikasining Konstitutsiyaviy Qonuni bilan maxsus huquqiy rejim oʻrnatilgan hudud mustasno.\n\nHuquqiy asos: UZ_CONSTITUTION | 151-modda"
+  },
+  {
+    "index": 6,
+    "question": "Qonunchilik palatasining 150 nafar deputatidan 48 nafari Bosh vazirga nisbatan ishonchsizlik votumi o‘tkazish taklifini kiritdi va ovoz berishda 98 nafar deputat votumni yoqladi. Ushbu holatda taklif kiritish va Bosh vazirni lavozimidan ozod etish uchun ovozlar yetarlimi?",
+    "model": "gemma3:12b",
+    "wall_ms": 36129.4,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      118,
+      119,
+      92,
+      115,
+      91,
+      114,
+      116
+    ],
+    "cited_articles": [
+      119
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "**1. Taklif kiritish uchun ovozlar yetarlimi?**\n\nOʻzbekiston Respublikasi Konstitutsiyasining 119-moddasiga koʻra, Bosh vazirga nisbatan ishonchsizlik votumi Oliy Majlis Qonunchilik palatasi deputatlari umumiy sonining kamida uchdan bir qismi (150 deputatning 50 nafari) tomonidan rasman kiritilgan taklif boʻyicha muhokamaga kiritiladi.\n\nSizning holatda, 48 nafar deputat taklif kiritgan. Bu 50 nafardan kam boʻlgani uchun, taklif kiritish uchun ovozlar yetarli emas.\n\n**2. Bosh vazirni lavozimidan ozod etish uchun ovozlar yetarlimi?**\n\nOʻzbekiston Respublikasi Konstitutsiyasining 119-moddasiga koʻra, Bosh vazirga nisbatan ishonchsizlik votumi Oliy Majlis Qonunchilik palatasi deputatlari umumiy sonining kamida uchdan ikki qismi (150 deputatning 100 nafari) ovoz bersa, qabul qilingan hisoblanadi.\n\nSizning holatda, 98 nafar deputat ovoz bergan. Bu 100 nafardan kam boʻlgani uchun, Bosh vazirni lavozimidan ozod etish uchun ovozlar yetarli emas.\n\nHuquqiy asos: UZ_CONSTITUTION | 119-modda"
+  },
+  {
+    "index": 7,
+    "question": "Mehnat kodeksiga ko‘ra xodimning yillik asosiy ta’til muddati necha kalendar kun etib belgilangan va Konstitutsiya bu borada qanday umumiy huquqni kafolatlaydi?",
+    "model": "gemma3:12b",
+    "wall_ms": 38863.8,
+    "tokens_per_sec": 11.1,
+    "retrieved_articles": [
+      45,
+      109,
+      42,
+      95,
+      128
+    ],
+    "cited_articles": [
+      45,
+      42
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "1.  Konstitutsiyaning 45-moddasiga ko‘ra, har kim dam olish huquqiga ega. Yollanib ishlovchilarga dam olish huquqi ish vaqtining davomiyligini, dam olish va ishlanmaydigan bayram kunlarini, haq toʻlanadigan har yilgi mehnat taʼtilini belgilash orqali taʼminlanadi. Bu modda yillik ta’tilning aniq muddatini belgilamaydi, lekin dam olish huquqini kafolatlaydi.\n\n2.  Konstitutsiyaning 42-moddasiga ko‘ra, har kim munosib mehnat qilish huquqiga ega, jumladan, mehnati uchun adolatli haq olish huquqiga ham ega. Bu huquqning bir qismi sifatida yillik asosiy ta’til olish huquqi kafolatlanadi.\n\nHuquqiy asos: UZ_CONSTITUTION | 45-modda, UZ_CONSTITUTION | 42-modda"
+  },
+  {
+    "index": 8,
+    "question": "1992-yilgi Konstitutsiyaga tayanib, Oliy Majlis Senati 100 nafar a’zodan iborat ekani va har bir hududdan 6 nafardan senator saylanishi ta’kidlandi. Amaldagi 2026-yilgi Konstitutsiya asosida Senat tarkibini tekshiring.",
+    "model": "gemma3:12b",
+    "wall_ms": 37257.6,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      92,
+      91,
+      101,
+      95,
+      93,
+      100,
+      102
+    ],
+    "cited_articles": [
+      92
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "2026-yil 9 dekabr holatidagi amaldagi Konstitutsiyaga koʻra, Oʻzbekiston Respublikasi Oliy Majlisining Senati tarkibi quyidagicha aniqlangan:\n\n*   Qoraqalpogʻiston Respublikasi Joʻqorgʻi Kengesi, viloyatlar, tumanlar va shaharlar davlat hokimiyati vakillik organlarining deputatlaridan tegishli qoʻshma majlislarida yashirin ovoz berish yoʻli bilan saylanadigan senatorlar.\n*   Fan, sanʼat, adabiyot, ishlab chiqarish sohasida hamda davlat va jamiyat faoliyatining boshqa tarmoqlarida katta amaliy tajribaga ega boʻlgan eng obroʻli fuqarolar orasidan Prezident tomonidan tayinlanadigan 9 nafar senator.\n\nSenat tarkibi aniq miqdorda belgilanmagan, lekin Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahridan toʻrt kishidan saylanadi.\n\nHuquqiy asos: E001 (92-modda)"
+  },
+  {
+    "index": 9,
+    "question": "Shaxs jinoyat sodir etganlikda ayblanib ushlandi, biroq unga darhol ushlash sabablari tushuntirilmadi va himoyachidan foydalanish huquqi faqat sud bosqichida berilishi aytildi. Shuningdek, sud qarorisiz u 72 soat davomida ushlab turildi. Ushbu uchta holatga konstitutsiyaviy baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 51372.1,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      29,
+      28,
+      27,
+      142,
+      25,
+      130,
+      109
+    ],
+    "cited_articles": [
+      27,
+      29
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **27-modda:** Shaxsning ushlashga oid huquqlari buzilgan, chunki unga ushlash sabablari tushuntirilmagan va 72 soat davomida sud qarorisiz ushlab turilgan.\n2. **29-modda:** Shaxsning advokat yordamidan foydalanish huquqi kechiktirilgan, bu esa Konstitutsiyaga zid.\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasi 27, 29-moddalari."
+  },
+  {
+    "index": 10,
+    "question": "Davlat organi fuqaroning uy-joyini sud qarorisiz va oldindan teng qiymatda kompensatsiya to‘lamasdan olib qo‘yish to‘g‘risida qaror chiqardi. Fuqaro bunga qarshi chiqqanda, mulk huquqi mutlaq emasligi va sudga shikoyat qilish mumkin emasligi bildirildi. Konstitutsiyaviy normalar asosida baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 69208.5,
+    "tokens_per_sec": 10.8,
+    "retrieved_articles": [
+      55,
+      47,
+      133,
+      71,
+      127,
+      7,
+      65
+    ],
+    "cited_articles": [
+      47,
+      55,
+      65,
+      7
+    ],
+    "gate_status": "PARTIAL",
+    "gate_errors": [
+      "TRUNCATED"
+    ],
+    "answer": "**Javob:**\n\nDavlat organining fuqaroning uy-joyini sud qarorisiz va oldindan teng qiymatda kompensatsiya to‘lamasdan olib qo‘yish to‘g‘risidagi qarori Oʻzbekiston Respublikasi Konstitutsiyasining bir necha moddalariga zid. Xususan, bu qaror 47-modda (uy-joy huquqi), 55-modda (sud orqali himoya qilish huquqi), 65-modda (xususiy mulkning daxlsizligi) va 7-modda (xalq davlat hokimiyati manbai) talablariga mos kelmaydi. Fuqaroga oʻz huquqini sud orqali himoya qilish huquqi kafolatlanadi.\n\nHuquqiy asos: UZ_CONSTITUTION | 47-modda, 55-modda, 65-modda, 7-modda"
+  }
+]

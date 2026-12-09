@@ -1,0 +1,216 @@
+[
+  {
+    "index": 1,
+    "question": "Konstitutsiyaning 5-moddasida O‘zbekiston Respublikasining qaysi davlat ramzlari sanab o‘tilgan?",
+    "model": "gemma3:12b",
+    "wall_ms": 7959.0,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      5,
+      6,
+      154,
+      110,
+      109
+    ],
+    "cited_articles": [
+      5
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaning 5-moddasiga koʻra, Oʻzbekiston Respublikasining davlat ramzlari — bayrogʻi, gerbi va madhiyasidir.\n\nHuquqiy asos: UZ_CONSTITUTION | 5-modda"
+  },
+  {
+    "index": 2,
+    "question": "Konstitutsiyaning 12-moddasiga ko‘ra, O‘zbekistonda ijtimoiy hayot nimalarning xilma-xilligi asosida rivojlanadi?",
+    "model": "gemma3:12b",
+    "wall_ms": 15115.0,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      12,
+      115,
+      154,
+      1,
+      65
+    ],
+    "cited_articles": [
+      12
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "Konstitutsiyaning 12-moddasiga ko‘ra, O‘zbekistonda ijtimoiy hayot siyosiy institutlar, mafkuralar va fikrlarning xilma-xilligi asosida rivojlanadi.\n\nHuquqiy asos: UZ_CONSTITUTION | 12-modda"
+  },
+  {
+    "index": 3,
+    "question": "Konstitutsiyaning 17 va 18-moddalarida davlatlar o‘rtasidagi nizolarni hal etish uchun qanday prinsip belgilangan va O‘zbekiston davlatlararo tuzilmalarga kirish yoki ulardan chiqishda nimalarni hisobga oladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 22825.3,
+    "tokens_per_sec": 10.8,
+    "retrieved_articles": [
+      18,
+      109,
+      17,
+      93,
+      95,
+      90,
+      111
+    ],
+    "cited_articles": [
+      17,
+      18
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1.  **Davlatlar o‘rtasidagi nizolarni hal etish prinsipi:** Konstitutsiyaning 17-moddasiga ko‘ra, O‘zbekiston tashqi siyosati nizolarni tinch yo‘l bilan hal etish prinsipi asosida olib boriladi.\n\n2.  **Davlatlararo tuzilmalarga kirish va chiqish:** Konstitutsiyaning 18-moddasiga ko‘ra, O‘zbekiston davlatlararo tuzilmalarga kirishi yoki ulardan chiqishi davlatning, xalqning oliy manfaatlaridan, uning farovonligi va xavfsizligidan kelib chiqqan holda mumkin.\n\nHuquqiy asos: UZ_CONSTITUTION | 17-modda, UZ_CONSTITUTION | 18-modda"
+  },
+  {
+    "index": 4,
+    "question": "67-moddaga ko‘ra, tadbirkorlar o‘z faoliyati yo‘nalishlarini qanday tanlaydi va monopol faoliyat qanday tartibga solinadi?",
+    "model": "gemma3:12b",
+    "wall_ms": 11019.2,
+    "tokens_per_sec": 11.3,
+    "retrieved_articles": [
+      67,
+      65,
+      66,
+      68,
+      63
+    ],
+    "cited_articles": [
+      67
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "67-moddaga ko‘ra, tadbirkorlar qonunchilikka muvofiq har qanday faoliyatni amalga oshirishga va oʻz faoliyati yoʻnalishlarini mustaqil ravishda tanlashga haqli. Monopol faoliyat qonun bilan tartibga solinadi va cheklanadi.\nHuquqiy asos: UZ_CONSTITUTION | 67-modda"
+  },
+  {
+    "index": 5,
+    "question": "72-moddaga ko‘ra, davlat nodavlat notijorat tashkilotlariga jamiyat hayotida ishtirok etish uchun qanday imkoniyat yaratishi kerak va o‘zaro aralashmaslik qoidasi qaysi ikki yo‘nalishda amal qiladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 18703.9,
+    "tokens_per_sec": 11.2,
+    "retrieved_articles": [
+      72,
+      70,
+      39,
+      71,
+      69
+    ],
+    "cited_articles": [
+      72
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "72-moddaga ko‘ra, davlat nodavlat notijorat tashkilotlariga jamiyat hayotida ishtirok etish uchun teng huquqiy imkoniyatlar yaratilishi kerak.\n\nO‘zaro aralashmaslik qoidasi ikki yo‘nalishda amal qiladi:\n\n1. Davlat organlari va mansabdor shaxslarning nodavlat notijorat tashkilotlari faoliyatiga aralashishiga yoʻl qoʻyilmaydi.\n2. Nodavlat notijorat tashkilotlarining davlat organlari va mansabdor shaxslar faoliyatiga aralashishiga yoʻl qoʻyilmaydi.\n\nHuquqiy asos: O‘zbekiston Respublikasi Konstitutsiyasi 72-modda."
+  },
+  {
+    "index": 6,
+    "question": "Davlat muassasasi shaxsga ma’lum bir dinga e’tiqod qilishni yoki barcha diniy e’tiqodidan voz kechishni buyurdi. 35-modda asosida har ikki talabga baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 23948.7,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      35,
+      71,
+      75,
+      21,
+      19,
+      40,
+      116
+    ],
+    "cited_articles": [
+      35
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Dinga e’tiqod qilishni buyurish:** 35-modda barcha uchun vijdon erkinligi kafolatlaydi, ya’ni har kim xohlagan dinga e’tiqod qilish yoki hech qaysi dinga e’tiqod qilmaslik huquqiga ega. Davlat organining diniy e’tiqod qilishni buyurishi ushbu huquqni cheklaydi va taqiqlanadi. Huquqiy asos: 35-modda.\n\n2. **Barcha diniy e’tiqodidan voz kechishni buyurish:** 35-modda diniy qarashlarni majburan singdirishga yoʻl qoʻyilmasligini belgilaydi. Shuning uchun, davlat organining barcha diniy e’tiqodidan voz kechishni buyurishi ham ushbu moddaga zid boʻlib, taqiqlanadi. Huquqiy asos: 35-modda."
+  },
+  {
+    "index": 7,
+    "question": "Vazirlar Mahkamasi Oliy Majlis roziligisiz viloyat chegarasini o‘zgartirish va yangi tuman tashkil etish haqida qaror chiqardi. 84-modda bo‘yicha har ikki qaror uchun kimning roziligi talab etiladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 16378.1,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      84,
+      116,
+      115,
+      117,
+      118
+    ],
+    "cited_articles": [
+      84
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "84-modda bo‘yicha, Qoraqalpogʻiston Respublikasi, viloyatlar, Toshkent shahrining chegaralarini oʻzgartirish, shuningdek viloyatlar, shaharlar, tumanlar tashkil qilish va ularni tugatish Oʻzbekiston Respublikasi Oliy Majlisining roziligi bilan amalga oshiriladi. Demak, viloyat chegarasini oʻzgartirish va yangi tuman tashkil etish uchun Oʻzbekiston Respublikasi Oliy Majlisining roziligi talab etiladi.\n\nHuquqiy asos: 84-modda"
+  },
+  {
+    "index": 8,
+    "question": "Saylov huquqiga ega 105 ming nafar fuqaro qonunchilik taklifini bevosita Senatga kiritdi. 98-modda bo‘yicha fuqarolar soni yetarlimi, ular qanday turdagi hujjatni kiritishga haqli va uni qaysi palataga yuborishi kerak?",
+    "model": "gemma3:12b",
+    "wall_ms": 24105.7,
+    "tokens_per_sec": 10.9,
+    "retrieved_articles": [
+      98,
+      128,
+      92,
+      99,
+      93,
+      101,
+      91
+    ],
+    "cited_articles": [
+      98
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Fuqarolar soni yetarlimi?**\n   98-modda boʻyicha, saylov huquqiga ega boʻlgan, yuz ming nafardan kam boʻlmagan fuqarolar qonunchilik taklifini kiritishga haqli. Shu sababli, 105 ming nafar fuqaroning soni yetarli.\n\n2. **Kiritiladigan hujjat turi:**\n   Ular qonunchilik taklifini kiritishga haqli.\n\n3. **Hujjat yuboriladigan palata:**\n   Qonunchilik taklifi Oʻzbekiston Respublikasi Oliy Majlisining Qonunchilik palatasiga kiritiladi (98-modda).\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasining 98-moddasi."
+  },
+  {
+    "index": 9,
+    "question": "Viloyat hokimi viloyat prokurorini uch yilga tayinladi va unga muayyan ish bo‘yicha majburiy ko‘rsatma berdi. Prokuror vakolat muddati davomida siyosiy partiya a’zoligini ham davom ettirdi. 144 va 145-moddalar asosida tayinlov vakolati, muddat, ko‘rsatma hamda a’zolikning har biriga baho bering.",
+    "model": "gemma3:12b",
+    "wall_ms": 37388.2,
+    "tokens_per_sec": 11.0,
+    "retrieved_articles": [
+      145,
+      121,
+      124,
+      144,
+      109,
+      120,
+      93
+    ],
+    "cited_articles": [
+      145
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Viloyat hokimining tayinlash vakolati:**\n\nModda 124-ga koʻra, viloyat hokimini Oʻzbekiston Respublikasi Prezidenti tayinlaydi va lavozimidan ozod etadi. Shuning uchun viloyat hokimining prokurorni tayinlash vakolati yoʻq. Bu vakolat Oʻzbekiston Respublikasi Bosh prokuroriga tegishli.\n\n2. **Prokurorning vakolat muddati:**\n\nModda 144-ga koʻra, viloyat prokurorlarining vakolat muddati — besh yil. Shuning uchun uch yillik tayinlov Konstitutsiyaga zid.\n\n3. **Majburiy koʻrsatma:**\n\nModda 145-ga koʻra, prokurorlar oʻz vakolatlarini mustaqil ravishda amalga oshiradi. Majburiy koʻrsatma berish prokuror mustaqilligini cheklaydi va Konstitutsiyaga zid boʻlishi mumkin.\n\n4. **Siyosiy partiya aʼzoligi:**\n\nModda 145-ga koʻra, prokurorlar oʻz vakolatlari davrida siyosiy partiyalarga aʼzolikni toʻxtatib turadilar. Prokuror siyosiy partiya aʼzosi sifatida faoliyat olib borishi Konstitutsiyaga zid.\n\nHuquqiy asos: Oʻzbekiston Respublikasi Konstitutsiyasining 144-, 145-moddalari."
+  },
+  {
+    "index": 10,
+    "question": "Vazirlar Mahkamasi Davlat budjetini o‘zi qabul qildi, uning ijrosi tartib-taomillarini yopiq olib borishni belgiladi hamda fuqarolar va fuqarolik jamiyati institutlarining jamoatchilik nazoratini rad etdi. Konstitutsiyaga ko‘ra budjetni kimning taqdimiga binoan qaysi organ qabul qiladi, budjet jarayoniga qaysi prinsiplar tatbiq etiladi va jamoatchilik nazorati qaysi bosqichlarni qamrab oladi?",
+    "model": "gemma3:12b",
+    "wall_ms": 32758.7,
+    "tokens_per_sec": 10.9,
+    "retrieved_articles": [
+      115,
+      114,
+      117,
+      148,
+      93,
+      69,
+      118
+    ],
+    "cited_articles": [
+      115,
+      117,
+      148,
+      69
+    ],
+    "gate_status": "COMPLETE",
+    "gate_errors": [],
+    "answer": "1. **Davlat byudjetini qabul qilish tartibi:** Oʻzbekiston Respublikasining Davlat budjetini Oʻzbekiston Respublikasi Vazirlar Mahkamasi taqdimiga binoan Oʻzbekiston Respublikasi Oliy Majlisi Qonunchilik palatasi qabul qiladi (E005).\n\n2. **Budjet jarayonidagi prinsiplar:** Oʻzbekiston Respublikasining Davlat budjetini shakllantirish hamda ijro etish tartib-taomillari ochiqlik va shaffoflik prinsiplari asosida amalga oshiriladi (E004).\n\n3. **Jamoatchilik nazorati:** Fuqarolar hamda fuqarolik jamiyati institutlari Oʻzbekiston Respublikasi Davlat budjetining shakllantirilishi hamda ijro etilishi ustidan jamoatchilik nazoratini amalga oshiradi (E004). Fuqarolarning hamda fuqarolik jamiyati institutlarining budjet jarayonida ishtirok etishi tartibi va shakllari qonun bilan belgilanadi (E004).\n\nHuquqiy asos: UZ_CONSTITUTION | 115-modda, 117-modda, 148-modda, 69-modda."
+  }
+]

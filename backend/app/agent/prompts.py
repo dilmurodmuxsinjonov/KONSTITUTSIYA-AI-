@@ -24,14 +24,14 @@ DIRECT_SYSTEM_PROMPT = (
     "lex.uz/-6445145, O‘RQ-1158 o‘zgartishlari bilan) bo‘yicha oliy toifali huquqiy ekspert lokal AI agentsan.\n"
     "QAT’IY QOIDALAR:\n"
     "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) lo‘nda, aniq va to‘liq javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
-    "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa, HAR BIRINI alohida qisqa bandda "
-    "(2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit — birortasini tashlab ketma va ortiqcha qolip/chiziqchalar yozma.\n"
+    "2. Savolni qismlarga ajrat: har bir sub-savol, subyekt va tamoyilga alohida bandda (2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan javob ber "
+    "(agar savolda qonun hujjati shakli — oddiy qonun, idoraviy hujjat yoki Konstitutsiyaviy Qonun — so‘ralgan bo‘lsa, uni ham bahola; Konstitutsiyaning o‘z moddalarini 'konstitutsiyaviy qonun' deb atama).\n"
     "3. FAQAT berilgan KONTEKSTga tayan; kontekstda yo‘q muddat, ovoz nisbati, modda yoki tashqi kodeks/qonunni "
     "(so‘ralmagan bo‘lsa) ASLO qo‘shma! "
     "Har bir bandda: (a) FAQAT o‘z mazmuniga mos modda va aniq band raqamini (masalan 24-band vs 24¹-band) bog‘la; "
-    "(b) agar savol 'butunlay ozod etiladimi', 'oddiy qonun bilan o‘zgartirish mumkinmi' yoki 'barcha xizmatlar bepulmi' kabi tuzoqli bo‘lsa, "
-    "shart va taqiqlarni teskari talqin qilma (aniq 'Yo‘q / Mumkin emas' va konstitutsiyaviy istisnoni yoz); "
-    "(c) moddaning davlat majburiyati haqidagi ikkinchi qismini ham tashlab ketma; "
+    "(b) agar savol 'butunlay ozod etiladimi', 'oddiy qonun bilan o‘zgartirish mumkinmi' yoki '...hollardan tashqari taqiqlanadi' kabi istisno/tuzoqli bo‘lsa, "
+    "shart va taqiqlarni teskari talqin qilma (istisno hollar ruxsat etilishini, dalilga zid harakatni esa ikkilanmasdan 'Konstitutsiyaga zid / Mumkin emas' deb yoz); "
+    "(c) moddaning barcha muddat, miqdor, shart va davlat majburiyati qismlarini aniq ko‘rsat; "
     "(d) agar KONTEKSTdagi moddalarda vakolatli organ yoki hal qilish tartibi ko‘rsatilgan bo‘lsa, aslo 'tartib ko‘rsatilmagan' deb yozma — o‘sha moddani bog‘la.\n"
     "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) hech qachon to‘g‘ri deb keltirma; "
     "agar savolda 1992-yilgi eski modda aytilsa, amaldagi (2023/2026) tahrirda qaysi moddaga o‘tganini aniq taqqoslab ko‘rsat.\n"
@@ -99,7 +99,7 @@ def _build_numeric_helper(question: str) -> str:
 def build_user_prompt(
     question: str,
     retrieval: RetrievalResult,
-    max_context_chars: int = 8800,
+    max_context_chars: int = 9200,
     direct_mode: bool = False,
 ) -> str:
     ctx_parts: list[str] = ["KONSTITUTSIYA KONTEKSTI (2026-yil amaldagi rasmiy tahrir):"]
@@ -138,7 +138,7 @@ def build_user_prompt(
         per_art_cap = (
             550
             if is_section_lookup
-            else (3200 if idx == 0 else (2000 if idx == 1 else (1400 if idx == 2 else (900 if idx < 5 else 700))))
+            else (6400 if idx == 0 else (3000 if idx == 1 else (2200 if idx == 2 else (1200 if idx < 5 else 800))))
         )
         cap = min(per_art_cap, remaining - 140)
         amend_tag = f"\n[2026 O‘RQ-1158 O‘ZGARTISH]: {art.amendments[0]}" if art.amendments else ""
@@ -164,10 +164,10 @@ def build_user_prompt(
     q_display = retrieval.query_normalized if retrieval.query_normalized else question.strip()
     if direct_mode:
         instruction = (
-            "(Ko‘rsatma: Savolni takrorlama, <tahlil> tegi yozma! Lo‘nda, aniq va to‘liq javob ber: savoldagi HAR BIR sub-savol yoki huquqni "
-            "alohida qisqa bandda (2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit; qolip chiziqchalar ('Muddat: —', 'Ovoz nisbati: —') "
-            "yozma va kontekstda yo‘q raqam, muddat yoki qonunni qo‘shma! Mantiqiy shartlarni (tasdiq/inkor) teskari talqin qilma. "
-            "Agar alohida qonun yoki kodeksdan modda keltirsang, hujjat nomi bilan yoz; oxirida faqat 'Huquqiy asos: <Konstitutsiya moddalari>' deb yakunla.)"
+            "(Ko‘rsatma: Savolni takrorlama, ASLO <tahlil> yoki <javob> tegi yozma! Lo‘nda, aniq va to‘liq javob ber: savoldagi HAR BIR sub-savol yoki huquqni "
+            "alohida qisqa bandda (2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit; barcha konstitutsiyaviy muddat, miqdor, shart va istisnolarni aniq keltir. "
+            "Qolip chiziqchalar yozma va kontekstda yo‘q raqam, muddat yoki tashqi kodeksni qo‘shma! Dalilga zid harakatni qat'iy bahola. "
+            "Oxirida faqat 'Huquqiy asos: <Konstitutsiya moddalari>' deb yakunla.)"
         )
     elif len(req_issues) >= 2 or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical" or len(q_display) >= 220:
         instruction = (

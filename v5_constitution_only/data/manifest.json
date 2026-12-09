@@ -1,0 +1,25 @@
+{
+  "document_id": "UZ_CONSTITUTION",
+  "snapshot_id": "CONST_CURRENT_2026_12_09",
+  "as_of": "2026-12-09",
+  "edition_effective_date": "2026-07-25",
+  "latest_amendment_law": "O'RQ-1158 (2026-yil 13-iyul)",
+  "source_url": "https://lex.uz/docs/-6445145",
+  "amendment_audit_url": "https://lex.uz/docs/-8323797?ONDATE=25.07.2026",
+  "verified_at": "2026-12-09T07:57:05.103599+05:00",
+  "source_json_sha256": "30e8d8e72a4c1950b9c6727e9406845fb1420a3243ecf62c3587d8fb2b86d950",
+  "source_html_sha256": "ccd9cc5df6b562de5ce1eccf5dcf07f173fdd09021ef1734a3f3e00f2a4eee22",
+  "canonical_sha256": "c5b5386635a05fd2f23277eb4d7e383c37b8f0d8ba807047d47cb3161bf71e10",
+  "preamble": true,
+  "articles": 155,
+  "chapters": 27,
+  "sections": 6,
+  "amended_articles_2026": [
+    15,
+    109,
+    131,
+    134,
+    151
+  ],
+  "verified": true
+}

@@ -18,8 +18,9 @@ class Settings(BaseSettings):
     preferred_model: str = "auto"  # 'auto' | 'konstitutsiya-uz-ft:2b-q6' | 'konstitutsiya-uz-ft:2b' | 'konstitutsiya-uz-ft:4b' | 'konstitutsiya-uz:8b' | 'konstitutsiya-uz:4b'
     embedding_device: str = "cpu"  # Keep 100% of GPU VRAM free for the LLM
     competition_mode: bool = False
+    constitution_only: bool = True
     max_context_articles: int = 5
-    enable_dual_router: bool = True  # Gate: 8GB VRAM dual swap measured +97.2% (>10% limit); single-warm qwen3:8b default
+    enable_dual_router: bool = True  # Prefers gemma3:12b when available (falls back to 2b-q6 + qwen3:8b)
 
 
 def detect_gpu_vram_mb() -> int:

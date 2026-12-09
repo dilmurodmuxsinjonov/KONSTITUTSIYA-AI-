@@ -96,9 +96,9 @@ class _OnnxBgeM3Embedder:
 
 
 class ConstitutionalRetriever:
-    def __init__(self, root_dir: pathlib.Path, device: str = "cpu") -> None:
+    def __init__(self, root_dir: pathlib.Path, device: str = "cpu", db_path: pathlib.Path | None = None) -> None:
         self.root_dir = root_dir
-        self.db_path = root_dir / "data" / "db" / "konstitutsiya_2026.db"
+        self.db_path = db_path or (root_dir / "data" / "db" / "konstitutsiya_2026.db")
         self.model_dir = root_dir / "models" / "bge-m3"
         onnx_dir = root_dir / "models" / "bge-m3-onnx-int8"
 
