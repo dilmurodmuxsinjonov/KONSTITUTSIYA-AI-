@@ -98,13 +98,19 @@ class KonstitutsiyaAgentService:
         default_model: str,
         available_models: list[str],
     ) -> str:
-        """Deterministic <1ms complexity router between fast 2B-Q6 and full qwen3:8b."""
+        """Deterministic <1ms complexity router between fast 2B-Q6 and strong direct model."""
         fast_model = "konstitutsiya-uz-ft:2b-q6"
-        if fast_model not in available_models or default_model == fast_model:
-            return default_model
+        strong_model = (
+            "gemma3:12b"
+            if "gemma3:12b" in available_models
+            else ("qwen3:8b" if "qwen3:8b" in available_models else default_model)
+        )
+        # Avoid VRAM reload thrashing when heavy 12B model is pinned on 8GB GPU
+        if strong_model == "gemma3:12b" or fast_model not in available_models:
+            return strong_model
         low_q = normalize_uz(question).lower()
         if "1158" in low_q or "moliya markaz" in low_q:
-            return default_model
+            return strong_model
         q_type = getattr(retrieval, "question_type", "factual")
         clause_count = int(getattr(retrieval, "clause_count", 1))
         if (
@@ -114,7 +120,7 @@ class KonstitutsiyaAgentService:
             and not any(k in low_q for k in ("1992", "eski", "mumkinmi", "emas", "taqiq", "cheklov"))
         ):
             return fast_model
-        return default_model
+        return strong_model
 
     async def ask(
         self,
@@ -157,7 +163,7 @@ class KonstitutsiyaAgentService:
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
         num_predict = (
-            (1050 if is_multi_issue_q else 760)
+            (740 if is_multi_issue_q else 540)
             if is_direct
             else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
         )
@@ -249,7 +255,7 @@ class KonstitutsiyaAgentService:
         sys_prompt = DIRECT_SYSTEM_PROMPT if is_direct else SYSTEM_PROMPT
         user_prompt = build_user_prompt(question, retrieval, direct_mode=is_direct)
         num_predict = (
-            (1050 if is_multi_issue_q else 760)
+            (740 if is_multi_issue_q else 540)
             if is_direct
             else (1150 if (is_multi_issue_q or retrieval.clause_count >= 2 or retrieval.question_type == "situational_logical") else 900)
         )

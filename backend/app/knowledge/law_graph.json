@@ -106,7 +106,7 @@
       "triggers": ["qayta ko'rib chiq", "o'zgartir", "mumkin emas", "2/3", "uchdan ikki", "referendum orqali o'zgartir"],
       "min_trigger_hits": 1,
       "anchor_boost": 0.50,
-      "companions": [1, 155],
+      "companions": [1, 15, 11, 133, 155],
       "companion_boost": 0.38,
       "exclude_if": ["prezident tomonidan qaytar", "veto", "qonun ijodkor"]
     },

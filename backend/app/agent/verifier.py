@@ -133,13 +133,12 @@ class ConstitutionalVerifier:
         ungrounded_const_cited: list[int] = []
         for num in found_nums:
             if 1 <= num <= 155:
-                if (num in allowed_const_arts or denying_nonexistent) and num not in valid_cited:
+                if num in allowed_const_arts and num not in valid_cited:
                     valid_cited.append(num)
                 elif (
                     not asks_external_code
                     and not asks_moliya_special
                     and num not in allowed_const_arts
-                    and not denying_nonexistent
                     and num not in ungrounded_const_cited
                 ):
                     ungrounded_const_cited.append(num)

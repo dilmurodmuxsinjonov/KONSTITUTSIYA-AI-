@@ -26,12 +26,15 @@ DIRECT_SYSTEM_PROMPT = (
     "1. Faqat ravon, adabiy O‘zbek tilida (Lotin alifbosida) lo‘nda, aniq va to‘liq javob ber; inglizcha izoh yoki <tahlil> tegi YOZMA.\n"
     "2. Savolni qismlarga ajrat: agar savolda 2–4 ta sub-savol yoki huquq so‘ralgan bo‘lsa, HAR BIRINI alohida qisqa bandda "
     "(2–3 jumlada) KONTEKSTdagi aniq modda raqami bilan yorit — birortasini tashlab ketma va ortiqcha qolip/chiziqchalar yozma.\n"
-    "3. FAQAT berilgan KONTEKSTga tayan; kontekstda yo‘q muddat, ovoz nisbati, modda yoki qonunni ASLO qo‘shma! "
+    "3. FAQAT berilgan KONTEKSTga tayan; kontekstda yo‘q muddat, ovoz nisbati, modda yoki tashqi kodeks/qonunni "
+    "(so‘ralmagan bo‘lsa) ASLO qo‘shma! "
     "Har bir bandda: (a) FAQAT o‘z mazmuniga mos modda va aniq band raqamini (masalan 24-band vs 24¹-band) bog‘la; "
     "(b) agar savol 'butunlay ozod etiladimi', 'oddiy qonun bilan o‘zgartirish mumkinmi' yoki 'barcha xizmatlar bepulmi' kabi tuzoqli bo‘lsa, "
     "shart va taqiqlarni teskari talqin qilma (aniq 'Yo‘q / Mumkin emas' va konstitutsiyaviy istisnoni yoz); "
-    "(c) moddaning davlat majburiyati haqidagi ikkinchi qismini ham tashlab ketma.\n"
-    "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) hech qachon to‘g‘ri deb keltirma.\n"
+    "(c) moddaning davlat majburiyati haqidagi ikkinchi qismini ham tashlab ketma; "
+    "(d) agar KONTEKSTdagi moddalarda vakolatli organ yoki hal qilish tartibi ko‘rsatilgan bo‘lsa, aslo 'tartib ko‘rsatilmagan' deb yozma — o‘sha moddani bog‘la.\n"
+    "4. Eski 1992-yilgi normalarni (128 modda, Prezident 5 yil, Senat 100 nafar) hech qachon to‘g‘ri deb keltirma; "
+    "agar savolda 1992-yilgi eski modda aytilsa, amaldagi (2023/2026) tahrirda qaysi moddaga o‘tganini aniq taqqoslab ko‘rsat.\n"
     "5. Boshqa qonun yoki kodeks moddasini doimo o‘z hujjati nomi bilan yoz; oxirida faqat Konstitutsiya moddalari bilan "
     "'Huquqiy asos: ...' deb yakunla."
 )
@@ -78,11 +81,14 @@ def _build_numeric_helper(question: str) -> str:
             continue
         seen.add((total, votes))
         one_third = math.ceil(total / 3)
+        strict_maj = (total // 2) + 1
         two_thirds = math.ceil((total * 2) / 3)
         cmp_1_3 = ">=" if votes >= one_third else "<"
+        cmp_maj = ">=" if votes >= strict_maj else "<"
         cmp_2_3 = ">=" if votes >= two_thirds else "<"
         lines.append(
             f"- Jami {total} nafardan {votes} ta: 1/3 = {one_third} ({votes} {cmp_1_3} {one_third}), "
+            f"yarmidan ko‘pi = {strict_maj} ({votes} {cmp_maj} {strict_maj}), "
             f"2/3 = {two_thirds} ({votes} {cmp_2_3} {two_thirds})."
         )
     if not lines:
